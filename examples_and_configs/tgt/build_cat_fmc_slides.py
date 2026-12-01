@@ -643,7 +643,96 @@ def check_one_type(entries):
     return problems
 
 
-def pair_slide(spec, make, rows, removed, columns):
+# Mean raw TGT signal on movie slides, config key `fov_means` (FF 2026-11-30, relayed: "please write on each slide the
+# mean values away from cells and under cells in both th efirst and the last frames. show me one slide first"). Values
+# are read from run_measure_tgt_under_away.m's tgt_under_away_per_frame.csv (one per day), columns away_mean_raw and
+# under_mean_raw, at frame 1 and the stack's last TGT frame, minus the camera offset, as whole counts (FF 2026-11-30,
+# relayed: "Last TGT frame", "Minus 100", so the table agrees with the ratios above it; "Blank where no value": a removed
+# FOV shows no values, a FOV with no under-cells pixels shows only its away values). Heading: the director's wording
+# shown to FF ("Mean TGT signal (counts)"). Layout: a small table in row 2's middle gap (header, First / Last frame
+# columns over each side that has values, the CAT FOV's values at the left, the FMC FOV's at the right, in their
+# colors), the scaling key under it; table and key centered as a group. No FOV with values: no table.
+MEANS_HEAD = "Mean TGT signal (counts)"
+MEANS_COLS = ("First\rframe", "Last\rframe")
+MEANS_ROWS = (("Away from cells", "away_mean_raw"), ("Under cells", "under_mean_raw"))
+MEANS_HEAD_PT, MEANS_HEAD_PITCH = 16.0, 20.0
+MEANS_COL_PT, MEANS_COL_PITCH = 14.0, 16.0
+MEANS_PT, MEANS_PITCH = 16.0, 22.0
+MEANS_VAL_W = 42.0     # 5 digits at 16 pt bold Calibri: 40.8 pt (largest csv mean: 12228)
+MEANS_COL_GAP, MEANS_PAD, MEANS_KEY_GAP = 8.0, 6.0, 12.0
+
+
+def load_means(csv_by_day):
+    """{(day, "CAT_W1", position): {"n": frames, "away_mean_raw": (first, last), "under_mean_raw": (first, last)}},
+    the csv cells as written, from each day's tgt_under_away_per_frame.csv."""
+    import csv
+    out = {}
+    for day, path in csv_by_day.items():
+        by = {}
+        for r in csv.DictReader(open(path, encoding="utf-8")):
+            if r["day"] != day:
+                sys.exit(f"STOP: {path}: a row of day {r['day']}, expected {day}")
+            by.setdefault((day, r["well"], int(r["position"].lstrip("p"))), []).append(r)
+        for key, rs in by.items():
+            n = len(rs)
+            if sorted(int(r["frame"]) for r in rs) != list(range(1, n + 1)):
+                sys.exit(f"STOP: {key}: csv frames are not 1..{n}")
+            first, last = (next(r for r in rs if int(r["frame"]) == f) for f in (1, n))
+            out[key] = {"n": n, **{c: (first[c], last[c]) for _, c in MEANS_ROWS}}
+    return out
+
+
+def mean_text(v, offset):
+    """A csv mean as shown: minus the camera offset, then whole counts, half up; empty or NaN -> ""."""
+    import math
+    x = float(v) if v.strip() else float("nan")
+    return "" if math.isnan(x) else str(math.floor(x - offset + 0.5))
+
+
+def means_for(stem, means, offset):
+    """The four shown values of a movie: [away first, away last, under first, under last], offset subtracted."""
+    m = re.match(r"^(?P<day>.+)_(?P<w>(CAT|FMC)_W\d+)_p(?P<p>\d+)$", stem)
+    r = means.get((m["day"], m["w"], int(m["p"]))) if m else None
+    if r is None:
+        sys.exit(f"STOP: no per-frame csv rows for {stem}")
+    return [mean_text(v, offset) for _, c in MEANS_ROWS for v in r[c]]
+
+
+def means_boxes(fovs, gap_l, gap_r, top):
+    """The means table from top: header, column headers over each side that has a FOV, row labels in the middle, each
+    FOV's values in its color. fovs: [(side 0 left / 1 right, ctype, four values)]. Returns (boxes, height)."""
+    import fov_numbers as fn
+    lefts = {0: (gap_l, gap_l + MEANS_VAL_W + MEANS_COL_GAP),
+             1: (gap_r - 2 * MEANS_VAL_W - MEANS_COL_GAP, gap_r - MEANS_VAL_W)}
+    side_w = 2 * MEANS_VAL_W + MEANS_COL_GAP + MEANS_PAD
+    lab_left, lab_w = gap_l + side_w, gap_r - gap_l - 2 * side_w
+    for t, pt in [(MEANS_HEAD, MEANS_HEAD_PT)] + [(lab, MEANS_PT) for lab, _ in MEANS_ROWS]:
+        width = gap_r - gap_l if t == MEANS_HEAD else lab_w
+        if wrapped_lines(t, pt, width, font_path=FONT_FILE_BOLD if t == MEANS_HEAD else FONT_FILE, insets_pt=0.0) > 1:
+            sys.exit(f"STOP: {t!r} does not fit one line at {pt:g} pt in {width:.0f} pt")
+    boxes = [fn.box(MEANS_HEAD, gap_l, top, gap_r - gap_l, MEANS_HEAD_PITCH, MEANS_HEAD_PT, "center", bold=True)]
+    y_cols = top + MEANS_HEAD_PITCH
+    y_rows = y_cols + 2 * MEANS_COL_PITCH
+    for side, ctype, vals in fovs:
+        if not any(vals):   # a removed FOV: no values and no column headers on its side
+            continue
+        for x, head in zip(lefts[side], MEANS_COLS):
+            boxes.append(fn.box(head, x, y_cols, MEANS_VAL_W, 2 * MEANS_COL_PITCH, MEANS_COL_PT, "center",
+                                pitch=MEANS_COL_PITCH))
+        for i in range(len(MEANS_ROWS)):
+            for j, x in enumerate(lefts[side]):
+                v = vals[2 * i + j]
+                if len(v) > 5:
+                    sys.exit(f"STOP: value {v} is wider than the {MEANS_VAL_W:g} pt column")
+                if v:
+                    boxes.append(fn.box(v, x, y_rows + i * MEANS_PITCH, MEANS_VAL_W, MEANS_PITCH, MEANS_PT, "center",
+                                        bold=True, color=COLOR_BGR[ctype]))
+    for i, (lab, _) in enumerate(MEANS_ROWS):
+        boxes.append(fn.box(lab, lab_left, y_rows + i * MEANS_PITCH, lab_w, MEANS_PITCH, MEANS_PT, "center"))
+    return boxes, y_rows + len(MEANS_ROWS) * MEANS_PITCH - top
+
+
+def pair_slide(spec, make, rows, removed, columns, means=None, offset=0.0):
     """A movie-pairs slide from MovieSlideMaker output (row 1: the movies, row 2: their per-frame versions): row 1 in
     the deck's numbers layout (fov_numbers.numbers_slide) with its numbers and red marks, row 2 the same columns with
     no numbers or marks, and the scaling key in row 2's empty middle column. Returns (SlideSpec, values shown)."""
@@ -663,9 +752,25 @@ def pair_slide(spec, make, rows, removed, columns):
             sys.exit(f"STOP: key line {ln!r} does not fit one line at {PAIR_KEY_PT:g} pt bold")
     key_h = PAIR_KEY_PITCH * len(PAIR_KEY)
     row2_top = fn.ROWS_TOP + h + make.mark_h + ROW_GAP
-    key = fn.box("\r".join(PAIR_KEY), gap_l, row2_top + (h - key_h) / 2, gap_r - gap_l, key_h, PAIR_KEY_PT, "center",
+    key_top, extra = row2_top + (h - key_h) / 2, ()
+    if means is not None:   # the means table, then the key, centered as a group in row 2's gap
+        fovs = [(0 if m.left_pt < SLIDE_W / 2 else 1, re.search(r"_(CAT|FMC)_W", Path(m.movie_path).stem)[1],
+                 [""] * 4 if Path(m.movie_path).stem in removed else means_for(Path(m.movie_path).stem, means, offset))
+                for m in row2]
+        if not any(v for _, _, vals in fovs for v in vals):
+            means = None   # every FOV removed: no table, the key stays centered
+    if means is not None:
+        _, table_h = means_boxes(fovs, gap_l, gap_r, 0.0)
+        group_h = table_h + MEANS_KEY_GAP + key_h
+        if group_h > h:
+            sys.exit(f"STOP: means table and key ({group_h:.0f} pt) are taller than a movie ({h:.0f} pt)")
+        table_top = row2_top + (h - group_h) / 2
+        extra = tuple(means_boxes(fovs, gap_l, gap_r, table_top)[0])
+        key_top = table_top + table_h + MEANS_KEY_GAP
+        shown = shown + [vals for _, _, vals in fovs]   # checked against the slide's text with its other values
+    key = fn.box("\r".join(PAIR_KEY), gap_l, key_top, gap_r - gap_l, key_h, PAIR_KEY_PT, "center",
                  bold=True, pitch=PAIR_KEY_PITCH)
-    return SlideSpec(tuple(s.textboxes) + (key,), tuple(s.movies) + tuple(row2), s.pictures), shown
+    return SlideSpec(tuple(s.textboxes) + extra + (key,), tuple(s.movies) + tuple(row2), s.pictures), shown
 
 
 def _pair_file_checks(k, want_top, want_bot, vids):
@@ -929,18 +1034,22 @@ def check_removed_marks(out, entries, removed):
     print(f"CHECK {len(found)} removed movie(s) marked, each under its own stack and naming it: PASS")
 
 
-def deck_specs(entries, make, removed=None, numbers=None, movie_notes=None, pairs=False):
+def deck_specs(entries, make, removed=None, numbers=None, movie_notes=None, pairs=False, fov_means=None):
     """Every slide's SlideSpec, in deck order (no poster is written here), and {slide index: values shown} for the
     per-slide numbers check."""
     shown = {}
     slides = [e[1] if e[0] == "slide" else make(e[1], e[2]) for e in entries]
+    means = load_means(fov_means["csv"]) if fov_means else None   # config fov_means: {csv: {day: path}, slides}
     if numbers:
         import fov_numbers as fn
         rows = fn.load_rows(numbers["csv"])
         for k, e in enumerate(entries):
             if e[0] == "movie":
                 if pairs:
-                    slides[k], shown[k] = pair_slide(slides[k], make, rows, removed or {}, numbers["columns"])
+                    on = means is not None and k + 1 in fov_means.get("slides", [k + 1])   # 1-based deck slides
+                    slides[k], shown[k] = pair_slide(slides[k], make, rows, removed or {}, numbers["columns"],
+                                                     means if on else None,
+                                                     float(fov_means.get("offset", 0)) if on else 0.0)
                 else:
                     slides[k], shown[k] = fn.numbers_slide(slides[k], make, rows, removed or {}, numbers["columns"])
     for k, e in enumerate(entries):   # config movie_notes: one grey line on the movie slides of a day and cell type
@@ -964,7 +1073,7 @@ def check_source_images(out, slides):
 
 
 def build_entries(entries, out, approved, removed=None, numbers=None, movie_notes=None, pairs=False, base=None,
-                  timer=None):
+                  timer=None, fov_means=None):
     """Build the deck from entries, run the movie/autoplay check and the text checks; returns (the saved deck as a
     python-pptx Presentation, the 0-based slides built this run). removed: {movie stem: mark text} (removed_marks).
     numbers: the config's `fov_numbers` ({csv, columns}): every movie slide then carries each FOV's four values beside
@@ -976,7 +1085,7 @@ def build_entries(entries, out, approved, removed=None, numbers=None, movie_note
     try:   # posters in the local temp folder (removed after the build), never next to the movies on Y:
         make = MovieSlideMaker(scratch, removed)
         with timer.stage("slide specs (layout, values, notes)"):
-            slides, shown = deck_specs(entries, make, removed, numbers, movie_notes, pairs)
+            slides, shown = deck_specs(entries, make, removed, numbers, movie_notes, pairs, fov_means)
         out.parent.mkdir(parents=True, exist_ok=True)
         if base:
             info = incremental.update_deck(slides, str(base), str(out), SLIDE_W, SLIDE_H, loop=True, extra=POSTER_RULE,
@@ -1126,7 +1235,8 @@ def main():
         try:
             with timer.stage("slide specs (layout, values, notes)"):
                 slides, _ = deck_specs(entries, MovieSlideMaker(scratch, removed_marks(cfg)), removed_marks(cfg),
-                                       cfg.get("fov_numbers"), cfg.get("movie_notes"), args.pairs)
+                                       cfg.get("fov_numbers"), cfg.get("movie_notes"), args.pairs,
+                                       cfg.get("fov_means"))
             with timer.stage("check deck against specs (text, positions, movie and picture bytes), write sidecar"):
                 problems = incremental.seed_sidecar(str(args.seed), slides, SLIDE_W, SLIDE_H, True, POSTER_RULE, True)
         finally:
@@ -1140,6 +1250,7 @@ def main():
     prs, built = build_entries(entries, out, approved, removed_marks(cfg) if args.config else None,
                                cfg.get("fov_numbers") if args.config else None,
                                cfg.get("movie_notes") if args.config else None, pairs=args.pairs, base=args.base,
+                               fov_means=cfg.get("fov_means") if args.config else None,
                                timer=timer)
     n_read = sum(1 for k in built if entries[k][0] == "movie") if args.pairs else 0
     checks = timer.stage(f"deck checks ({n_read} slides' movies read; pairs, notes, format, labels)")

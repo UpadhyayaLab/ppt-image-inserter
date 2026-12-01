@@ -217,6 +217,23 @@ figures:
     note:   # director's wording, not approved
       - "One dot per FOV at its last frame; line: median of the well"
       - "20260924 d4 CAT W2: 20 frames, last frame at 19 min"   # FF 2026-11-23 (via the director): "(A) keep it and add a slide note saying so"; wording the director's, unapproved
+  # Under-cells rise and raw counts, immediately before the peak-to-mean slides: FF 2026-11-28 (via the director):
+  # "we should show for under cells too." / "I feel like we should searatey show raw counts without any bg subtraction"
+  # / "they hould go immediately before peak to mean stuff". Titles and notes the director's, not approved.
+  # Into the live deck: FF 2026-11-28 (via the director), after seeing the proposed slides: "Yes, swap in".
+  - title: "TGT Signal Under Cells Relative To First Frame"
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/three_days/under_rise/per_day_dots/per_day_under_rise.png"
+    note: "Mean TGT over pixels under a cell in every IRM frame, each frame / first frame; one line per FOV"
+  - title: "Mean Raw TGT Signal Away From Cells"   # FF 2026-11-29 (via the director): "Raw TGT Counts  is not a good nameat all." / "Mean Raw TGT Signal Away From Cells" / "have titles changed"
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/three_days/raw_away/per_day_dots_v4/per_day_away_raw.png"   # y label to match the title: FF 2026-11-29 (via the director): "Yes, match titles"
+    note:
+      - "Mean raw TGT signal over pixels away from cells; camera offset not subtracted; one line per FOV"   # "Mean raw TGT signal": FF 2026-11-29 (via the director): "Yes, change notes"
+      - "20260923 FMC W4 imaged at lamp level 100; all other wells at 50"
+  - title: "Mean Raw TGT Signal Under Cells"   # FF 2026-11-29 (via the director): "Raw TGT Counts  is not a good nameat all." / "Mean Raw TGT Signal Under Cells" / "have titles changed"
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/three_days/raw_under/per_day_dots_v5/per_day_under_raw.png"   # y label to match the title: FF 2026-11-29 (via the director): "Yes, match titles"
+    note:
+      - "Mean raw TGT signal over pixels under a cell in every IRM frame; camera offset not subtracted; one line per FOV"   # "Mean raw TGT signal": FF 2026-11-29 (via the director): "Yes, change notes"
+      - "20260923 FMC W4 imaged at lamp level 100; all other wells at 50"
   # Peak-to-mean slides, last in the deck: FF 2026-11-24 (via the director): "yes", "put it at the end of ppt", then
   # "just build it an i will see". All text the director's, not approved. Notes broken into lines at "; " (words
   # unchanged, "Then" capitalized): the director's pick (b), 2026-11-24, after the one-line notes did not fit.
@@ -289,3 +306,15 @@ days:
     movies_root: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/first_look/cat_fmc_0923_d4"
   - day: "20260925_d5"
     movies_root: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/first_look/cat_fmc_20260925_d5"
+
+# Mean TGT signal table on every movie slide (build_cat_fmc_slides.means_boxes). FF saw proposed slide 6 (review\r
+# proposed_slide_means, page v6) and said "Go" (2026-11-30, relayed) for all movie slides.
+# FF 2026-11-30, relayed: "please write on each slide the mean values away from cells and under cells in both th efirst
+# and the last frames. show me one slide first"
+fov_means:
+  # FF 2026-11-30, relayed: "Last TGT frame"; "Minus 100" (camera offset, as in the ratios); "Blank where no value"
+  offset: 100
+  csv:
+    "20260923": "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/measurements/20260923/under_vs_away/area500_margin0p5um_offset100_group500_cellpose_sam_3pass_exclcol3_masks20261121_145209/tgt_under_away_per_frame.csv"
+    "20260924_d4": "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/measurements/20260924_d4/under_vs_away/area500_margin0p5um_offset100_group500_cellpose_sam_3pass_exclcol3_masks20261121_161553/tgt_under_away_per_frame.csv"
+    "20260925_d5": "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/measurements/20260925_d5/under_vs_away/area500_margin0p5um_offset100_group500_cellpose_sam_3pass_exclcol3_masks20261121_162343/tgt_under_away_per_frame.csv"

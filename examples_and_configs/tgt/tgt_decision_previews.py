@@ -87,7 +87,7 @@ def live_deck(entries, cfg, live, pairs):
     scratch = Path(B.make_run_scratch_dir(Path(B.tempfile.gettempdir()) / "tgt_cat_fmc_posters"))
     try:   # deck_specs names the posters only; it writes none
         slides, _ = B.deck_specs(entries, B.MovieSlideMaker(scratch, B.removed_marks(cfg)), B.removed_marks(cfg),
-                                 cfg.get("fov_numbers"), cfg.get("movie_notes"), pairs)
+                                 cfg.get("fov_numbers"), cfg.get("movie_notes"), pairs, cfg.get("fov_means"))
     finally:
         shutil.rmtree(scratch, ignore_errors=True)
     want = [B.incremental.spec_hash(s, B.SLIDE_W, B.SLIDE_H, True, B.POSTER_RULE, True) for s in slides]
