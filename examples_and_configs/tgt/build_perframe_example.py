@@ -12,7 +12,7 @@ percentile of that frame), no numbers. The labels sit in the bottom row's empty 
 size or larger. One slide: a two-line key, bold.
 
     python examples_and_configs/tgt/build_perframe_example.py --config <deck config> --slide 5
-        --out K:/FF/PPT/PPT_autogeneration/TGT/review/perframe_example/perframe_example_v1.pptx
+        --out K:/FF/PPT/PPT_autogeneration/TGT/_archive/review/perframe_example/perframe_example_v1.pptx
 """
 import argparse
 import shutil

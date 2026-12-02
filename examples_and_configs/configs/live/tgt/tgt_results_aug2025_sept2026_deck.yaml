@@ -1,0 +1,484 @@
+# TGT results, August 2025 and September 2026 only: made 2026-12-01 from tgt_results_2026_next_deck.yaml by script, with
+# every February 2026, April 30 / May 1 2026 and Additional Movies slide left out and the figures swapped for the
+# per-cell implementer's two-experiment set (excl66/two_exp: ranges over these FOVs only, director 2026-12-01).
+# Peak and cluster per-well September figures stay on excl66/per_well (September only already).
+# DRAFT for the next rebuild of TGT_results_2026.pptx (director 2026-12-01, relaying FF: "we should have the same
+# metrics for every experiment - period"; per-well: "we need to see for every expt period!"). Not built: empty png =
+# PENDING (the build stops on it). At the build the current deck goes to TGT/old in the same step, and this file
+# replaces tgt_results_by_metric_2026_deck.yaml.
+# Was: TGT results grouped by metric, 2026: per metric the EMCCD slide (all April/May and September EMCCD days, 3 x 3), the
+# Confocal slide (September 25 2026), then the September per-well slide (director 2026-12-01, relaying FF). Titles and
+# notes copied word for word from tgt_results_deck.yaml (EMCCD and per-well slides: its September 2026 EMCCD section;
+# Confocal slides: its September 2026 Confocal section). v2 pictures: figure-reviewer PASS per the director.
+# Layout (FF 2026-12-01, relayed: "make it just largge enough to that images do not need to shrink"; then "titles should
+# be moved slightly higher in each slide. also:EMCCD and Confocal labels are a bit too big."): titles 12 pt higher
+# (title_raise, this deck only); labels_at "fit": "EMCCD" / "Confocal" 38 pt and CAT / FMC 24.2 pt (38 x 28/44) on its
+# baseline, in the middle of the gap between title and figure; figures 835 x 411 / 417.5 x 411 pt; on the low / high
+# EMCCD slides the figure grows upward into the gap (fit_grow; 10.4 pt around the line). Confocal low / high: note beside the
+# figure (note_beside; director: under the 14 px floor otherwise). First build (45 / 43 pt word) moved to TGT/old.
+# Per-well slides on the same layout ("September 2026, EMCCD" 38 pt, CAT / FMC beside it) after figure-reviewer FAIL.
+# FF 2026-12-01 (relayed): "\"TGT_results_2026\" should be name of new, working deck"; renamed from
+# TGT_results_by_metric_2026.pptx, the by-experiment deck moved to TGT/old.
+# Order (FF 2026-12-01, relayed by TGT experiment 2026 analysis plan): "everything needs to be in chronological order"; "also put
+# confocal before emccd". Per metric: Confocal slide, then EMCCD, then the per-well slides; confocal definitions first.
+# Structure per metric (director 2026-12-01, same EMCCD grouping as the all-data away deck): Confocal; EMCCD February;
+# EMCCD April 30 / May 1 (additional movies included); EMCCD September; per-well February, April/May, additional movies,
+# September. Each EMCCD slide carries only the approved lines for its own experiment. EMCCD grids and the confocal
+# away_rise / away_raw / under_raw wait for per-cell all_experiments v7; per-well February / additional movies wait for
+# per-well v13 (empty png: the build stops). Restructured by script; previous version in the PPT session's scratchpad.
+output: "K:/FF/PPT/PPT_autogeneration/TGT/TGT_results_Aug2025_Sept2026.pptx"   # two experiments only (FF 2026-12-01, relayed: "for all decks of interest make new versions including data from only the two experiments"; "Results, away, bright spots")
+approved_text: "cat_fmc_approved_text.yaml"
+title_raise: 12
+
+title_page:
+  title: "TGT Results: CAT and FMC CAR T Cells"   # draft, not approved (as tgt_results_deck.yaml)
+  subtitle: "August 2025 And September 2026"   # draft 2026-12-01, words from the two-experiment away deck title; was "Per-Day Measures"   # draft, not approved (as tgt_results_deck.yaml)
+
+details: []
+days: []
+
+figure_labels_at: [0.70, 0.10]
+figures:
+  # --- Definitions (FF 2026-12-01: "EMCCD + confocal slide"): old deck slide 3 word for word, EMCCD word line ---
+  - title: "Defining Pixels Under Cells And Away From Cells"
+    experiment: "Confocal"
+    experiment_pt: 38
+    # Text: FF 2026-12-01, relayed by the director: "Yes, use it" (shown the exact text). Same format as the EMCCD slide
+    # (main lines bold, sub-bullets); grouping this agent's, in FF's order: "Cells that touch ..." under "Away from cells"
+    # after "In neither group".
+    bullets:
+      - text: "Cell: segmented object of 3085 pixels or more (the same area as 500 EMCCD pixels), outlined on each IRM frame"
+        sub: ["Cells used: tracked through every IRM frame of the movie"]
+      - text: "Under a cell: pixels inside that cell's outline in that IRM frame"
+        sub: ["Under cells, whole FOV: pixels inside a cell in every IRM frame of the movie"]
+      - text: "Away from cells: pixels at least 0.5 μm from every object, of any size, in every IRM frame of the movie"
+        sub:
+          - "In neither group: pixels covered in only some frames; the 0.5 μm band around objects; objects under 3085 pixels; the part of the FOV that is not illuminated"
+          - "Cells that touch the part that is not illuminated are not used"
+      - "Frames: TGT image in every frame; IRM image in every frame or in every 4th frame, depending on the movie"   # approved (FF 2026-12-01, all-data away deck); August 2025 is now in the confocal pictures
+      - "Camera offset of 100 counts subtracted from all TGT values (needs to be confirmed)"
+    own_bullet_pt: true
+    min_bullet_pt: 16
+  - title: "Defining Pixels Under Cells And Away From Cells"   # FF: "should be Defining "Pixels Under Cells And Away From Cells""
+    experiment: "EMCCD"   # draft, not approved
+    experiment_pt: 38
+    # body: FF 2026-11-23, relayed: "ok for now. rebuild main"
+    # Grouped (v2): FF 2026-11-25 (via the director), on the flat 9-bullet proposal: "improve formatting here! fwer
+    # bullets.sub-bullets and such. bold occasionally. Also note that (needs to be confirmed) after 100 counts bullet".
+    # Structure the director's; main lines bold as a whole (the director's pick (a), 2026-11-25). Existing wording kept;
+    # new: "Frames:" lead, the combined frames line split into two sub-bullets, "(needs to be confirmed)".
+    # Into the live deck: FF 2026-11-25 (via the director), after seeing the proposed slide: "Yes, swap in".
+    bullets:
+      - text: "Cell: segmented object of 500 pixels or more, outlined on each IRM frame"
+        sub: ["Cells used: tracked through every IRM frame of the movie"]
+      - text: "Under a cell: pixels inside that cell's outline in that IRM frame"
+        sub: ["Under cells, whole FOV: pixels inside a cell in every IRM frame of the movie"]
+      - text: "Away from cells: pixels at least 0.5 μm from every object, of any size, in every IRM frame of the movie"
+        sub: ["In neither group: pixels covered in only some frames; the 0.5 μm band around objects; objects under 500 pixels; the last 3 pixel columns"]
+      - text: "Frames: TGT image in every frame; IRM image in frames 1, 5, 9, ..."
+        sub:
+          - "Whole-FOV measures: every frame, same pixels in every frame"
+          - "Per-cell measures: IRM frames only"
+      - "Camera offset of 100 counts subtracted from all TGT values (needs to be confirmed)"
+    own_bullet_pt: true   # sized on its own: the largest main-bullet size from the deck's 23 pt that fits
+    min_bullet_pt: 16     # the director 2026-11-25: "stop and tell me if it would go below 16 pt"
+  # --- TGT Signal Away From Cells Relative To First Frame ---
+  # Rise of TGT away from cells, first among the metric slides: FF 2026-11-23, relayed: "I agree with 1-3. add".
+  # Figures from "TGT per-cell measurement (implementer)", paths to be relayed (png: null, the build stops). Titles
+  - title: "TGT Signal Away From Cells Relative To First Frame"
+    experiment: "Confocal"   # draft, not approved
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/two_exp/grids/away_rise_confocal/away_rise_confocal.png"   # per-cell implementer v9 (August, February 4 box, February 8, September; one confocal raw range 100-189.9), sent before its figure review (2026-12-01)
+    labels_at: fit
+    note:   # as the current deck's confocal slide
+      - "Mean TGT over pixels away from cells, each frame / first frame; one line per FOV"
+      - "August 21 2025: each line ends at its own movie's last frame."   # approved (FF 2026-12-01, "Yes, all three"); applies: CAT W2 p03 excluded in every v6 confocal metric (plot_log EXCLUSION)   # second sentence dropped 2026-12-01 (FF: "we need to fix wrong things"; CAT W2 FOV2 also excluded now)
+  - title: "TGT Signal Away From Cells Relative To First Frame"   # August 20 2025 (director 2026-12-01: after Confocal, before February)
+    experiment: "August 2025, EMCCD"   # draft (director 2026-12-01)
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/two_exp/grids/away_rise_emccd_aug2025/away_rise_emccd_aug2025.png"   # per-cell implementer v19_aug2025 (2026-12-01)
+    labels_at: fit
+    note:   # the February slide's generic line(s) only (director 2026-12-01)
+      - "Mean TGT over pixels away from cells, each frame / first frame; one line per FOV"
+  - title: "TGT Signal Away From Cells Relative To First Frame"
+    experiment: "September 2026, EMCCD"   # FF 2026-12-01: "this looks ok." (per-well example)
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/two_exp/grids/away_rise_emccd_sept/away_rise_emccd_sept.png"   # per-cell implementer v8, sent before its figure review (FF "asap", 2026-12-01)
+    labels_at: fit
+    note:
+      - "Mean TGT over pixels away from cells, each frame / first frame; one line per FOV"
+  - title: "TGT Signal Away From Cells Relative To First Frame, Per Well"
+    experiment: "September 2026, EMCCD"   # FF 2026-12-01: "this looks ok." (per-well example)
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/two_exp/per_well/away_rise_sept/per_well_away_rise_sept.png"   # per-well implementer v10 (shared confocal/EMCCD y scale, FF "shared scale"), figure-reviewer PASS (2026-12-01)
+    labels_at: fit
+    note:   # first line FF 2026-12-01: "this looks ok." (per-well example); second the old deck's (the figure shows 20260924 CAT W2)
+      - "One dot per FOV, value at its last frame. Black line: median of the well."
+  # --- TGT Under Cells / Away From Cells (Mean Of Pixels) ---
+  - title: "TGT Under Cells / Away From Cells (Mean Of Pixels)"
+    experiment: "Confocal"   # draft, not approved
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/two_exp/grids/pooled_mean_ratio_confocal/pooled_mean_ratio_confocal.png"   # per-cell implementer v9 (August, February 4 box, February 8, September; one confocal raw range 100-189.9), sent before its figure review (2026-12-01)
+    labels_at: fit
+    note:   # as the current deck's confocal slide
+      - "Pixels under a cell in every IRM frame, pooled; one line per FOV"
+      - "August 21 2025: each line ends at its own movie's last frame."   # approved (FF 2026-12-01, "Yes, all three"); applies: CAT W2 p03 excluded in every v6 confocal metric (plot_log EXCLUSION)   # second sentence dropped 2026-12-01 (FF: "we need to fix wrong things"; CAT W2 FOV2 also excluded now)
+  - title: "TGT Under Cells / Away From Cells (Mean Of Pixels)"   # August 20 2025 (director 2026-12-01: after Confocal, before February)
+    experiment: "August 2025, EMCCD"   # draft (director 2026-12-01)
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/two_exp/grids/pooled_mean_ratio_emccd_aug2025/pooled_mean_ratio_emccd_aug2025.png"   # per-cell implementer v19_aug2025 (2026-12-01)
+    labels_at: fit
+    note:   # the February slide's generic line(s) only (director 2026-12-01)
+      - "Pixels under a cell in every IRM frame, pooled; one line per FOV"
+  - title: "TGT Under Cells / Away From Cells (Mean Of Pixels)"
+    experiment: "September 2026, EMCCD"   # FF 2026-12-01: "this looks ok." (per-well example)
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/two_exp/grids/pooled_mean_ratio_emccd_sept/pooled_mean_ratio_emccd_sept.png"   # per-cell implementer v8, sent before its figure review (FF "asap", 2026-12-01)
+    labels_at: fit
+    note:
+      - "Pixels under a cell in every IRM frame, pooled; one line per FOV"
+  - title: "TGT Under Cells / Away From Cells (Mean Of Pixels), Per Well"
+    experiment: "September 2026, EMCCD"   # FF 2026-12-01: "this looks ok." (per-well example)
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/two_exp/per_well/pooled_mean_ratio_sept/per_well_pooled_mean_ratio_sept.png"   # per-well implementer v7, figure-reviewer PASS (2026-12-01)
+    labels_at: fit
+    note:   # old September per-well notes, first line now the accepted one # FF 2026-12-01: "this looks ok." (per-well example)
+      - "One dot per FOV, value at its last frame. Black line: median of the well."
+  # --- TGT Under Cells / Away From Cells (Mean Of Cells) ---
+  - title: "TGT Under Cells / Away From Cells (Mean Of Cells)"
+    experiment: "Confocal"   # draft, not approved
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/two_exp/grids/cell_over_away_mean_confocal/cell_over_away_mean_confocal.png"   # per-cell implementer v9 (August, February 4 box, February 8, September; one confocal raw range 100-189.9), sent before its figure review (2026-12-01)
+    labels_at: fit
+    note:   # as the current deck's confocal slide
+      - "Ratio per cell, then mean of the FOV's cells; one line per FOV"
+      - "August 21 2025: each line ends at its own movie's last frame."   # approved (FF 2026-12-01, "Yes, all three"); applies: CAT W2 p03 excluded in every v6 confocal metric (plot_log EXCLUSION)   # second sentence dropped 2026-12-01 (FF: "we need to fix wrong things"; CAT W2 FOV2 also excluded now)
+  - title: "TGT Under Cells / Away From Cells (Mean Of Cells)"   # August 20 2025 (director 2026-12-01: after Confocal, before February)
+    experiment: "August 2025, EMCCD"   # draft (director 2026-12-01)
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/two_exp/grids/cell_over_away_mean_emccd_aug2025/cell_over_away_mean_emccd_aug2025.png"   # per-cell implementer v19_aug2025 (2026-12-01)
+    labels_at: fit
+    note:   # the February slide's generic line(s) only (director 2026-12-01)
+      - "Ratio per cell, then mean of the FOV's cells; one line per FOV"
+  - title: "TGT Under Cells / Away From Cells (Mean Of Cells)"
+    experiment: "September 2026, EMCCD"   # FF 2026-12-01: "this looks ok." (per-well example)
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/two_exp/grids/cell_over_away_mean_emccd_sept/cell_over_away_mean_emccd_sept.png"   # per-cell implementer v8, sent before its figure review (FF "asap", 2026-12-01)
+    labels_at: fit
+    note:
+      - "Ratio per cell, then mean of the FOV's cells; one line per FOV"
+      - "Per-cell measure: IRM frames only; each line ends at its movie's last IRM frame"   # FF 2026-12-01, relayed by TGT experiment 2026 analysis plan (shown the exact lines, "a yes to all three is enough"): "yes"
+  - title: "TGT Under Cells / Away From Cells (Mean Of Cells), Per Well"
+    experiment: "September 2026, EMCCD"   # FF 2026-12-01: "this looks ok." (per-well example)
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/two_exp/per_well/cell_over_away_mean_sept/per_well_cell_over_away_mean_sept.png"   # per-well implementer v7, figure-reviewer PASS (2026-12-01)
+    labels_at: fit
+    note:   # old September per-well notes, first line now the accepted one # FF 2026-12-01: "this looks ok." (per-well example)
+      - "One dot per FOV, value at its last frame. Black line: median of the well."
+      - "Per-cell measure: IRM frames only; each line ends at its movie's last IRM frame"   # FF 2026-12-01, relayed by TGT experiment 2026 analysis plan (shown the exact lines, "a yes to all three is enough"): "yes"
+  # --- Coefficient Of Variation Of TGT Signal Under Cells ---
+  - title: "Fraction Of Cell Area With Low TGT Signal"
+    experiment: "Confocal"   # draft, not approved
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/two_exp/grids/low_area_mad3_confocal/low_area_mad3_confocal.png"   # per-cell implementer v9 (August, February 4 box, February 8, September; one confocal raw range 100-189.9), sent before its figure review (2026-12-01)
+    labels_at: fit
+    note:   # as the current deck's confocal slide; count checked on _unlit2 (2026-12-01): 24 of 34 (10 CAT, 14 FMC), FOVs whose per-cell mean line is 0 in every frame, all_experiments/v4/low_area_mad3_confocal/field_lines.csv
+      - "Low: TGT < median − 3× MAD of TGT away from cells (MAD: median absolute deviation); Gaussian smoothing 0.16 μm"
+      - "Per cell, whole outline."
+      - "September 25 2026: 21 of 30 FOVs zero throughout"   # numbers from TGT per-cell measurement (implementer) 2026-12-01 on excl66 field_lines.csv (10 CAT, 11 FMC; was 24 of 34); wording FF 2026-12-01, relayed: "Yes, prefix them"; count re-checked on v6 field_lines.csv (September 25: 24 of 34; August 21: 0 of 9)
+      - "August 21 2025: each line ends at its own movie's last frame."   # approved (FF 2026-12-01, "Yes, all three"); v9 picture shows August   # second sentence dropped 2026-12-01 (FF: "we need to fix wrong things"; CAT W2 FOV2 also excluded now)
+  - title: "Fraction Of Cell Area With Low TGT Signal"   # August 20 2025 (director 2026-12-01: after Confocal, before February)
+    experiment: "August 2025, EMCCD"   # draft (director 2026-12-01)
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/two_exp/grids/low_area_mad3_emccd_aug2025/low_area_mad3_emccd_aug2025.png"   # per-cell implementer v19_aug2025 (2026-12-01)
+    labels_at: fit
+    note:   # the February slide's generic line(s) only (director 2026-12-01)
+      - "Low: TGT < median − 3× MAD of TGT away from cells (MAD: median absolute deviation); Gaussian smoothing 1 pixel"
+      - "Per cell, whole outline."
+  - title: "Fraction Of Cell Area With Low TGT Signal"
+    experiment: "September 2026, EMCCD"   # FF 2026-12-01: "this looks ok." (per-well example)
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/two_exp/grids/low_area_mad3_emccd_sept/low_area_mad3_emccd_sept.png"   # per-cell implementer v8, sent before its figure review (FF "asap", 2026-12-01)
+    labels_at: fit
+    note:
+      - "Low: TGT < median − 3× MAD of TGT away from cells (MAD: median absolute deviation); Gaussian smoothing 1 pixel"
+      - "Per cell, whole outline."
+      - "Per-cell measure: IRM frames only; each line ends at its movie's last IRM frame"   # FF 2026-12-01, relayed by TGT experiment 2026 analysis plan (shown the exact lines, "a yes to all three is enough"): "yes"
+  - title: "Fraction Of Cell Area With Low TGT Signal, Per Well"
+    experiment: "September 2026, EMCCD"   # FF 2026-12-01: "this looks ok." (per-well example)
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/two_exp/per_well/low_area_mad3_sept/per_well_low_area_mad3_sept.png"   # per-well implementer v7, figure-reviewer PASS (2026-12-01)
+    labels_at: fit
+    note:   # old September per-well notes, first line now the accepted one # FF 2026-12-01: "this looks ok." (per-well example)
+      - "One dot per FOV, value at its last frame. Black line: median of the well."
+      - "Per cell, whole outline."
+      - "Per-cell measure: IRM frames only; each line ends at its movie's last IRM frame"   # FF 2026-12-01, relayed by TGT experiment 2026 analysis plan (shown the exact lines, "a yes to all three is enough"): "yes"
+  # --- Fraction Of Cell Area With High TGT Signal ---
+  - title: "Fraction Of Cell Area With High TGT Signal"
+    experiment: "Confocal"   # draft, not approved
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/two_exp/grids/high_area_mad3_confocal/high_area_mad3_confocal.png"   # per-cell implementer v9 (August, February 4 box, February 8, September; one confocal raw range 100-189.9), sent before its figure review (2026-12-01)
+    labels_at: fit
+    note:   # as the current deck's confocal slide
+      - "High: TGT > median + 3× MAD of TGT away from cells (MAD: median absolute deviation); Gaussian smoothing 0.16 μm"
+      - "Per cell, whole outline."
+      - "August 21 2025: each line ends at its own movie's last frame."   # approved (FF 2026-12-01, "Yes, all three"); v9 picture shows August   # second sentence dropped 2026-12-01 (FF: "we need to fix wrong things"; CAT W2 FOV2 also excluded now)
+  - title: "Fraction Of Cell Area With High TGT Signal"   # August 20 2025 (director 2026-12-01: after Confocal, before February)
+    experiment: "August 2025, EMCCD"   # draft (director 2026-12-01)
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/two_exp/grids/high_area_mad3_emccd_aug2025/high_area_mad3_emccd_aug2025.png"   # per-cell implementer v19_aug2025 (2026-12-01)
+    labels_at: fit
+    note:   # the February slide's generic line(s) only (director 2026-12-01)
+      - "High: TGT > median + 3× MAD of TGT away from cells (MAD: median absolute deviation); Gaussian smoothing 1 pixel"
+      - "Per cell, whole outline."
+  - title: "Fraction Of Cell Area With High TGT Signal"
+    experiment: "September 2026, EMCCD"   # FF 2026-12-01: "this looks ok." (per-well example)
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/two_exp/grids/high_area_mad3_emccd_sept/high_area_mad3_emccd_sept.png"   # per-cell implementer v8, sent before its figure review (FF "asap", 2026-12-01)
+    labels_at: fit
+    note:
+      - "High: TGT > median + 3× MAD of TGT away from cells (MAD: median absolute deviation); Gaussian smoothing 1 pixel"
+      - "Per cell, whole outline."
+      - "Per-cell measure: IRM frames only; each line ends at its movie's last IRM frame"   # FF 2026-12-01, relayed by TGT experiment 2026 analysis plan (shown the exact lines, "a yes to all three is enough"): "yes"
+  - title: "Fraction Of Cell Area With High TGT Signal, Per Well"
+    experiment: "September 2026, EMCCD"   # FF 2026-12-01: "this looks ok." (per-well example)
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/two_exp/per_well/high_area_mad3_sept/per_well_high_area_mad3_sept.png"   # per-well implementer v7, figure-reviewer PASS (2026-12-01)
+    labels_at: fit
+    note:   # old September per-well notes, first line now the accepted one # FF 2026-12-01: "this looks ok." (per-well example)
+      - "One dot per FOV, value at its last frame. Black line: median of the well."
+      - "Per cell, whole outline."
+      - "Per-cell measure: IRM frames only; each line ends at its movie's last IRM frame"   # FF 2026-12-01, relayed by TGT experiment 2026 analysis plan (shown the exact lines, "a yes to all three is enough"): "yes"
+
+  - title: "Coefficient Of Variation Of TGT Signal Under Cells"
+    experiment: "Confocal"   # draft, not approved
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/two_exp/grids/cv_under_cells_confocal/cv_under_cells_confocal.png"   # per-cell implementer v9 (August, February 4 box, February 8, September; one confocal raw range 100-189.9), sent before its figure review (2026-12-01)
+    labels_at: fit
+    note:   # as the current deck's confocal slide
+      - "SD / mean of TGT over pixels under cells in every IRM frame; one line per FOV"
+      - "August 21 2025: each line ends at its own movie's last frame."   # approved (FF 2026-12-01, "Yes, all three"); applies: CAT W2 p03 excluded in every v6 confocal metric (plot_log EXCLUSION)   # second sentence dropped 2026-12-01 (FF: "we need to fix wrong things"; CAT W2 FOV2 also excluded now)
+  - title: "Coefficient Of Variation Of TGT Signal Under Cells"   # August 20 2025 (director 2026-12-01: after Confocal, before February)
+    experiment: "August 2025, EMCCD"   # draft (director 2026-12-01)
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/two_exp/grids/cv_under_cells_emccd_aug2025/cv_under_cells_emccd_aug2025.png"   # per-cell implementer v19_aug2025 (2026-12-01)
+    labels_at: fit
+    note:   # the February slide's generic line(s) only (director 2026-12-01)
+      - "SD / mean of TGT over pixels under cells in every IRM frame; one line per FOV"
+  - title: "Coefficient Of Variation Of TGT Signal Under Cells"
+    experiment: "September 2026, EMCCD"   # FF 2026-12-01: "this looks ok." (per-well example)
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/two_exp/grids/cv_under_cells_emccd_sept/cv_under_cells_emccd_sept.png"   # per-cell implementer v8, sent before its figure review (FF "asap", 2026-12-01)
+    labels_at: fit
+    note:
+      - "SD / mean of TGT over pixels under cells in every IRM frame; one line per FOV"
+  - title: "Coefficient Of Variation Of TGT Signal Under Cells, Per Well"
+    experiment: "September 2026, EMCCD"   # FF 2026-12-01: "this looks ok." (per-well example)
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/two_exp/per_well/cv_under_cells_sept/per_well_cv_under_cells_sept.png"   # per-well implementer v7, figure-reviewer PASS (2026-12-01)
+    labels_at: fit
+    note:   # old September per-well notes, first line now the accepted one # FF 2026-12-01: "this looks ok." (per-well example)
+      - "One dot per FOV, value at its last frame. Black line: median of the well."
+  # --- TGT Signal Under Cells Relative To First Frame ---
+  - title: "TGT Signal Under Cells Relative To First Frame"
+    experiment: "Confocal"   # draft, not approved
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/two_exp/grids/under_rise_confocal/under_rise_confocal.png"   # per-cell implementer v9 (August, February 4 box, February 8, September; one confocal raw range 100-189.9), sent before its figure review (2026-12-01)
+    labels_at: fit
+    note:   # the EMCCD slide's first line word for word, no lamp line (director 2026-12-01)
+      - "Mean TGT over pixels under a cell in every IRM frame, each frame / first frame; one line per FOV"
+      - "August 21 2025: each line ends at its own movie's last frame."   # approved (FF 2026-12-01, "Yes, all three"); applies: CAT W2 p03 excluded in every v6 confocal metric (plot_log EXCLUSION)   # second sentence dropped 2026-12-01 (FF: "we need to fix wrong things"; CAT W2 FOV2 also excluded now)
+  - title: "TGT Signal Under Cells Relative To First Frame"   # August 20 2025 (director 2026-12-01: after Confocal, before February)
+    experiment: "August 2025, EMCCD"   # draft (director 2026-12-01)
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/two_exp/grids/under_rise_emccd_aug2025/under_rise_emccd_aug2025.png"   # per-cell implementer v19_aug2025 (2026-12-01)
+    labels_at: fit
+    note:   # the February slide's generic line(s) only (director 2026-12-01)
+      - "Mean TGT over pixels under a cell in every IRM frame, each frame / first frame; one line per FOV"
+  - title: "TGT Signal Under Cells Relative To First Frame"
+    experiment: "September 2026, EMCCD"   # FF 2026-12-01: "this looks ok." (per-well example)
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/two_exp/grids/under_rise_emccd_sept/under_rise_emccd_sept.png"   # per-cell implementer v8, sent before its figure review (FF "asap", 2026-12-01)
+    labels_at: fit
+    note:
+      - "Mean TGT over pixels under a cell in every IRM frame, each frame / first frame; one line per FOV"
+  - title: "TGT Signal Under Cells Relative To First Frame, Per Well"
+    experiment: "September 2026, EMCCD"   # FF 2026-12-01: "this looks ok." (per-well example)
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/two_exp/per_well/under_rise_sept/per_well_under_rise_sept.png"   # per-well implementer v9, figure-reviewer PASS (2026-12-01)
+    labels_at: fit
+    note:   # the accepted per-well note and the 20260924 line
+      - "One dot per FOV, value at its last frame. Black line: median of the well."
+  # --- Mean Raw TGT Signal Away From Cells ---
+  - title: "Mean Raw TGT Signal Away From Cells"
+    experiment: "Confocal"   # draft, not approved
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/two_exp/grids/away_raw_confocal/away_raw_confocal.png"   # per-cell implementer v9 (August, February 4 box, February 8, September; one confocal raw range 100-189.9), sent before its figure review (2026-12-01)
+    labels_at: fit
+    note:   # the EMCCD slide's first line word for word, no lamp line (director 2026-12-01)
+      - "Mean raw TGT signal over pixels away from cells; camera offset not subtracted; one line per FOV"
+      - "August 21 2025: each line ends at its own movie's last frame."   # approved (FF 2026-12-01, "Yes, all three"); applies: CAT W2 p03 excluded in every v6 confocal metric (plot_log EXCLUSION)   # second sentence dropped 2026-12-01 (FF: "we need to fix wrong things"; CAT W2 FOV2 also excluded now)
+  - title: "Mean Raw TGT Signal Away From Cells"   # August 20 2025 (director 2026-12-01: after Confocal, before February)
+    experiment: "August 2025, EMCCD"   # draft (director 2026-12-01)
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/two_exp/grids/away_raw_emccd_aug2025/away_raw_emccd_aug2025.png"   # per-cell implementer v19_aug2025 (2026-12-01)
+    labels_at: fit
+    note:   # the February slide's generic line(s) only (director 2026-12-01)
+      - "Mean raw TGT signal over pixels away from cells; camera offset not subtracted; one line per FOV"
+  - title: "Mean Raw TGT Signal Away From Cells"
+    experiment: "September 2026, EMCCD"   # FF 2026-12-01: "this looks ok." (per-well example)
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/two_exp/grids/away_raw_emccd_sept/away_raw_emccd_sept.png"   # per-cell implementer v8, sent before its figure review (FF "asap", 2026-12-01)
+    labels_at: fit
+    note:
+      - "Mean raw TGT signal over pixels away from cells; camera offset not subtracted; one line per FOV"
+  - title: "Mean Raw TGT Signal Away From Cells, Per Well"
+    experiment: "September 2026, EMCCD"   # FF 2026-12-01: "this looks ok." (per-well example)
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/two_exp/per_well/away_raw_sept/per_well_away_raw_sept.png"   # per-well implementer v14 (one EMCCD raw scale, -1000 to 12710), figure-reviewer PASS on recheck (2026-12-01)
+    labels_at: fit
+    note:   # the accepted per-well note and the 20260924 line; lamp line: director 2026-12-01; draft until FF says yes (not in the approved-text file)
+      - "One dot per FOV, value at its last frame. Black line: median of the well."
+  # --- Mean Raw TGT Signal Under Cells ---
+  - title: "Mean Raw TGT Signal Under Cells"
+    experiment: "Confocal"   # draft, not approved
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/two_exp/grids/under_raw_confocal/under_raw_confocal.png"   # per-cell implementer v9 (August, February 4 box, February 8, September; one confocal raw range 100-189.9), sent before its figure review (2026-12-01)
+    labels_at: fit
+    note:   # the EMCCD slide's first line word for word, no lamp line (director 2026-12-01)
+      - "Mean raw TGT signal over pixels under a cell in every IRM frame; camera offset not subtracted; one line per FOV"
+      - "August 21 2025: each line ends at its own movie's last frame."   # approved (FF 2026-12-01, "Yes, all three"); applies: CAT W2 p03 excluded in every v6 confocal metric (plot_log EXCLUSION)   # second sentence dropped 2026-12-01 (FF: "we need to fix wrong things"; CAT W2 FOV2 also excluded now)
+  - title: "Mean Raw TGT Signal Under Cells"   # August 20 2025 (director 2026-12-01: after Confocal, before February)
+    experiment: "August 2025, EMCCD"   # draft (director 2026-12-01)
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/two_exp/grids/under_raw_emccd_aug2025/under_raw_emccd_aug2025.png"   # per-cell implementer v19_aug2025 (2026-12-01)
+    labels_at: fit
+    note:   # the February slide's generic line(s) only (director 2026-12-01)
+      - "Mean raw TGT signal over pixels under a cell in every IRM frame; camera offset not subtracted; one line per FOV"
+  - title: "Mean Raw TGT Signal Under Cells"
+    experiment: "September 2026, EMCCD"   # FF 2026-12-01: "this looks ok." (per-well example)
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/two_exp/grids/under_raw_emccd_sept/under_raw_emccd_sept.png"   # per-cell implementer v8, sent before its figure review (FF "asap", 2026-12-01)
+    labels_at: fit
+    note:
+      - "Mean raw TGT signal over pixels under a cell in every IRM frame; camera offset not subtracted; one line per FOV"
+  - title: "Mean Raw TGT Signal Under Cells, Per Well"
+    experiment: "September 2026, EMCCD"   # FF 2026-12-01: "this looks ok." (per-well example)
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/two_exp/per_well/under_raw_sept/per_well_under_raw_sept.png"   # per-well implementer v14 (one EMCCD raw scale, -1000 to 12710), figure-reviewer PASS on recheck (2026-12-01)
+    labels_at: fit
+    note:   # the accepted per-well note and the 20260924 line; lamp line: director 2026-12-01; draft until FF says yes (not in the approved-text file)
+      - "One dot per FOV, value at its last frame. Black line: median of the well."
+  # --- Cluster example (FF 2026-12-01: "Keep the one slide"): old deck slide 19 unchanged ---
+  - title: "Detecting TGT Clusters Under Cells"
+    pair:
+      - png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/peak_to_mean/all_k2_20261124_143255/deck_candidates_v3/cell_20260923_CAT_W2_12_pN_50percent_500ms_005_p06_trk004_f29_peak_to_mean_pair.png"
+        label: "CAT W2 FOV6"
+        ctype: "CAT"
+      - png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/peak_to_mean/all_k2_20261124_143255/deck_candidates_v3/cell_20260923_FMC_W5_12_pN_50percent_500ms_009_p10_trk007_f29_peak_to_mean_pair.png"
+        label: "FMC W5 FOV10"
+        ctype: "FMC"
+    note:
+      - "Cluster: 2 or more connected pixels above median + 2× MAD of the band-passed TGT in the cell"
+      - "Band-pass: Gaussian smoothing 1 pixel, minus the mean of a 7 × 7 pixel box"
+      - "MAD from the values at or below the median"
+      - "Yellow: cluster edges; magenta: cluster centers; red: cell outline; scale bar 5 μm"
+      - "20260923, last IRM frame; cells chosen to show low TGT signal under the cell"
+  # --- Median Peak / Mean Of TGT Clusters ---
+  # Both cluster metrics stay (FF 2026-12-01, relayed, asked "Leave the two cluster metrics out of the results deck for now?"):
+  # "Keep, marked band-pass". Note lines for both cameras wait for FF's approval; hold the build by hand until they arrive.
+  - title: "Median Peak / Mean Of TGT Clusters"
+    experiment: "Confocal"   # draft, not approved
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/two_exp/grids_peak/peak_median_confocal/peak_median_confocal.png"   # v4 _unlit2 (cells touching the unlit region dropped everywhere; FF 2026-12-01: "Yes, drop everywhere"), per-cell implementer, figure-reviewer checked (2026-12-01)
+    labels_at: fit
+    note:   # the EMCCD lines, for both cameras (FF 2026-12-01, relayed: "Yes, use them")
+      - "Per cluster: brightest pixel / mean TGT of the cell; median of the cell's clusters"
+      - "Then mean of the FOV's cells; one line per FOV"
+      - "Clusters found with the band-pass method"   # FF 2026-12-01, relayed: "Yes, use them"; picture smaller: "Smaller for now"
+  - title: "Median Peak / Mean Of TGT Clusters"
+    experiment: "EMCCD"   # draft, not approved
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/two_exp/grids_peak/peak_median_emccd/peak_median_emccd.png"   # per-cell implementer v3, figure-reviewer PASS; relayed by the director 2026-12-01
+    labels_at: fit
+    note:
+      - "Per cluster: brightest pixel / mean TGT of the cell; median of the cell's clusters"
+      - "Then mean of the FOV's cells; one line per FOV"
+      - "Clusters found with the band-pass method"   # FF 2026-12-01, relayed: "Yes, use them"; picture smaller: "Smaller for now"
+  - title: "Median Peak / Mean Of TGT Clusters, Per Well"
+    experiment: "September 2026, EMCCD"   # FF 2026-12-01: "this looks ok." (per-well example)
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/per_well/peak_median_sept/per_well_peak_median_sept.png"   # per-well implementer v10, figure-reviewer PASS (2026-12-01); TO BE REPLACED after the new spot rule
+    labels_at: fit
+    note:   # the accepted per-well note and the 20260924 line
+      - "One dot per FOV, value at its last frame. Black line: median of the well."
+      - "Per-cell measure: IRM frames only; each line ends at its movie's last IRM frame"   # FF 2026-12-01, relayed by TGT experiment 2026 analysis plan (shown the exact lines, "a yes to all three is enough"): "yes"
+      - "Clusters found with the band-pass method"   # FF 2026-12-01, relayed: "Yes, use them"; picture smaller: "Smaller for now"
+  # --- TGT Clusters Per μm² Under Cells ---
+  - title: "TGT Clusters Per μm² Under Cells"
+    experiment: "Confocal"   # draft, not approved
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/two_exp/grids_peak/clusters_per_um2_confocal/clusters_per_um2_confocal.png"   # v4 _unlit2 (cells touching the unlit region dropped everywhere; FF 2026-12-01: "Yes, drop everywhere"), per-cell implementer, figure-reviewer checked (2026-12-01)
+    labels_at: fit
+    note:   # the EMCCD lines, for both cameras (FF 2026-12-01, relayed: "Yes, use them")
+      - "Number of clusters / cell area, per cell; then mean of the FOV's cells; one line per FOV"
+      - "Clusters found with the band-pass method"   # FF 2026-12-01, relayed: "Yes, use them"; picture smaller: "Smaller for now"
+  - title: "TGT Clusters Per μm² Under Cells"
+    experiment: "EMCCD"   # draft, not approved
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/two_exp/grids_peak/clusters_per_um2_emccd/clusters_per_um2_emccd.png"   # per-cell implementer v3, figure-reviewer PASS; relayed by the director 2026-12-01
+    labels_at: fit
+    note:
+      - "Number of clusters / cell area, per cell; then mean of the FOV's cells; one line per FOV"
+      - "Clusters found with the band-pass method"   # FF 2026-12-01, relayed: "Yes, use them"; picture smaller: "Smaller for now"
+  - title: "TGT Clusters Per μm² Under Cells, Per Well"
+    experiment: "September 2026, EMCCD"   # FF 2026-12-01: "this looks ok." (per-well example)
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/per_well/clusters_per_um2_sept/per_well_clusters_per_um2_sept.png"   # per-well implementer v10, figure-reviewer PASS (2026-12-01); TO BE REPLACED after the new spot rule
+    labels_at: fit
+    note:   # the accepted per-well note and the 20260924 line
+      - "One dot per FOV, value at its last frame. Black line: median of the well."
+      - "Per-cell measure: IRM frames only; each line ends at its movie's last IRM frame"   # FF 2026-12-01, relayed by TGT experiment 2026 analysis plan (shown the exact lines, "a yes to all three is enough"): "yes"
+      - "Clusters found with the band-pass method"   # FF 2026-12-01, relayed: "Yes, use them"; picture smaller: "Smaller for now"

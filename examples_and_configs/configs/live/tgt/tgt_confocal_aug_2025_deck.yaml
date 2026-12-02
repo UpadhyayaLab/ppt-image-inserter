@@ -1,0 +1,65 @@
+# TGT August 2025 confocal movie deck (movie pairs). Same layout and rules as tgt_confocal_sept_2026_deck.yaml
+# (TGT_confocal_Sept_2026.pptx). Approved by FF 2026-12-01, relayed by the director "TGT experiment 2026 analysis plan":
+# movie decks "yes - but after the data decks", then "send messages about movie decks now I want those asap".
+# Movies: "TGT confocal: Aug 2025 and Sept 2026 (implementer)", 2026-12-01 (cat_fmc_20250821_confocal_excl60L2_mf_v1).
+# Numbers: "TGT per-cell measurement (implementer)", 2026-12-01, fov_slide_numbers/confocal_v5_aug_feb_unlit2.
+# Text: the September confocal deck's lines with dates changed; force words dropped from the title (force not in any
+# config; director 2026-12-01: "drop the force words and add nothing"); wells / FOVs / frames / IRM from FF's approved
+# away-deck lines (tgt_signal_away_all_experiments_deck.yaml, "Confocal Movies").
+# Build (movie pairs need --out):
+#   python examples_and_configs\tgt\build_cat_fmc_slides.py --config examples_and_configs\configs\live\tgt\tgt_confocal_aug_2025_deck.yaml --pairs --out K:\FF\PPT\PPT_autogeneration\TGT\TGT_confocal_Aug_2025.pptx
+output: "K:/FF/PPT/PPT_autogeneration/TGT/TGT_confocal_Aug_2025.pptx"   # file name proposed by the director 2026-12-01
+approved_text: "cat_fmc_approved_text.yaml"
+
+fov_numbers:
+  csv: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/measurements/fov_slide_numbers/excl66_confocal_aug_feb/fov_slide_numbers.csv"
+  columns: [away_rise, ratio_last, low_last_pooled, high_last_pooled]
+  # Spot rows and the "TGT signal (counts)" table, as the test slide TGT_spot_rows_test.pptx v6 (FF 2026-12-02,
+  # relayed by the director: "yes" to the rollout; counts csv and "one decimal as now" from the director 2026-12-02).
+  spot_rows:
+    p10_mad: "3X"   # the 10th-percentile section first, no cell-threshold section (the director 2026-12-02, FF: "with the key measure for each cell")
+    cv_row: true   # the director 2026-12-02, mean round
+    spr_section: true   # bright spots replace the 10th-percentile section; the director 2026-12-02, bright-spot round
+    away_section: false   # FF via the director 2026-12-02: the away section "should go too"
+    csv: {"20250821_confocal": "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/measurements/spots_two_refs_v5_mean/20250821_confocal/per_movie_last_frame.csv"}
+    counts_csv: {"20250821_confocal": "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/measurements/movie_slide_table_mean_v1/20250821_confocal/movie_slide_table.csv"}
+  definitions_by_day:   # the v6 footer (the director's draft on the test slide), "I away" written Iaway for the subscript
+    "20250821_confocal":
+      - "I: TGT, offset subtracted, smoothed (Gaussian, 0.16 μm). Iaway: median of I at least 0.5 μm from every object in every IRM frame. Pixels outside yellow line left out."   # the summary decks' three lines (the director 2026-12-02)
+      - "Cell rows: mean over every cell in the frame; 0.5 μm at the outline left out. MAD: median absolute deviation. Brightest 5%: mean of a cell's brightest 5% of pixels."   # the summary decks' three lines (the director 2026-12-02)
+      - "Spots: touching pixels above the threshold, at least about 0.05 μm². Spot peak: brightest pixel of a spot (cells with a spot). Whole FOV: all cells pooled."   # the summary decks' three lines (the director 2026-12-02)
+
+title_page:
+  title: "CAT and FMC CAR T Cells on TGT Surfaces, August 2025"   # Sept deck title, date changed, force dropped
+  subtitle: "IRM and TGT Confocal Movies, 20250821"   # Sept deck subtitle, date changed (this agent's draft there, not approved)
+
+details: []
+figures: []
+
+days:
+  - day: "20250821_confocal"
+    details:
+      - title: "August 2025 Confocal Movies"   # Sept deck title, date changed
+        bullets:
+          - "August 21 2025: 10 FOVs in four movies (CAT and FMC) of 7, 13, 17 and 30 min; TGT every 15 s; IRM in every frame or in every 4th frame, depending on the movie; laser power 50"   # FF's approved away-deck line
+          - "Spinning disk light path, 100x oil objective, Prime BSI camera"
+          - "2048 x 2048 pixels, 0.064 μm per pixel; movies shown as 4 x 4 pixel means"
+          - "TGT: 561 nm laser, 500 ms. IRM: 100 ms"   # FF's approved away-deck line (Sept deck adds ", every frame")
+          - "Camera offset: 100 counts (needs to be confirmed)"
+          - "Not corrected: uneven 561 illumination"
+          - "Left out of all measures: the part of the FOV that is not illuminated (yellow line); cells that touch it are not used"
+    movies_root: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/first_look/cat_fmc_20250821_confocal_excl60L2_mf_v1"   # yellow line: 60% two-piece lit region
+
+# Removed FOV, marked as the September EMCCD deck marks them (director 2026-12-01). Mark wording from the
+# director 2026-12-01, using the reason in FF's approved note line "CAT W2 FOV3 left out (signal at the
+# camera's zero level)".
+# Excluded movies (FF 2026-12-01, relayed by the director: "there are artifacts in many movies. we should exclude these
+# from analysis", mark "just excluded."; list "Yes, those two"): CAT W2 FOV2 (new) and FOV3 (removed before: signal at
+# the camera's zero level). The numbers csv still says removed=no for FOV2 until the redraw; its numbers are blanked.
+removed_fovs:
+  - day: "20250821_confocal"
+    well: "CAT_W2"
+    positions: [2, 3]
+    mark: "Excluded"
+
+# fov_means (the old means table) dropped: the counts table now comes from fov_numbers.spot_rows.counts_csv.

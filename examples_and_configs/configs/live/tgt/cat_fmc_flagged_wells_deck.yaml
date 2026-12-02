@@ -5,7 +5,7 @@
 # well in the main deck's movie-slide format (same movies, version "movie"), one well after the other.
 # Superseded by tgt_flagged_fields_deck.yaml (FF rejected this all-fields version); the deck file was renamed 2026-11-23.
 stop_build: "superseded by tgt_flagged_fields_deck.yaml (built by build_tgt_flagged_fields.py)"
-output: "K:/FF/PPT/PPT_autogeneration/TGT/tgt_removed_fovs_sept_2026.pptx"
+output: "K:/FF/PPT/PPT_autogeneration/TGT/TGT_removed_FOVs_EMCCD_Sept_2026.pptx"
 approved_text: "cat_fmc_flagged_wells_approved_text.yaml"
 
 title_page:

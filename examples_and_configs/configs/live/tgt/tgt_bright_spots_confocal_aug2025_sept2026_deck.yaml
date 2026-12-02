@@ -1,0 +1,251 @@
+# TGT bright spots under cells, confocal only: August 21 2025 and September 25 2026 (FF 2026-12-02: "new deck", relayed by
+# the director "TGT experiment 2026 analysis plan"). Order (director 2026-12-02): title; four methods slides; example CAT;
+# example FMC; then one slide per measure with a plot over time (10 now, 3 more after a rerun), slide title = the measure
+# name, no footnote unless the director sends one. The plot slides are added when "TGT per-cell measurement
+# (implementer)" has drawn them (figure box 3925 x 1713 px, no word line; 3925 x 1546 px with one).
+# Build (no movies), FF's standing go 2026-12-02 ("you need to go without my approval going forward! standing go"):
+#   python examples_and_configs\tgt\build_cat_fmc_slides.py --config examples_and_configs\configs\live\tgt\tgt_bright_spots_confocal_aug2025_sept2026_deck.yaml
+output: "K:/FF/PPT/PPT_autogeneration/TGT/TGT_bright_spots_confocal_Aug2025_Sept2026.pptx"   # name from FF via the director
+approved_text: "cat_fmc_approved_text.yaml"
+
+title_page:
+  title: "CAT and FMC CAR T Cells, Bright TGT Under Cells, Confocal, August 2025 And September 2026"   # draft, director 2026-12-02
+  subtitle: ""
+
+# Methods slides: FF 2026-12-02 "ok" (relayed; in the approved-text file).
+details:
+  - title: "TGT Image And Surface Away From Cells"
+    bullets:
+      - "TGT image: camera offset of 100 counts subtracted, then smoothed with a 0.16 μm Gaussian"
+      - "Away from cells: pixels at least 0.5 μm from every object in every IRM frame"
+      - "Iaway: median of the TGT image away from cells, in each frame"
+      - "Left out: the part of the FOV that is not illuminated (yellow line); cells that touch it are not used"
+  - title: "Cells"
+    bullets:
+      - "Cells: objects of 12.8 μm² or more"
+      - "Pixels within 0.5 μm of the cell outline are left out"
+      - "Two sets of cells: tracked through every IRM frame of the movie, or every cell present in the frame"
+      - "One value per movie and frame: median over its cells"
+  - title: "Brightness Under Cells"
+    bullets:
+      - "Iunder / Iaway: mean of a cell's pixels / Iaway"
+      - "Area below: % of a cell's pixels below Iaway − 2X MAD (MAD of the TGT image away from cells)"
+      - "Brightest 5% / cell mean: mean of the brightest 5% of a cell's pixels / mean of all its pixels"   # FF via the director 2026-12-02
+  - title: "Spots"   # bullets: the director 2026-12-02 (FF: "ok fix all of these"); draft where changed
+    bullets:
+      - "Spots: touching pixels above a threshold, covering at least about 0.05 μm²"
+      - "Cell threshold: the cell's median + 2X MAD (MAD from the values at or below the median)"
+      - "Away threshold: Iaway + 2X MAD"
+      - "% of cell area above threshold: pixels in spots / all pixels of the cell"
+      - "Spot peak: brightest pixel of a spot; per cell, the median over its spots"
+      - "Cells without a spot have no spot peak"
+
+days: []   # no movies
+
+figures:   # examples added 2026-12-02 (titles: director, draft); plot slides follow when the paths arrive
+  # Slide order (FF 2026-12-02, relayed by the director: "yes do this"; "peak/mean should go right after example
+  # images", "the away/under plots and such shold go earlier"): away/under plots, examples, spot area, peak, top 5% / 1%
+  # (spot area first: FF 2026-12-02, relayed: "first spot metric should be fraction of area actually!").
+  # Example slides (figure-reviewer PASS per the director), CAT before FMC, now in the side layout
+  # with bullets (the approved caption paragraph replaced, director 2026-12-02).
+  # Plot slides, side layout: figure left; right: CAT / FMC, one bullet (what is plotted; takeaways and the grey line removed 2026-12-02, FF via the
+  # director: "I cannot trust you to interpret anything here. I guess just pull takeaways") (FF 2026-12-02, relayed: "we need bullets - clearly and concisely explaining
+  # things. do not mention # of fov"; "there are horrible walls of teext. you should cite specific numbers less").
+  # 13 figures, spot_suite v5 (director 2026-12-02: only figure 01 changed), 2320 x 1807 px. Titles and all side
+  # text: draft, from the director 2026-12-02. "Iaway" is set with a subscript.
+  - title: "TGT Away From Cells, Relative To The First Frame"   # the director 2026-12-02 (FF: "ok fix all of these"), draft
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spot_suite/v8/01_away_over_first/01_away_over_first.png"
+    side:   # bullets: the director 2026-12-02 (FF: "every slide must be close to self-contiained"), draft
+      all_regular: true
+      pt: 16   # one size for the 13 plot slides: the largest the fullest (10_away_peak_over_cell, seven bullets) fits (measured)
+      bullets:
+        - "Iaway: median TGT away from cells in each frame (pixels at least 0.5 μm from every object in every IRM frame)"
+        - "Plotted: Iaway / its value in the first frame"
+      p: ["p < 0.001"]   # upper right (tracked) then lower right (every cell); rank_sum_..._cart.csv, by script
+      footer: "p: rank-sum test at the final timepoint, CAT vs FMC, September 25, one value per FOV."   # draft, the director 2026-12-02
+  - title: "TGT Under Cells / TGT Away From Cells"   # the director 2026-12-02 (FF: "ok fix all of these"), draft
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spot_suite/v8/02_cell_over_away/02_cell_over_away.png"
+    side:   # bullets: the director 2026-12-02 (FF: "every slide must be close to self-contiained"), draft
+      all_regular: true
+      pt: 16   # one size for the 13 plot slides: the largest the fullest (10_away_peak_over_cell, seven bullets) fits (measured)
+      bullets:
+        - "Cell mean: mean TGT of the cell's pixels"
+        - "Pixels within 0.5 μm of the cell outline are left out"
+        - "Iaway: median TGT away from cells in each frame (pixels at least 0.5 μm from every object in every IRM frame)"
+        - "Plotted: cell mean / Iaway"
+      p: ["p = 0.26", "p = 0.70"]   # upper right (tracked) then lower right (every cell); rank_sum_..._cart.csv, by script
+      footer: "p: rank-sum test at the final timepoint, CAT vs FMC, September 25, one value per FOV."   # draft, the director 2026-12-02
+  - title: "% Of Cell Area Below Iaway − 2X MAD"   # the director 2026-12-02 (FF: "ok fix all of these"), draft
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spot_suite/v8/03_area_below_away/03_area_below_away.png"
+    side:   # bullets: the director 2026-12-02 (FF: "every slide must be close to self-contiained"), draft
+      all_regular: true
+      pt: 16   # one size for the 13 plot slides: the largest the fullest (10_away_peak_over_cell, seven bullets) fits (measured)
+      bullets:
+        - "Iaway: median TGT away from cells in each frame (pixels at least 0.5 μm from every object in every IRM frame)"
+        - "MAD: median absolute deviation of TGT away from cells"
+        - "Pixels within 0.5 μm of the cell outline are left out"
+        - "Plotted: % of the cell's pixels below Iaway − 2X MAD"
+      p: ["p = 0.12", "p = 0.78"]   # upper right (tracked) then lower right (every cell); rank_sum_..._cart.csv, by script
+      footer: "p: rank-sum test at the final timepoint, CAT vs FMC, September 25, one value per FOV."   # draft, the director 2026-12-02
+  - title: "Example Cells, CAT, August 21 2025"   # draft, director 2026-12-02
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_two_refs_v4/two_refs_cat_w1_fov1.png"
+    side:   # side layout (FF 2026-12-02, relayed: "images should be on left. describe in bullets not a wall of text"); draft, director 2026-12-02
+      labels: false
+      pt: 20   # the largest these two fit (measured); wider column than the plot slides
+      all_regular: true
+      bullets:
+        - "Smoothed TGT image, last frame"
+        - "Red: cell outline"
+        - "Cyan: 0.5 μm inside the outline; pixels between are left out"
+        - "Yellow: spots"
+        - "Middle: spots above the cell threshold (the cell's median + 2X MAD)"
+        - "Right: spots above the away threshold (Iaway + 2X MAD)"
+        - "Number: % of cell area above the threshold"
+        - "Gray scale set per cell"
+        - "Scale bar: 5 μm"
+  - title: "Example Cells, FMC, August 21 2025"   # draft, director 2026-12-02
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_two_refs_v4/two_refs_fmc_w1_fov1.png"
+    side:   # side layout (FF 2026-12-02, relayed: "images should be on left. describe in bullets not a wall of text"); draft, director 2026-12-02
+      labels: false
+      pt: 20   # the largest these two fit (measured); wider column than the plot slides
+      all_regular: true
+      bullets:
+        - "Smoothed TGT image, last frame"
+        - "Red: cell outline"
+        - "Cyan: 0.5 μm inside the outline; pixels between are left out"
+        - "Yellow: spots"
+        - "Middle: spots above the cell threshold (the cell's median + 2X MAD)"
+        - "Right: spots above the away threshold (Iaway + 2X MAD)"
+        - "Number: % of cell area above the threshold"
+        - "Gray scale set per cell"
+        - "Scale bar: 5 μm"
+  - title: "Cell Threshold: % Of Cell Area Above Threshold"   # the director 2026-12-02 (FF: "ok fix all of these"), draft
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spot_suite/v8/05_own_spot_area/05_own_spot_area.png"
+    side:   # bullets: the director 2026-12-02 (FF: "every slide must be close to self-contiained"), draft
+      all_regular: true
+      pt: 16   # one size for the 13 plot slides: the largest the fullest (10_away_peak_over_cell, seven bullets) fits (measured)
+      bullets:
+        - "Cell threshold: the cell's median + 2X MAD (MAD from the pixels at or below the median)"
+        - "Spots: touching pixels above the threshold, at least about 0.05 μm²"
+        - "Pixels within 0.5 μm of the cell outline are left out"
+        - "Plotted: % of the cell's area in spots above the threshold"
+      p: ["p = 0.011", "p = 0.062"]   # upper right (tracked) then lower right (every cell); rank_sum_..._cart.csv, by script
+      footer: "p: rank-sum test at the final timepoint, CAT vs FMC, September 25, one value per FOV."   # draft, the director 2026-12-02
+  - title: "Away Threshold: % Of Cell Area Above Threshold"   # the director 2026-12-02 (FF: "ok fix all of these"), draft
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spot_suite/v8/08_away_spot_area/08_away_spot_area.png"
+    side:   # bullets: the director 2026-12-02 (FF: "every slide must be close to self-contiained"), draft
+      all_regular: true
+      pt: 16   # one size for the 13 plot slides: the largest the fullest (10_away_peak_over_cell, seven bullets) fits (measured)
+      bullets:
+        - "Iaway: median TGT away from cells in each frame (pixels at least 0.5 μm from every object in every IRM frame)"
+        - "Away threshold: Iaway + 2X MAD (MAD: median absolute deviation of TGT away from cells)"
+        - "Spots: touching pixels above the threshold, at least about 0.05 μm²"
+        - "Pixels within 0.5 μm of the cell outline are left out"
+        - "Plotted: % of the cell's area in spots above the threshold"
+      p: ["p = 0.83", "p = 0.68"]   # upper right (tracked) then lower right (every cell); rank_sum_..._cart.csv, by script
+      footer: "p: rank-sum test at the final timepoint, CAT vs FMC, September 25, one value per FOV."   # draft, the director 2026-12-02
+  - title: "Cell Threshold: Spot Peak / Cell Mean"   # the director 2026-12-02 (FF: "ok fix all of these"), draft
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spot_suite/v8/06_own_peak_over_cell/06_own_peak_over_cell.png"
+    side:   # bullets: the director 2026-12-02 (FF: "every slide must be close to self-contiained"), draft
+      all_regular: true
+      pt: 16   # one size for the 13 plot slides: the largest the fullest (10_away_peak_over_cell, seven bullets) fits (measured)
+      bullets:
+        - "Cell threshold: the cell's median + 2X MAD (MAD from the pixels at or below the median)"
+        - "Spots: touching pixels above the threshold, at least about 0.05 μm²"
+        - "Spot peak: brightest pixel of a spot; per cell, the median over its spots"
+        - "Cell mean: mean TGT of the cell's pixels"
+        - "Pixels within 0.5 μm of the cell outline are left out"
+        - "Plotted: spot peak / cell mean"
+      p: ["p = 0.0044", "p = 0.0039"]   # upper right (tracked) then lower right (every cell); rank_sum_..._cart.csv, by script
+      footer: "p: rank-sum test at the final timepoint, CAT vs FMC, September 25, one value per FOV."   # draft, the director 2026-12-02
+  - title: "Away Threshold: Spot Peak / Cell Mean"   # the director 2026-12-02 (FF: "ok fix all of these"), draft
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spot_suite/v8/10_away_peak_over_cell/10_away_peak_over_cell.png"
+    side:   # bullets: the director 2026-12-02 (FF: "every slide must be close to self-contiained"), draft
+      all_regular: true
+      pt: 16   # one size for the 13 plot slides: the largest the fullest (10_away_peak_over_cell, seven bullets) fits (measured)
+      bullets:
+        - "Iaway: median TGT away from cells in each frame (pixels at least 0.5 μm from every object in every IRM frame)"
+        - "Away threshold: Iaway + 2X MAD (MAD: median absolute deviation of TGT away from cells)"
+        - "Spots: touching pixels above the threshold, at least about 0.05 μm²"
+        - "Spot peak: brightest pixel of a spot; per cell, the median over its spots"
+        - "Cell mean: mean TGT of the cell's pixels"
+        - "Pixels within 0.5 μm of the cell outline are left out"
+        - "Plotted: spot peak / cell mean"
+      p: ["p = 0.81", "p = 0.35"]   # upper right (tracked) then lower right (every cell); rank_sum_..._cart.csv, by script
+      footer: "p: rank-sum test at the final timepoint, CAT vs FMC, September 25, one value per FOV."   # draft, the director 2026-12-02
+  - title: "Cell Threshold: Spot Peak / TGT Away From Cells"   # the director 2026-12-02 (FF: "ok fix all of these"), draft
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spot_suite/v8/07_own_peak_over_away/07_own_peak_over_away.png"
+    side:   # bullets: the director 2026-12-02 (FF: "every slide must be close to self-contiained"), draft
+      all_regular: true
+      pt: 16   # one size for the 13 plot slides: the largest the fullest (10_away_peak_over_cell, seven bullets) fits (measured)
+      bullets:
+        - "Cell threshold: the cell's median + 2X MAD (MAD from the pixels at or below the median)"
+        - "Spots: touching pixels above the threshold, at least about 0.05 μm²"
+        - "Spot peak: brightest pixel of a spot; per cell, the median over its spots"
+        - "Pixels within 0.5 μm of the cell outline are left out"
+        - "Iaway: median TGT away from cells in each frame (pixels at least 0.5 μm from every object in every IRM frame)"
+        - "Plotted: spot peak / Iaway"
+      p: ["p = 0.59", "p = 0.12"]   # upper right (tracked) then lower right (every cell); rank_sum_..._cart.csv, by script
+      footer: "p: rank-sum test at the final timepoint, CAT vs FMC, September 25, one value per FOV."   # draft, the director 2026-12-02
+  - title: "Away Threshold: Spot Peak / TGT Away From Cells"   # the director 2026-12-02 (FF: "ok fix all of these"), draft
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spot_suite/v8/09_away_peak_over_away/09_away_peak_over_away.png"
+    side:   # bullets: the director 2026-12-02 (FF: "every slide must be close to self-contiained"), draft
+      all_regular: true
+      pt: 16   # one size for the 13 plot slides: the largest the fullest (10_away_peak_over_cell, seven bullets) fits (measured)
+      bullets:
+        - "Iaway: median TGT away from cells in each frame (pixels at least 0.5 μm from every object in every IRM frame)"
+        - "Away threshold: Iaway + 2X MAD (MAD: median absolute deviation of TGT away from cells)"
+        - "Spots: touching pixels above the threshold, at least about 0.05 μm²"
+        - "Spot peak: brightest pixel of a spot; per cell, the median over its spots"
+        - "Pixels within 0.5 μm of the cell outline are left out"
+        - "Plotted: spot peak / Iaway"
+      p: ["p = 0.22", "p = 0.12"]   # upper right (tracked) then lower right (every cell); rank_sum_..._cart.csv, by script
+      footer: "p: rank-sum test at the final timepoint, CAT vs FMC, September 25, one value per FOV."   # draft, the director 2026-12-02
+  - title: "Brightest 5% Under A Cell / Cell Mean"   # the director 2026-12-02 (FF: "ok fix all of these"), draft
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spot_suite/v8/04_top5_over_mean/04_top5_over_mean.png"
+    side:   # bullets: the director 2026-12-02 (FF: "every slide must be close to self-contiained"), draft
+      all_regular: true
+      pt: 16   # one size for the 13 plot slides: the largest the fullest (10_away_peak_over_cell, seven bullets) fits (measured)
+      bullets:
+        - "Brightest 5%: mean of the brightest 5% of the cell's pixels"
+        - "Cell mean: mean TGT of the cell's pixels"
+        - "Pixels within 0.5 μm of the cell outline are left out"
+        - "Plotted: brightest 5% / cell mean"
+      p: ["p = 0.93", "p = 0.83"]   # upper right (tracked) then lower right (every cell); rank_sum_..._cart.csv, by script
+      footer: "p: rank-sum test at the final timepoint, CAT vs FMC, September 25, one value per FOV."   # draft, the director 2026-12-02
+  - title: "Brightest 1% Under A Cell / Cell Mean"   # the director 2026-12-02 (FF: "ok fix all of these"), draft
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spot_suite/v8/12_top1_over_mean/12_top1_over_mean.png"
+    side:   # bullets: the director 2026-12-02 (FF: "every slide must be close to self-contiained"), draft
+      all_regular: true
+      pt: 16   # one size for the 13 plot slides: the largest the fullest (10_away_peak_over_cell, seven bullets) fits (measured)
+      bullets:
+        - "Brightest 1%: mean of the brightest 1% of the cell's pixels"
+        - "Cell mean: mean TGT of the cell's pixels"
+        - "Pixels within 0.5 μm of the cell outline are left out"
+        - "Plotted: brightest 1% / cell mean"
+      p: ["p = 0.83", "p = 0.36"]   # upper right (tracked) then lower right (every cell); rank_sum_..._cart.csv, by script
+      footer: "p: rank-sum test at the final timepoint, CAT vs FMC, September 25, one value per FOV."   # draft, the director 2026-12-02
+  - title: "Brightest 5% Under A Cell / TGT Away From Cells"   # the director 2026-12-02 (FF: "ok fix all of these"), draft
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spot_suite/v8/11_top5_over_away/11_top5_over_away.png"
+    side:   # bullets: the director 2026-12-02 (FF: "every slide must be close to self-contiained"), draft
+      all_regular: true
+      pt: 16   # one size for the 13 plot slides: the largest the fullest (10_away_peak_over_cell, seven bullets) fits (measured)
+      bullets:
+        - "Brightest 5%: mean of the brightest 5% of the cell's pixels"
+        - "Pixels within 0.5 μm of the cell outline are left out"
+        - "Iaway: median TGT away from cells in each frame (pixels at least 0.5 μm from every object in every IRM frame)"
+        - "Plotted: brightest 5% / Iaway"
+      p: ["p = 0.22", "p = 0.88"]   # upper right (tracked) then lower right (every cell); rank_sum_..._cart.csv, by script
+      footer: "p: rank-sum test at the final timepoint, CAT vs FMC, September 25, one value per FOV."   # draft, the director 2026-12-02
+  - title: "Brightest 1% Under A Cell / TGT Away From Cells"   # the director 2026-12-02 (FF: "ok fix all of these"), draft
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spot_suite/v8/13_top1_over_away/13_top1_over_away.png"
+    side:   # bullets: the director 2026-12-02 (FF: "every slide must be close to self-contiained"), draft
+      all_regular: true
+      pt: 16   # one size for the 13 plot slides: the largest the fullest (10_away_peak_over_cell, seven bullets) fits (measured)
+      bullets:
+        - "Brightest 1%: mean of the brightest 1% of the cell's pixels"
+        - "Pixels within 0.5 μm of the cell outline are left out"
+        - "Iaway: median TGT away from cells in each frame (pixels at least 0.5 μm from every object in every IRM frame)"
+        - "Plotted: brightest 1% / Iaway"
+      p: ["p = 0.12", "p = 0.63"]   # upper right (tracked) then lower right (every cell); rank_sum_..._cart.csv, by script
+      footer: "p: rank-sum test at the final timepoint, CAT vs FMC, September 25, one value per FOV."   # draft, the director 2026-12-02

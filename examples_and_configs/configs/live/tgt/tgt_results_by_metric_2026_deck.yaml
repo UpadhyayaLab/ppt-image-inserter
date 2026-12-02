@@ -1,0 +1,189 @@
+# TGT results grouped by metric, 2026: per metric the EMCCD slide (all April/May and September EMCCD days, 3 x 3), the
+# Confocal slide (September 25 2026), then the September per-well slide (director 2026-12-01, relaying FF). Titles and
+# notes copied word for word from tgt_results_deck.yaml (EMCCD and per-well slides: its September 2026 EMCCD section;
+# Confocal slides: its September 2026 Confocal section). v2 pictures: figure-reviewer PASS per the director.
+# Layout (FF 2026-12-01, relayed: "make it just largge enough to that images do not need to shrink"; then "titles should
+# be moved slightly higher in each slide. also:EMCCD and Confocal labels are a bit too big."): titles 12 pt higher
+# (title_raise, this deck only); labels_at "fit": "EMCCD" / "Confocal" 38 pt and CAT / FMC 24.2 pt (38 x 28/44) on its
+# baseline, in the middle of the gap between title and figure; figures 835 x 411 / 417.5 x 411 pt; on the low / high
+# EMCCD slides the figure grows upward into the gap (fit_grow; 10.4 pt around the line). Confocal low / high: note beside the
+# figure (note_beside; director: under the 14 px floor otherwise). First build (45 / 43 pt word) moved to TGT/old.
+# Per-well slides on the same layout ("September 2026, EMCCD" 38 pt, CAT / FMC beside it) after figure-reviewer FAIL.
+# FF 2026-12-01 (relayed): "\"TGT_results_2026\" should be name of new, working deck"; renamed from
+# TGT_results_by_metric_2026.pptx, the by-experiment deck moved to TGT/old.
+output: "K:/FF/PPT/PPT_autogeneration/TGT/TGT_results_2026.pptx"
+approved_text: "cat_fmc_approved_text.yaml"
+title_raise: 12
+
+title_page:
+  title: "TGT Results: CAT and FMC CAR T Cells"   # draft, not approved (as tgt_results_deck.yaml)
+  subtitle: "Per-Day Measures"   # draft, not approved (as tgt_results_deck.yaml)
+
+details: []
+days: []
+
+figure_labels_at: [0.70, 0.10]
+figures:
+  # --- TGT Signal Away From Cells Relative To First Frame ---
+  - title: "TGT Signal Away From Cells Relative To First Frame"
+    experiment: "EMCCD"   # draft, not approved
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/v2/away_rise_emccd/away_rise_emccd.png"
+    labels_at: fit
+    note: "Mean TGT over pixels away from cells, each frame / first frame; one line per FOV"
+  - title: "TGT Signal Away From Cells Relative To First Frame"
+    experiment: "Confocal"   # draft, not approved
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/v2/away_rise_confocal/away_rise_confocal.png"
+    labels_at: fit
+    note:
+      - "Mean TGT over pixels away from cells, each frame / first frame; one line per FOV"
+  - title: "TGT Signal Away From Cells Relative To First Frame, Per Well"
+    experiment: "September 2026, EMCCD"   # draft, not approved
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/three_days/per_well/v4_away_rise/away_rise/per_well_away_rise.png"
+    labels_at: fit   # as the EMCCD / Confocal slides (figure-reviewer 2026-12-01: one word size, no empty band)
+    note:
+      - "One dot per FOV at its last frame; line: median of the well"
+      - "20260924 d4 CAT W2: 20 frames, last frame at 19 min"
+  # --- TGT Under Cells / Away From Cells (Mean Of Pixels) ---
+  - title: "TGT Under Cells / Away From Cells (Mean Of Pixels)"
+    experiment: "EMCCD"   # draft, not approved
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/v2/pooled_mean_ratio_emccd/pooled_mean_ratio_emccd.png"
+    labels_at: fit
+    note: "Pixels under a cell in every IRM frame, pooled; one line per FOV"
+  - title: "TGT Under Cells / Away From Cells (Mean Of Pixels)"
+    experiment: "Confocal"   # draft, not approved
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/v2/pooled_mean_ratio_confocal/pooled_mean_ratio_confocal.png"
+    labels_at: fit
+    note:
+      - "Pixels under a cell in every IRM frame, pooled; one line per FOV"
+  - title: "TGT Under Cells / Away From Cells (Mean Of Pixels), Per Well"
+    experiment: "September 2026, EMCCD"   # draft, not approved
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/three_days/per_well/v2/pooled_mean_ratio/per_well_pooled_mean_ratio.png"
+    labels_at: fit   # as the EMCCD / Confocal slides (figure-reviewer 2026-12-01: one word size, no empty band)
+    note:
+      - "One dot per FOV at its last frame; line: median of the well"
+      - "20260924 d4 CAT W2: 20 frames, last frame at 19 min"
+  # --- TGT Under Cells / Away From Cells (Mean Of Cells) ---
+  - title: "TGT Under Cells / Away From Cells (Mean Of Cells)"
+    experiment: "EMCCD"   # draft, not approved
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/v2/cell_over_away_mean_emccd/cell_over_away_mean_emccd.png"
+    labels_at: fit
+    note: "Ratio per cell, then mean of the FOV's cells; one line per FOV"
+  - title: "TGT Under Cells / Away From Cells (Mean Of Cells)"
+    experiment: "Confocal"   # draft, not approved
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/v2/cell_over_away_mean_confocal/cell_over_away_mean_confocal.png"
+    labels_at: fit
+    note:
+      - "Ratio per cell, then mean of the FOV's cells; one line per FOV"
+  - title: "TGT Under Cells / Away From Cells (Mean Of Cells), Per Well"
+    experiment: "September 2026, EMCCD"   # draft, not approved
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/three_days/per_well/v2/per_cell_mean_ratio/per_well_per_cell_mean_ratio.png"
+    labels_at: fit   # as the EMCCD / Confocal slides (figure-reviewer 2026-12-01: one word size, no empty band)
+    note:
+      - "One dot per FOV at its last frame; line: median of the well"
+      - "20260924 d4 CAT W2: 20 frames, last frame at 19 min"
+  # --- Fraction Of Cell Area With Low TGT Signal ---
+  - title: "Fraction Of Cell Area With Low TGT Signal"
+    experiment: "EMCCD"   # draft, not approved
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/v2/low_area_mad3_emccd/low_area_mad3_emccd.png"
+    labels_at: fit
+    fit_grow: true   # grows upward into the gap (14 px floor; director 2026-12-01)
+    note:
+      - "Low: TGT < median − 3× MAD of TGT away from cells (MAD: median absolute deviation); Gaussian smoothing 1 pixel"
+      - "Per cell, whole outline."
+  - title: "Fraction Of Cell Area With Low TGT Signal"
+    experiment: "Confocal"   # draft, not approved
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/v2/low_area_mad3_confocal/low_area_mad3_confocal.png"
+    labels_at: fit
+    note_beside: true   # director 2026-12-01: note lines beside the figure, text word for word
+    note:
+      - "Low: TGT < median − 3× MAD of TGT away from cells (MAD: median absolute deviation); Gaussian smoothing 0.16 μm"
+      - "Per cell, whole outline."
+      - "26 of 34 FOVs zero throughout"
+  - title: "Fraction Of Cell Area With Low TGT Signal, Per Well"
+    experiment: "September 2026, EMCCD"   # draft, not approved
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/three_days/per_well/v3_mad3/low_area_mad3/per_well_low_area_mad3.png"
+    labels_at: fit   # as the EMCCD / Confocal slides (figure-reviewer 2026-12-01: one word size, no empty band)
+    note:
+      - "One dot per FOV at its last frame; line: median of the well"
+      - "Per cell, whole outline."
+      - "20260924 d4 CAT W2: 20 frames, last frame at 19 min"
+  # --- Fraction Of Cell Area With High TGT Signal ---
+  - title: "Fraction Of Cell Area With High TGT Signal"
+    experiment: "EMCCD"   # draft, not approved
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/v2/high_area_mad3_emccd/high_area_mad3_emccd.png"
+    labels_at: fit
+    fit_grow: true   # grows upward into the gap (14 px floor; director 2026-12-01)
+    note:
+      - "High: TGT > median + 3× MAD of TGT away from cells (MAD: median absolute deviation); Gaussian smoothing 1 pixel"
+      - "Per cell, whole outline."
+  - title: "Fraction Of Cell Area With High TGT Signal"
+    experiment: "Confocal"   # draft, not approved
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/v2/high_area_mad3_confocal/high_area_mad3_confocal.png"
+    labels_at: fit
+    note_beside: true   # director 2026-12-01: note lines beside the figure, text word for word
+    note:
+      - "High: TGT > median + 3× MAD of TGT away from cells (MAD: median absolute deviation); Gaussian smoothing 0.16 μm"
+      - "Per cell, whole outline."
+  - title: "Fraction Of Cell Area With High TGT Signal, Per Well"
+    experiment: "September 2026, EMCCD"   # draft, not approved
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/three_days/per_well/v3_mad3/high_area_mad3/per_well_high_area_mad3.png"
+    labels_at: fit   # as the EMCCD / Confocal slides (figure-reviewer 2026-12-01: one word size, no empty band)
+    note:
+      - "One dot per FOV at its last frame; line: median of the well"
+      - "Per cell, whole outline."
+      - "20260924 d4 CAT W2: 20 frames, last frame at 19 min"
+  # --- Coefficient Of Variation Of TGT Signal Under Cells ---
+  - title: "Coefficient Of Variation Of TGT Signal Under Cells"
+    experiment: "EMCCD"   # draft, not approved
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/v2/cv_under_cells_emccd/cv_under_cells_emccd.png"
+    labels_at: fit
+    note: "SD / mean of TGT over pixels under cells in every IRM frame; one line per FOV"
+  - title: "Coefficient Of Variation Of TGT Signal Under Cells"
+    experiment: "Confocal"   # draft, not approved
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/v2/cv_under_cells_confocal/cv_under_cells_confocal.png"
+    labels_at: fit
+    note:
+      - "SD / mean of TGT over pixels under cells in every IRM frame; one line per FOV"
+  - title: "Coefficient Of Variation Of TGT Signal Under Cells, Per Well"
+    experiment: "September 2026, EMCCD"   # draft, not approved
+    experiment_pt: 38
+    label_pt: 24.2
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/three_days/per_well/v2/cv_under_cells/per_well_cv_under_cells.png"
+    labels_at: fit   # as the EMCCD / Confocal slides (figure-reviewer 2026-12-01: one word size, no empty band)
+    note:
+      - "One dot per FOV at its last frame; line: median of the well"
+      - "20260924 d4 CAT W2: 20 frames, last frame at 19 min"

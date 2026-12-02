@@ -5,7 +5,7 @@
 # emccd_september\20260924_d4\FLAGS.txt. Wording below is the director's brief, being shown to FF (not approved yet).
 # Built by examples_and_configs/tgt/build_tgt_flagged_fields.py --config <this file>.
 # File renamed 2026-11-23 from tgt_flagged_wells.pptx (holds fields, not wells; all nine removed); name approved by FF 2026-11-23, relayed: "those names arefine".
-output: "K:/FF/PPT/PPT_autogeneration/TGT/tgt_removed_fovs_sept_2026.pptx"
+output: "K:/FF/PPT/PPT_autogeneration/TGT/TGT_removed_FOVs_EMCCD_Sept_2026.pptx"
 approved_text: "cat_fmc_flagged_wells_approved_text.yaml"
 
 title_page:

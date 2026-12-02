@@ -1,0 +1,50 @@
+# TGT threshold trial deck: one example-cell slide per figure, four columns (No Marks | Cell Threshold | Away Threshold
+# | 10th Percentile + 3X MAD Away). FF via the director 2026-12-02: "let's try 10th percentile + 3 × MAD away", "can you
+# show me this for the sample movies in ppt?" Titles and bullets: the director's draft 2026-12-02. Build:
+#   python examples_and_configs/tgt/build_cat_fmc_slides.py --config examples_and_configs/configs/live/tgt/tgt_threshold_trial_deck.yaml
+output: "K:/FF/PPT/PPT_autogeneration/TGT/_archive/tests/TGT_threshold_trial.pptx"   # path from the director 2026-12-02
+approved_text: "cat_fmc_approved_text.yaml"
+details: []
+days: []
+
+x-side: &side   # side layout: figure left, bullets right, the largest text that fits (director 2026-12-02)
+  labels: false
+  pt_max: 26
+  pt_min: 14
+  gap: 12
+  all_regular: true
+  bullets:
+    - "Smoothed TGT image, last frame"
+    - "Red: cell outline; cyan: 0.5 μm inside it"
+    - "Yellow: pixels in spots above the column's threshold"
+    - "Cell threshold: the cell's median + 2X MAD"
+    - "Away threshold: Iaway + 2X MAD"
+    - "Trial threshold: the cell's 10th percentile + 3X MAD"
+    - "MAD: median absolute deviation; for the cell threshold of the cell's pixels at or below its median, otherwise of TGT away from cells"
+    - "Number: % of cell area above the threshold"
+
+figures:
+  - title: "Threshold Trial, CAT, August 21 2025, Confocal"
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_trial_p10_3mad_v1/p10_3mad_20250821_confocal_cat_w1_fov1.png"
+    side: *side
+  - title: "Threshold Trial, FMC, August 21 2025, Confocal"
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_trial_p10_3mad_v1/p10_3mad_20250821_confocal_fmc_w1_fov1.png"
+    side: *side
+  - title: "Threshold Trial, CAT, September 25 2026, Confocal"
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_trial_p10_3mad_v1/p10_3mad_20260925_d5_confocal_cat_w3_fov1.png"
+    side: *side
+  - title: "Threshold Trial, FMC, September 25 2026, Confocal"
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_trial_p10_3mad_v1/p10_3mad_20260925_d5_confocal_fmc_w3_fov1.png"
+    side: *side
+  - title: "Threshold Trial, CAT, August 20 2025, EMCCD"
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_trial_p10_3mad_v1/p10_3mad_20250820_cat_w1_fov1.png"
+    side: {<<: *side, fig_v: top, fig_w: 521.4}   # one-row figure (one cell): at the top, the other slides' width, bullets use the full height
+  - title: "Threshold Trial, FMC, August 20 2025, EMCCD"
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_trial_p10_3mad_v1/p10_3mad_20250820_fmc_w1_fov1.png"
+    side: *side
+  - title: "Threshold Trial, CAT, September 23 2026, EMCCD"
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_trial_p10_3mad_v1/p10_3mad_20260923_cat_w1_fov3.png"
+    side: *side
+  - title: "Threshold Trial, FMC, September 23 2026, EMCCD"
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_trial_p10_3mad_v1/p10_3mad_20260923_fmc_w1_fov3.png"
+    side: *side

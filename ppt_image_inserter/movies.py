@@ -378,8 +378,10 @@ $manifestPath = '{manifest_path}'
 $outputPath = '{output_path}'
 $data = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
 $app = New-Object -ComObject PowerPoint.Application
-$app.Visible = -1
-$presentation = $app.Presentations.Add()
+# No window: Visible = -1 and Add() with a window put a PowerPoint window on FF's screen, and it stayed there after
+# the build whenever his own decks kept the Quit guard below from firing (FF 2026-12-01, relayed: "ppt window is
+# still open all the time until i close it"). Add(0) = WithWindow msoFalse.
+$presentation = $app.Presentations.Add(0)
 $buildError = $null
 try {{
     $presentation.PageSetup.SlideWidth = [int][math]::Round($data.slide_width_pt)

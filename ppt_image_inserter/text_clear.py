@@ -52,6 +52,20 @@ def _open(deck, read_only):
     return app.Presentations.Open(deck, read_only, False, False)   # ReadOnly, Untitled, WithWindow
 
 
+def _close(pres):
+    """Close the presentation _open opened, then quit PowerPoint if no presentation is left open (FF's decks keep it
+    running). FF 2026-12-01, relayed: "also ppt is still being left open"."""
+    app = pres.Application
+    try:
+        pres.Close()
+    finally:
+        try:
+            if app.Presentations.Count == 0:
+                app.Quit()
+        except Exception:
+            pass
+
+
 def _slide_layers(slide, n, tmp, wpx, hpx):
     """(pictures, {name: png}, {name: ink box in px}) for 'figure', 'title', 'bottom'."""
     shapes = [slide.Shapes(i) for i in range(1, slide.Shapes.Count + 1)]
@@ -111,7 +125,7 @@ def check(deck, slides=None):
             if fig and (fig[1] <= 0 or fig[3] >= hpx - 1):   # data cut by the top or bottom slide edge
                 out.append({"slide": n, "text": "edge"})
     finally:
-        pres.Close()
+        _close(pres)
     return out
 
 
@@ -157,7 +171,7 @@ def fix(deck):
                         "flag": "shrinks a lot" if s < BIG_SHRINK else ""})
         pres.Save()
     finally:
-        pres.Close()
+        _close(pres)
     return out
 
 

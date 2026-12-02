@@ -27,7 +27,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import build_cat_fmc_slides as B  # noqa: E402
 
-OUT = B.DECK_DIR / "decision_page"
+OUT = B.DECK_DIR / "_archive/decision_page"   # moved into _archive 2026-12-01 (FF: "Move into one _archive folder")
 EXPORT = HERE.parent / "export_deck_slides.py"
 BASE_PYTHON = Path(r"C:\Users\Upadhyaya_Lab\miniforge3\python.exe")   # export_deck_slides.py: base miniforge (pywin32)
 MOVIE_NOTE = "Labels inside the movies are not listed."
@@ -86,7 +86,8 @@ def live_deck(entries, cfg, live, pairs):
     from pptx import Presentation
     scratch = Path(B.make_run_scratch_dir(Path(B.tempfile.gettempdir()) / "tgt_cat_fmc_posters"))
     try:   # deck_specs names the posters only; it writes none
-        slides, _ = B.deck_specs(entries, B.MovieSlideMaker(scratch, B.removed_marks(cfg)), B.removed_marks(cfg),
+        slides, _ = B.deck_specs(entries, B.MovieSlideMaker(scratch, B.removed_marks(cfg), mark_room=pairs),
+                                 B.removed_marks(cfg),
                                  cfg.get("fov_numbers"), cfg.get("movie_notes"), pairs, cfg.get("fov_means"))
     finally:
         shutil.rmtree(scratch, ignore_errors=True)

@@ -66,14 +66,18 @@ VALUE_RE = re.compile(r"\d+(\.\d+)?%?")   # a shown value (2 decimals or whole p
 
 
 def load_rows(path):
-    """{(day, "CAT W1", position): row} from the per-FOV csv; one row per FOV."""
+    """{(day, "CAT W1", position): row} from the per-FOV csv, or from several csv files (a list, e.g. one per
+    experiment section of a deck); one row per FOV across all of them."""
     rows = {}
-    for r in csv.DictReader(open(path, encoding="utf-8")):
+    for r in (r for p in ([path] if isinstance(path, str) else path) for r in csv.DictReader(open(p, encoding="utf-8"))):
         key = (r["day"], r["well"], int(r["position"]))
         if key in rows:
             sys.exit(f"STOP: two csv rows for {key}")
         rows[key] = r
     return rows
+
+
+_MARKED_CSV_NO = set()   # movies marked in the deck whose csv still says removed=no (printed once each)
 
 
 def row_for(stem, rows, removed):
@@ -86,8 +90,13 @@ def row_for(stem, rows, removed):
         sys.exit(f"STOP: no csv row for {stem}")
     if f"_{m['ct']}_{m['w']}_" not in r["stack"] or not r["stack"].endswith(f"_p{m['p']}"):
         sys.exit(f"STOP: csv stack {r['stack']} does not match movie {stem}")
-    if (r["removed"] == "yes") != (stem in removed):
-        sys.exit(f"STOP: {stem}: csv removed={r['removed']}, deck mark {'present' if stem in removed else 'absent'}")
+    if r["removed"] == "yes" and stem not in removed:
+        sys.exit(f"STOP: {stem}: csv removed=yes, deck mark absent")
+    if stem in removed and r["removed"] != "yes":   # marked "Excluded" before the redraw sets the csv (director 2026-12-01, option b)
+        if stem not in _MARKED_CSV_NO:
+            _MARKED_CSV_NO.add(stem)
+            print(f"MARKED, CSV removed={r['removed']}: {stem}: numbers left blank", flush=True)
+        r = dict(r, removed="yes")
     return r
 
 
@@ -124,9 +133,13 @@ def item_offsets():
     return tops, y - ITEM_GAP - half_extra
 
 
-def label_boxes(left, width, block_top, tops):
+def label_boxes(left, width, block_top, tops, on=None):
+    """The labels of the value items; on: one flag per item, False = no FOV of the row has that value (e.g. a
+    data set whose area columns are not computed yet), so no label."""
     boxes = []
-    for (runs, qual), t in zip(LABELS, tops):
+    for k, ((runs, qual), t) in enumerate(zip(LABELS, tops)):
+        if on is not None and not on[k]:
+            continue
         text, subs = "", []
         for s, is_sub in runs:
             if is_sub:
@@ -147,12 +160,38 @@ def value_boxes(vals, left, align, color, block_top, tops):
 def title_fits(title):
     """True when a movie title fits its box on the title line at the deck's title size (bold Calibri, measured)."""
     font = ImageFont.truetype(b.FONT_FILE_BOLD, 100)
-    return font.getlength(title) / 100 * b.TITLE_PT <= TITLE_W - 14.4
+    return font.getlength(title) / 100 * b.TITLE_PT <= TITLE_W   # no side insets in the title box (2026-12-02)
 
 
-def numbers_slide(spec, maker, rows, removed, columns, provisional=False):
+def definition_text(definitions=None):
+    """The footer text and its subscripts: FF's two approved lines (DEF_LINES) by default, or the given lines (a
+    config's `definitions`, e.g. for a data set whose method differs), with "away" / "under" after an I as subscripts."""
+    if definitions is None:
+        return DEFINITIONS, DEF_SUBS
+    if len(definitions) not in (2, 3):   # 3 lines: the director 2026-12-02 (summary decks)
+        sys.exit(f"STOP: footer definitions must be 2 or 3 lines: {definitions}")
+    for ln in definitions:   # one line each; the overshoot in pt is printed
+        if b.wrapped_lines(ln, DEF_PT, b.SLIDE_W - 16, insets_pt=0.0, slack=1.0) > 1:
+            over = ImageFont.truetype(b.FONT_FILE, 100).getlength(ln) / 100 * DEF_PT - (b.SLIDE_W - 16)
+            sys.exit(f"STOP: footer line is {over:.0f} pt over the {b.SLIDE_W - 16:g} pt width at {DEF_PT:g} pt: {ln!r}")
+    text = "\r".join(definitions)
+    return text, [(m.start() + 1, len(m.group())) for m in b.SUBSCRIPT_RE.finditer(text)] or None
+
+
+def numbers_slide(spec, maker, rows, removed, columns, provisional=False, definitions=None, pending_days=(),
+                  all_labels=False, block=True, mark_w=MARK_W, mark_min=12.0):
     """The deck's movie slide (MovieSlideMaker output at the deck's movie size) in the numbers layout. Returns the
-    SlideSpec and the values shown, one list of four per non-removed movie."""
+    SlideSpec and the values shown, one list of four per non-removed movie. definitions: the footer lines (None: FF's
+    approved DEF_LINES). pending_days: days whose per-FOV numbers csv does not exist yet (config
+    fov_numbers.pending_days): their movies get no values and no labels, like a removed FOV. all_labels (config
+    fov_numbers.all_labels): every label row on a row with values, even a label no FOV of the row has a value for
+    (director 2026-12-01: February 4 W1 "as the April/May deck does"). pending_days may
+    instead be {day: text}: the text then stands where that row's numbers would be (e.g. FF's "Little TGT Signal"
+    for a day whose numbers must not be shown). block=False: no value / label block (the caller draws its own, e.g.
+    the spot rows); mark_w: width of a red mark's box (the spot rows fill the middle column, so a mark stays under its
+    movie); mark_min: the smallest mark size before a STOP (spot-row slides 10.5 pt: the director 2026-12-02, (a),
+    provisional, for the nine "removed from analysis" reason marks)."""
+    MARK_W = mark_w   # noqa: N806
     w, h, dy = maker.movie_w, maker.movie_h, ROWS_TOP - b.ROWS_TOP
     lefts = [EDGE, b.SLIDE_W - EDGE - w]
 
@@ -164,10 +203,18 @@ def numbers_slide(spec, maker, rows, removed, columns, provisional=False):
         if tb.width_pt >= b.SLIDE_W:   # title, narrowed so the headers fit beside it on the same line
             if not title_fits(tb.text):
                 sys.exit(f"STOP: title {tb.text!r} is wider than its {TITLE_W:.0f} pt box")
-            boxes.append(replace(tb, left_pt=(b.SLIDE_W - TITLE_W) / 2, width_pt=TITLE_W, anchor="middle"))
+            boxes.append(replace(tb, left_pt=(b.SLIDE_W - TITLE_W) / 2, width_pt=TITLE_W, anchor="middle",
+                                 side_margin_pt=0.0))   # the whole 540 pt for the letters, still centered
         elif tb.color_rgb == b.MARK_BGR:   # right under its own movie (top-anchored, no inner margins)
             center = lefts[col(tb.left_pt + tb.width_pt / 2)] + w / 2
-            boxes.append(replace(tb, left_pt=min(max(center - MARK_W / 2, 0.0), b.SLIDE_W - MARK_W),
+            # one line of room above the movie below: a longer mark steps down 0.5 pt at a time until it fits one
+            # line (Aug 2025 confocal mark wrapped onto the movie below at 16 pt, 2026-12-01)
+            pt = tb.font_size_pt
+            while b.wrapped_lines(tb.text, pt, MARK_W, insets_pt=0.0) > 1:
+                pt -= 0.5
+                if pt < mark_min:
+                    sys.exit(f"STOP: mark {tb.text!r} does not fit one line in {MARK_W:.0f} pt at {mark_min:g} pt")
+            boxes.append(replace(tb, left_pt=min(max(center - MARK_W / 2, 0.0), b.SLIDE_W - MARK_W), font_size_pt=pt,
                                  width_pt=MARK_W, top_pt=tb.top_pt + dy, anchor="top", side_margin_pt=0.0,
                                  vert_margin_pt=0.0))
         else:   # CAT / FMC header, on the title line above its column
@@ -185,33 +232,44 @@ def numbers_slide(spec, maker, rows, removed, columns, provisional=False):
     for mv in movies:
         by_row.setdefault(round(mv.top_pt), []).append(mv)
     shown = []
-    for top, mvs in sorted(by_row.items()):
+    for top, mvs in (sorted(by_row.items()) if block else []):
         block_top = top + (h - block_h) / 2
-        any_values = False
+        any_values, row_vals, row_note = False, [], ""
         for mv in mvs:
             stem = Path(mv.movie_path).stem
+            if STEM_RE.match(stem) and STEM_RE.match(stem)["day"] in pending_days:
+                if isinstance(pending_days, dict):
+                    row_note = pending_days[STEM_RE.match(stem)["day"]] or row_note
+                continue   # numbers not computed yet (or not shown) for this day: its value column stays empty
             r = row_for(stem, rows, removed)
             if r["removed"] == "yes":
                 continue   # its value column stays empty
             vals, ctype = values(r, columns), STEM_RE.match(stem)["ct"]
             shown.append(vals)
+            row_vals.append(vals)
             any_values = True
             if col(mv.left_pt) == 0:
                 boxes += value_boxes(vals, gap_l, "left", b.COLOR_BGR[ctype], block_top, tops)
             else:
                 boxes += value_boxes(vals, gap_r - VAL_W, "right", b.COLOR_BGR[ctype], block_top, tops)
         if any_values:
-            boxes += label_boxes(lab_left, lab_w, block_top, tops)
+            boxes += label_boxes(lab_left, lab_w, block_top, tops,
+                                 None if all_labels else [any(v[k] for v in row_vals) for k in range(len(LABELS))])
+        elif row_note:   # pending_days {day: text}: the text where the numbers would be
+            boxes.append(box(row_note, gap_l, block_top, gap_r - gap_l, block_h, VAL_PT, "center", bold=True,
+                             pitch=VAL_PITCH))
     if provisional:   # centered between the two rows of movies, clear of the red marks
         row_tops = sorted(by_row)
         mid = (row_tops[0] + h + row_tops[-1]) / 2 if len(row_tops) > 1 else row_tops[0] + h + maker.mark_h / 2
         boxes.append(box(PROVISIONAL, b.SLIDE_W / 2 - 70, mid - 9, 140, 18, PROV_PT, "center", bold=True))
-    boxes.append(box(DEFINITIONS, 8, b.SLIDE_H - DEF_H - 3, b.SLIDE_W - 16, DEF_H, DEF_PT, "center", pitch=DEF_PITCH,
-                     anchor="bottom", subs=DEF_SUBS, italic=True))
+    def_text, def_subs = definition_text(definitions)
+    def_h = DEF_PITCH * (def_text.count("\r") + 1)   # 2 or 3 lines, growing upward from the bottom
+    boxes.append(box(def_text, 8, b.SLIDE_H - def_h - 3, b.SLIDE_W - 16, def_h, DEF_PT, "center", pitch=DEF_PITCH,
+                     anchor="bottom", subs=def_subs, italic=True))
     return SlideSpec(boxes, movies, spec.pictures), shown
 
 
-def check_numbers_slide(slide, shown):
+def check_numbers_slide(slide, shown, definitions=None):
     """Script checks on one saved movie slide: no text under 14 pt, no shape overlaps another, the values shown equal
     the csv-derived ones. Returns problem lines (empty when all pass)."""
     from pptx.util import Pt
@@ -227,9 +285,10 @@ def check_numbers_slide(slide, shown):
     for a, c in combinations(rect, 2):
         if min(a[2], c[2]) - max(a[0], c[0]) > 0.01 and min(a[3], c[3]) - max(a[1], c[1]) > 0.01:
             problems.append(f"overlap: {a[4]!r} and {c[4]!r}")
-    defs = [sh for sh in slide.shapes if sh.has_text_frame and sh.text_frame.text == "\n".join(DEF_LINES)]
+    lines = DEF_LINES if definitions is None else definitions
+    defs = [sh for sh in slide.shapes if sh.has_text_frame and sh.text_frame.text == "\n".join(lines)]
     if len(defs) != 1:
-        problems.append(f"{len(defs)} boxes with the two approved definition lines (expected 1)")
+        problems.append(f"{len(defs)} boxes with the slide's definition lines (expected 1)")
     elif not all(r.font.italic for p in defs[0].text_frame.paragraphs for r in p.runs if r.text.strip()):
         problems.append("definition lines not italic throughout")
     got = [sh.text_frame.text for sh in slide.shapes if sh.has_text_frame and VALUE_RE.fullmatch(sh.text_frame.text)]

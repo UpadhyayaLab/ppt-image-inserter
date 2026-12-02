@@ -33,6 +33,7 @@ from . import movies as _movies
 from .movies import SlideSpec, _slide_to_manifest, build_movie_deck_via_com
 
 SIDECAR_SUFFIX = ".slides.json"
+_AUTOGEN_ROOT = "K:/FF/PPT/PPT_autogeneration"
 SIDECAR_FORMAT = 1
 _R_NS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
 _RT_LAYOUT = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout"
@@ -78,6 +79,11 @@ def spec_hash(spec: SlideSpec, slide_w: float, slide_h: float, loop: bool, extra
 
 
 def sidecar_path(deck_path: str) -> str:
+    # Decks under PPT_autogeneration keep their sidecar in PPT_autogeneration/_slide_hashes/<same relative path>, out
+    # of the deck folders (FF 2026-12-01, relayed: "i do not want json in there", "Yes, change it"); others beside the deck.
+    p, root = os.path.abspath(str(deck_path)), os.path.abspath(_AUTOGEN_ROOT)
+    if os.path.normcase(p).startswith(os.path.normcase(root) + os.sep):
+        return os.path.join(root, "_slide_hashes", p[len(root) + 1:]) + SIDECAR_SUFFIX
     return str(deck_path) + SIDECAR_SUFFIX
 
 
@@ -86,6 +92,7 @@ def write_sidecar(deck_path: str, hashes: Sequence[str]) -> str:
     data = {"format": SIDECAR_FORMAT, "deck": os.path.basename(str(deck_path)), "deck_md5": _md5_file(str(deck_path)),
             "deck_size": os.path.getsize(str(deck_path)), "slides": list(hashes)}
     path = sidecar_path(deck_path)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=1)
     return path

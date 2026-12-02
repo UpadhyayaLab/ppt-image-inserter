@@ -1,0 +1,32 @@
+# TGT dip around IRM frames, EMCCD (April/May and September 2026) and confocal (September 25 2026). Text approved by FF
+# 2026-12-01, relayed by the director: "yes to text". No "EMCCD" / "Confocal" line: every panel title already carries
+# the word (director 2026-12-01: leave it off in that case). No subtitle (none proposed). Figures without legend
+# (figure-reviewer pass and recheck, per the director); CAT / FMC as colored 28 pt text in the white band at the top of
+# each picture, centered above the panel titles
+# (boxes lifted 12 pt: at 0 the letters touched the panel titles, 2026-12-01 export).
+# Pictures v11 / v9 (2026-12-01): y label "TGT Signal Away From Cells: Difference From Neighboring Frames (%)"
+# (FF: "Yes, use it"); previous deck (v6 / v3 pictures) moved to TGT/old.
+output: "K:/FF/PPT/PPT_autogeneration/TGT/TGT_IRM_dip_2026.pptx"
+approved_text: "cat_fmc_approved_text.yaml"
+
+title_page:
+  title: "TGT Dip Around IRM Frames"
+  subtitle: ""
+
+details: []
+days: []
+
+figure_labels_at: [0.40, 0.0]
+figures:
+  - title: "TGT Dip Around IRM Frames"
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/irm_dip/v11/irm_dip_vs_time.png"
+    label_pt: 28
+    labels_at: [0.40, -0.0292]   # white band (top 6.9% = 28.5 pt of the picture), centered; box 12 pt above the
+    # picture (12 / 411 pt) so the letters, which start about 11 pt below the box top, clear the panel titles
+    note: "TGT signal about 3% lower in frames taken about 15 to 70 s after each IRM image"
+  - title: "TGT Frame vs Neighbors, Confocal, September 25 2026"
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/irm_dip_confocal/v9/confocal_neighbor_vs_time.png"
+    label_pt: 28
+    labels_at: [0.40, -0.0329]   # white band (top 8.1% = 29.4 pt of the picture), centered; box 12 pt above the
+    # picture (12 / 365 pt), as on the EMCCD slide
+    note: "No regular dip in the September 25 2026 confocal movies"

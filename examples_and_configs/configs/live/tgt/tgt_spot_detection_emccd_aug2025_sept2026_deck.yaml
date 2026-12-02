@@ -1,0 +1,754 @@
+# Spot detection deck, written by examples_and_configs/tgt/make_spot_detection_config.py from
+# Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/pages.csv (the director 2026-12-02; wording: the director's drafts).
+# Build: python examples_and_configs/tgt/build_cat_fmc_slides.py --config examples_and_configs/configs/live/tgt/tgt_spot_detection_emccd_aug2025_sept2026_deck.yaml
+output: K:/FF/PPT/PPT_autogeneration/TGT/TGT_spot_detection_EMCCD_Aug2025_Sept2026.pptx
+approved_text: cat_fmc_approved_text.yaml
+details: []
+days: []
+title_page:
+  title: Spot Detection In Every Movie
+  subtitle: EMCCD, August 2025 And September 2026
+figures:
+- title: August 20 2025, CAT W1 FOV1 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/001_20250820_CAT_W1_B9_movie_p01_p1.png
+  experiment: 'Mean over cells: 6.9% of cell area above the threshold'
+  footer: &id001
+  - 'Smoothed TGT image, last frame with a cell outline; gray scale set per cell. Red: cell outline; cyan: 0.5 μm inside it (pixels between left out).'
+  - 'Yellow: spots above the cell''s 10th percentile + 6X MAD (MAD: median absolute deviation of TGT away from cells), at least about 0.05 μm².'
+  - 'Number: % of cell area above the threshold.'
+- title: August 20 2025, CAT W1 FOV3 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/002_20250820_CAT_W1_B9_movie_p03_p1.png
+  experiment: 'Mean over cells: 0.0% of cell area above the threshold'
+  footer: *id001
+- title: August 20 2025, CAT W1 FOV4 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/003_20250820_CAT_W1_B9_movie_p04_p1.png
+  experiment: 'Mean over cells: 0.6% of cell area above the threshold'
+  footer: *id001
+- title: August 20 2025, FMC W1 FOV1 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/004_20250820_FMC_W1_B8_movie_p01_p1.png
+  experiment: 'Mean over cells: 7.3% of cell area above the threshold'
+  footer: *id001
+- title: August 20 2025, FMC W1 FOV2 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/005_20250820_FMC_W1_B8_movie_p02_p1.png
+  experiment: 'Mean over cells: 6.4% of cell area above the threshold'
+  footer: *id001
+- title: August 20 2025, FMC W1 FOV3 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/006_20250820_FMC_W1_B8_movie_p03_p1.png
+  experiment: 'Mean over cells: 20.7% of cell area above the threshold'
+  footer: *id001
+- title: August 20 2025, FMC W1 FOV4 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/007_20250820_FMC_W1_B8_movie_p04_p1.png
+  experiment: 'Mean over cells: 10.7% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, CAT W1 FOV1 (1 of 2)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/008_20260923_CAT_W1_12_pN_50percent_500ms_001_p01_p1.png
+  experiment: 'Mean over cells: 8.0% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, CAT W1 FOV1 (2 of 2)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/008_20260923_CAT_W1_12_pN_50percent_500ms_001_p01_p2.png
+  experiment: 'Mean over cells: 8.0% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, CAT W1 FOV2 (1 of 2)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/009_20260923_CAT_W1_12_pN_50percent_500ms_001_p02_p1.png
+  experiment: 'Mean over cells: 3.1% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, CAT W1 FOV2 (2 of 2)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/009_20260923_CAT_W1_12_pN_50percent_500ms_001_p02_p2.png
+  experiment: 'Mean over cells: 3.1% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, CAT W1 FOV3 (1 of 2)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/010_20260923_CAT_W1_12_pN_50percent_500ms_001_p03_p1.png
+  experiment: 'Mean over cells: 7.5% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, CAT W1 FOV3 (2 of 2)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/010_20260923_CAT_W1_12_pN_50percent_500ms_001_p03_p2.png
+  experiment: 'Mean over cells: 7.5% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, CAT W1 FOV4 (1 of 3)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/011_20260923_CAT_W1_12_pN_50percent_500ms_001_p04_p1.png
+  experiment: 'Mean over cells: 4.3% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, CAT W1 FOV4 (2 of 3)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/011_20260923_CAT_W1_12_pN_50percent_500ms_001_p04_p2.png
+  experiment: 'Mean over cells: 4.3% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, CAT W1 FOV4 (3 of 3)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/011_20260923_CAT_W1_12_pN_50percent_500ms_001_p04_p3.png
+  experiment: 'Mean over cells: 4.3% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, CAT W1 FOV5 (1 of 3)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/012_20260923_CAT_W1_12_pN_50percent_500ms_001_p05_p1.png
+  experiment: 'Mean over cells: 6.0% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, CAT W1 FOV5 (2 of 3)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/012_20260923_CAT_W1_12_pN_50percent_500ms_001_p05_p2.png
+  experiment: 'Mean over cells: 6.0% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, CAT W1 FOV5 (3 of 3)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/012_20260923_CAT_W1_12_pN_50percent_500ms_001_p05_p3.png
+  experiment: 'Mean over cells: 6.0% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, CAT W1 FOV6 (1 of 2)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/013_20260923_CAT_W1_12_pN_50percent_500ms_001_p06_p1.png
+  experiment: 'Mean over cells: 5.5% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, CAT W1 FOV6 (2 of 2)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/013_20260923_CAT_W1_12_pN_50percent_500ms_001_p06_p2.png
+  experiment: 'Mean over cells: 5.5% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, CAT W1 FOV7 (1 of 2)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/014_20260923_CAT_W1_12_pN_50percent_500ms_001_p07_p1.png
+  experiment: 'Mean over cells: 0.3% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, CAT W1 FOV7 (2 of 2)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/014_20260923_CAT_W1_12_pN_50percent_500ms_001_p07_p2.png
+  experiment: 'Mean over cells: 0.3% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, CAT W1 FOV8 (1 of 3)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/015_20260923_CAT_W1_12_pN_50percent_500ms_001_p08_p1.png
+  experiment: 'Mean over cells: 2.1% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, CAT W1 FOV8 (2 of 3)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/015_20260923_CAT_W1_12_pN_50percent_500ms_001_p08_p2.png
+  experiment: 'Mean over cells: 2.1% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, CAT W1 FOV8 (3 of 3)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/015_20260923_CAT_W1_12_pN_50percent_500ms_001_p08_p3.png
+  experiment: 'Mean over cells: 2.1% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, CAT W1 FOV9 (1 of 3)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/016_20260923_CAT_W1_12_pN_50percent_500ms_001_p09_p1.png
+  experiment: 'Mean over cells: 3.4% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, CAT W1 FOV9 (2 of 3)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/016_20260923_CAT_W1_12_pN_50percent_500ms_001_p09_p2.png
+  experiment: 'Mean over cells: 3.4% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, CAT W1 FOV9 (3 of 3)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/016_20260923_CAT_W1_12_pN_50percent_500ms_001_p09_p3.png
+  experiment: 'Mean over cells: 3.4% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, CAT W1 FOV10 (1 of 2)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/017_20260923_CAT_W1_12_pN_50percent_500ms_001_p10_p1.png
+  experiment: 'Mean over cells: 8.7% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, CAT W1 FOV10 (2 of 2)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/017_20260923_CAT_W1_12_pN_50percent_500ms_001_p10_p2.png
+  experiment: 'Mean over cells: 8.7% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, CAT W1 FOV11 (1 of 2)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/018_20260923_CAT_W1_12_pN_50percent_500ms_001_p11_p1.png
+  experiment: 'Mean over cells: 5.1% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, CAT W1 FOV11 (2 of 2)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/018_20260923_CAT_W1_12_pN_50percent_500ms_001_p11_p2.png
+  experiment: 'Mean over cells: 5.1% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, CAT W2 FOV1 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/019_20260923_CAT_W2_12_pN_50percent_500ms_005_p01_p1.png
+  experiment: 'Mean over cells: 1.3% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, CAT W2 FOV3 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/020_20260923_CAT_W2_12_pN_50percent_500ms_005_p03_p1.png
+  experiment: 'Mean over cells: 12.1% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, CAT W2 FOV4 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/021_20260923_CAT_W2_12_pN_50percent_500ms_005_p04_p1.png
+  experiment: 'Mean over cells: 4.9% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, CAT W2 FOV5 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/022_20260923_CAT_W2_12_pN_50percent_500ms_005_p05_p1.png
+  experiment: 'Mean over cells: 7.4% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, CAT W2 FOV6 (1 of 2)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/023_20260923_CAT_W2_12_pN_50percent_500ms_005_p06_p1.png
+  experiment: 'Mean over cells: 7.8% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, CAT W2 FOV6 (2 of 2)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/023_20260923_CAT_W2_12_pN_50percent_500ms_005_p06_p2.png
+  experiment: 'Mean over cells: 7.8% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, CAT W2 FOV7 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/024_20260923_CAT_W2_12_pN_50percent_500ms_005_p07_p1.png
+  experiment: 'Mean over cells: 9.6% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, CAT W2 FOV8 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/025_20260923_CAT_W2_12_pN_50percent_500ms_005_p08_p1.png
+  experiment: 'Mean over cells: 9.0% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, CAT W2 FOV9 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/026_20260923_CAT_W2_12_pN_50percent_500ms_005_p09_p1.png
+  experiment: 'Mean over cells: 3.2% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, CAT W2 FOV10 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/027_20260923_CAT_W2_12_pN_50percent_500ms_005_p10_p1.png
+  experiment: 'Mean over cells: 2.1% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, CAT W2 FOV11 (1 of 2)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/028_20260923_CAT_W2_12_pN_50percent_500ms_005_p11_p1.png
+  experiment: 'Mean over cells: 3.7% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, CAT W2 FOV11 (2 of 2)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/028_20260923_CAT_W2_12_pN_50percent_500ms_005_p11_p2.png
+  experiment: 'Mean over cells: 3.7% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, CAT W2 FOV12 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/029_20260923_CAT_W2_12_pN_50percent_500ms_005_p12_p1.png
+  experiment: 'Mean over cells: 0.9% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W1 FOV3 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/030_20260923_FMC_W1_12_pN_50percent_500ms__p03_p1.png
+  experiment: 'Mean over cells: 0.5% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W1 FOV6 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/031_20260923_FMC_W1_12_pN_50percent_500ms__p06_p1.png
+  experiment: 'Mean over cells: 1.7% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W1 FOV7 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/032_20260923_FMC_W1_12_pN_50percent_500ms__p07_p1.png
+  experiment: 'Mean over cells: 0.5% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W1 FOV8 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/033_20260923_FMC_W1_12_pN_50percent_500ms__p08_p1.png
+  experiment: 'Mean over cells: 1.5% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W1 FOV9 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/034_20260923_FMC_W1_12_pN_50percent_500ms__p09_p1.png
+  experiment: 'Mean over cells: 1.1% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W1 FOV10 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/035_20260923_FMC_W1_12_pN_50percent_500ms__p10_p1.png
+  experiment: 'Mean over cells: 1.3% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W2 FOV1 (1 of 2)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/036_20260923_FMC_W2_12_pN_50percent_500ms_001_p01_p1.png
+  experiment: 'Mean over cells: 1.7% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W2 FOV1 (2 of 2)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/036_20260923_FMC_W2_12_pN_50percent_500ms_001_p01_p2.png
+  experiment: 'Mean over cells: 1.7% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W2 FOV2 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/037_20260923_FMC_W2_12_pN_50percent_500ms_001_p02_p1.png
+  experiment: 'Mean over cells: 1.6% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W2 FOV3 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/038_20260923_FMC_W2_12_pN_50percent_500ms_001_p03_p1.png
+  experiment: 'Mean over cells: 4.6% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W2 FOV4 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/039_20260923_FMC_W2_12_pN_50percent_500ms_001_p04_p1.png
+  experiment: 'Mean over cells: 1.3% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W2 FOV5 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/040_20260923_FMC_W2_12_pN_50percent_500ms_001_p05_p1.png
+  experiment: 'Mean over cells: 1.6% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W2 FOV6 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/041_20260923_FMC_W2_12_pN_50percent_500ms_001_p06_p1.png
+  experiment: 'Mean over cells: 1.8% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W2 FOV7 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/042_20260923_FMC_W2_12_pN_50percent_500ms_001_p07_p1.png
+  experiment: 'Mean over cells: 2.5% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W2 FOV8 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/043_20260923_FMC_W2_12_pN_50percent_500ms_001_p08_p1.png
+  experiment: 'Mean over cells: 2.1% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W3 FOV1 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/044_20260923_FMC_W3_12_pN_50percent_500ms__p01_p1.png
+  experiment: 'Mean over cells: 3.2% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W3 FOV2 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/045_20260923_FMC_W3_12_pN_50percent_500ms__p02_p1.png
+  experiment: 'Mean over cells: 2.5% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W3 FOV4 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/046_20260923_FMC_W3_12_pN_50percent_500ms__p04_p1.png
+  experiment: 'Mean over cells: 4.0% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W3 FOV5 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/047_20260923_FMC_W3_12_pN_50percent_500ms__p05_p1.png
+  experiment: 'Mean over cells: 8.8% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W3 FOV6 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/048_20260923_FMC_W3_12_pN_50percent_500ms__p06_p1.png
+  experiment: 'Mean over cells: 8.2% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W3 FOV8 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/049_20260923_FMC_W3_12_pN_50percent_500ms__p08_p1.png
+  experiment: 'Mean over cells: 3.7% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W3 FOV9 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/050_20260923_FMC_W3_12_pN_50percent_500ms__p09_p1.png
+  experiment: 'Mean over cells: 2.8% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W5 FOV1 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/051_20260923_FMC_W5_12_pN_50percent_500ms_009_p01_p1.png
+  experiment: 'Mean over cells: 10.8% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W5 FOV2 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/052_20260923_FMC_W5_12_pN_50percent_500ms_009_p02_p1.png
+  experiment: 'Mean over cells: 15.1% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W5 FOV4 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/053_20260923_FMC_W5_12_pN_50percent_500ms_009_p04_p1.png
+  experiment: 'Mean over cells: 8.3% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W5 FOV5 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/054_20260923_FMC_W5_12_pN_50percent_500ms_009_p05_p1.png
+  experiment: 'Mean over cells: 12.8% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W5 FOV6 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/055_20260923_FMC_W5_12_pN_50percent_500ms_009_p06_p1.png
+  experiment: 'Mean over cells: 14.7% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W5 FOV7 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/056_20260923_FMC_W5_12_pN_50percent_500ms_009_p07_p1.png
+  experiment: 'Mean over cells: 11.4% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W5 FOV8 (1 of 2)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/057_20260923_FMC_W5_12_pN_50percent_500ms_009_p08_p1.png
+  experiment: 'Mean over cells: 15.0% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W5 FOV8 (2 of 2)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/057_20260923_FMC_W5_12_pN_50percent_500ms_009_p08_p2.png
+  experiment: 'Mean over cells: 15.0% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W5 FOV9 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/058_20260923_FMC_W5_12_pN_50percent_500ms_009_p09_p1.png
+  experiment: 'Mean over cells: 18.9% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W5 FOV10 (1 of 2)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/059_20260923_FMC_W5_12_pN_50percent_500ms_009_p10_p1.png
+  experiment: 'Mean over cells: 14.5% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W5 FOV10 (2 of 2)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/059_20260923_FMC_W5_12_pN_50percent_500ms_009_p10_p2.png
+  experiment: 'Mean over cells: 14.5% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W5 FOV11 (1 of 2)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/060_20260923_FMC_W5_12_pN_50percent_500ms_009_p11_p1.png
+  experiment: 'Mean over cells: 18.6% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W5 FOV11 (2 of 2)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/060_20260923_FMC_W5_12_pN_50percent_500ms_009_p11_p2.png
+  experiment: 'Mean over cells: 18.6% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W5 FOV12 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/061_20260923_FMC_W5_12_pN_50percent_500ms_009_p12_p1.png
+  experiment: 'Mean over cells: 31.7% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W6 FOV1 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/062_20260923_FMC_W6_12_pN_50percent_500ms_013_p01_p1.png
+  experiment: 'Mean over cells: 18.3% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W6 FOV2 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/063_20260923_FMC_W6_12_pN_50percent_500ms_013_p02_p1.png
+  experiment: 'Mean over cells: 13.0% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W6 FOV3 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/064_20260923_FMC_W6_12_pN_50percent_500ms_013_p03_p1.png
+  experiment: 'Mean over cells: 10.2% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W6 FOV4 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/065_20260923_FMC_W6_12_pN_50percent_500ms_013_p04_p1.png
+  experiment: 'Mean over cells: 13.2% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W6 FOV5 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/066_20260923_FMC_W6_12_pN_50percent_500ms_013_p05_p1.png
+  experiment: 'Mean over cells: 18.0% of cell area above the threshold'
+  footer: *id001
+- title: September 23 2026, FMC W6 FOV6 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/067_20260923_FMC_W6_12_pN_50percent_500ms_013_p06_p1.png
+  experiment: 'Mean over cells: 11.7% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, CAT W1 FOV1 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/068_20260924_d4_CAT_W1_12_pN_50percent_500ms__p01_p1.png
+  experiment: 'Mean over cells: 1.1% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, CAT W1 FOV2 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/069_20260924_d4_CAT_W1_12_pN_50percent_500ms__p02_p1.png
+  experiment: 'Mean over cells: 5.2% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, CAT W1 FOV3 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/070_20260924_d4_CAT_W1_12_pN_50percent_500ms__p03_p1.png
+  experiment: 'Mean over cells: 0.8% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, CAT W1 FOV4 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/071_20260924_d4_CAT_W1_12_pN_50percent_500ms__p04_p1.png
+  experiment: 'Mean over cells: 4.4% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, CAT W1 FOV5 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/072_20260924_d4_CAT_W1_12_pN_50percent_500ms__p05_p1.png
+  experiment: 'Mean over cells: 2.5% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, CAT W1 FOV6 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/073_20260924_d4_CAT_W1_12_pN_50percent_500ms__p06_p1.png
+  experiment: 'Mean over cells: 0.2% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, CAT W1 FOV8 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/074_20260924_d4_CAT_W1_12_pN_50percent_500ms__p08_p1.png
+  experiment: 'Mean over cells: 0.5% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, CAT W1 FOV9 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/075_20260924_d4_CAT_W1_12_pN_50percent_500ms__p09_p1.png
+  experiment: 'Mean over cells: 0.3% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, CAT W1 FOV10 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/076_20260924_d4_CAT_W1_12_pN_50percent_500ms__p10_p1.png
+  experiment: 'Mean over cells: 1.4% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, CAT W1 FOV11 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/077_20260924_d4_CAT_W1_12_pN_50percent_500ms__p11_p1.png
+  experiment: 'Mean over cells: 1.6% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, CAT W1 FOV12 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/078_20260924_d4_CAT_W1_12_pN_50percent_500ms__p12_p1.png
+  experiment: 'Mean over cells: 2.6% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, CAT W3 FOV1 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/079_20260924_d4_CAT_W3_12_pN_50percent_500ms_004_p01_p1.png
+  experiment: 'Mean over cells: 6.5% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, CAT W3 FOV2 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/080_20260924_d4_CAT_W3_12_pN_50percent_500ms_004_p02_p1.png
+  experiment: 'Mean over cells: 3.4% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, CAT W3 FOV3 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/081_20260924_d4_CAT_W3_12_pN_50percent_500ms_004_p03_p1.png
+  experiment: 'Mean over cells: 1.1% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, CAT W3 FOV4 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/082_20260924_d4_CAT_W3_12_pN_50percent_500ms_004_p04_p1.png
+  experiment: 'Mean over cells: 2.9% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, CAT W3 FOV6 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/083_20260924_d4_CAT_W3_12_pN_50percent_500ms_004_p06_p1.png
+  experiment: 'Mean over cells: 3.2% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, CAT W3 FOV7 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/084_20260924_d4_CAT_W3_12_pN_50percent_500ms_004_p07_p1.png
+  experiment: 'Mean over cells: 6.2% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, CAT W3 FOV8 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/085_20260924_d4_CAT_W3_12_pN_50percent_500ms_004_p08_p1.png
+  experiment: 'Mean over cells: 10.6% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, CAT W3 FOV9 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/086_20260924_d4_CAT_W3_12_pN_50percent_500ms_004_p09_p1.png
+  experiment: 'Mean over cells: 1.1% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, CAT W3 FOV11 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/087_20260924_d4_CAT_W3_12_pN_50percent_500ms_004_p11_p1.png
+  experiment: 'Mean over cells: 6.8% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, CAT W3 FOV12 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/088_20260924_d4_CAT_W3_12_pN_50percent_500ms_004_p12_p1.png
+  experiment: 'Mean over cells: 8.0% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, FMC W1 FOV1 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/089_20260924_d4_FMC_W1_12_pN_50percent_500ms__p01_p1.png
+  experiment: 'Mean over cells: 1.6% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, FMC W1 FOV2 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/090_20260924_d4_FMC_W1_12_pN_50percent_500ms__p02_p1.png
+  experiment: 'Mean over cells: 0.8% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, FMC W1 FOV3 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/091_20260924_d4_FMC_W1_12_pN_50percent_500ms__p03_p1.png
+  experiment: 'Mean over cells: 1.2% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, FMC W1 FOV4 (1 of 2)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/092_20260924_d4_FMC_W1_12_pN_50percent_500ms__p04_p1.png
+  experiment: 'Mean over cells: 2.8% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, FMC W1 FOV4 (2 of 2)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/092_20260924_d4_FMC_W1_12_pN_50percent_500ms__p04_p2.png
+  experiment: 'Mean over cells: 2.8% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, FMC W1 FOV5 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/093_20260924_d4_FMC_W1_12_pN_50percent_500ms__p05_p1.png
+  experiment: 'Mean over cells: 2.3% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, FMC W1 FOV6 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/094_20260924_d4_FMC_W1_12_pN_50percent_500ms__p06_p1.png
+  experiment: 'Mean over cells: 0.7% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, FMC W1 FOV7 (1 of 2)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/095_20260924_d4_FMC_W1_12_pN_50percent_500ms__p07_p1.png
+  experiment: 'Mean over cells: 1.7% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, FMC W1 FOV7 (2 of 2)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/095_20260924_d4_FMC_W1_12_pN_50percent_500ms__p07_p2.png
+  experiment: 'Mean over cells: 1.7% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, FMC W1 FOV8 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/096_20260924_d4_FMC_W1_12_pN_50percent_500ms__p08_p1.png
+  experiment: 'Mean over cells: 2.2% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, FMC W1 FOV9 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/097_20260924_d4_FMC_W1_12_pN_50percent_500ms__p09_p1.png
+  experiment: 'Mean over cells: 1.6% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, FMC W1 FOV10 (1 of 2)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/098_20260924_d4_FMC_W1_12_pN_50percent_500ms__p10_p1.png
+  experiment: 'Mean over cells: 2.1% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, FMC W1 FOV10 (2 of 2)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/098_20260924_d4_FMC_W1_12_pN_50percent_500ms__p10_p2.png
+  experiment: 'Mean over cells: 2.1% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, FMC W1 FOV11 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/099_20260924_d4_FMC_W1_12_pN_50percent_500ms__p11_p1.png
+  experiment: 'Mean over cells: 3.8% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, FMC W1 FOV12 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/100_20260924_d4_FMC_W1_12_pN_50percent_500ms__p12_p1.png
+  experiment: 'Mean over cells: 8.0% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, FMC W2 FOV1 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/101_20260924_d4_FMC_W2_12_pN_100percent_500ms_005_p01_p1.png
+  experiment: 'Mean over cells: 0.9% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, FMC W2 FOV2 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/102_20260924_d4_FMC_W2_12_pN_100percent_500ms_005_p02_p1.png
+  experiment: 'Mean over cells: 3.0% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, FMC W2 FOV5 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/103_20260924_d4_FMC_W2_12_pN_100percent_500ms_005_p05_p1.png
+  experiment: 'Mean over cells: 0.2% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, FMC W2 FOV8 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/104_20260924_d4_FMC_W2_12_pN_100percent_500ms_005_p08_p1.png
+  experiment: 'Mean over cells: 2.5% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, FMC W2 FOV9 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/105_20260924_d4_FMC_W2_12_pN_100percent_500ms_005_p09_p1.png
+  experiment: 'Mean over cells: 2.1% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, FMC W2 FOV10 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/106_20260924_d4_FMC_W2_12_pN_100percent_500ms_005_p10_p1.png
+  experiment: 'Mean over cells: 2.9% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, FMC W2 FOV11 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/107_20260924_d4_FMC_W2_12_pN_100percent_500ms_005_p11_p1.png
+  experiment: 'Mean over cells: 0.9% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, FMC W2 FOV12 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/108_20260924_d4_FMC_W2_12_pN_100percent_500ms_005_p12_p1.png
+  experiment: 'Mean over cells: 5.0% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, FMC W3 FOV1 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/109_20260924_d4_FMC_W3_12_pN_50percent_500ms__p01_p1.png
+  experiment: 'Mean over cells: 8.3% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, FMC W3 FOV2 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/110_20260924_d4_FMC_W3_12_pN_50percent_500ms__p02_p1.png
+  experiment: 'Mean over cells: 4.1% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, FMC W3 FOV4 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/111_20260924_d4_FMC_W3_12_pN_50percent_500ms__p04_p1.png
+  experiment: 'Mean over cells: 3.8% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, FMC W3 FOV5 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/112_20260924_d4_FMC_W3_12_pN_50percent_500ms__p05_p1.png
+  experiment: 'Mean over cells: 3.3% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, FMC W3 FOV7 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/113_20260924_d4_FMC_W3_12_pN_50percent_500ms__p07_p1.png
+  experiment: 'Mean over cells: 8.0% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, FMC W3 FOV8 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/114_20260924_d4_FMC_W3_12_pN_50percent_500ms__p08_p1.png
+  experiment: 'Mean over cells: 2.4% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, FMC W3 FOV9 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/115_20260924_d4_FMC_W3_12_pN_50percent_500ms__p09_p1.png
+  experiment: 'Mean over cells: 3.1% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, FMC W3 FOV10 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/116_20260924_d4_FMC_W3_12_pN_50percent_500ms__p10_p1.png
+  experiment: 'Mean over cells: 4.0% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, FMC W3 FOV11 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/117_20260924_d4_FMC_W3_12_pN_50percent_500ms__p11_p1.png
+  experiment: 'Mean over cells: 3.8% of cell area above the threshold'
+  footer: *id001
+- title: September 24 2026, FMC W3 FOV12 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/118_20260924_d4_FMC_W3_12_pN_50percent_500ms__p12_p1.png
+  experiment: 'Mean over cells: 1.6% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, CAT W1 FOV1 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/119_20260925_d5_CAT_W1_12_pN_50percent_500ms__p01_p1.png
+  experiment: 'Mean over cells: 9.8% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, CAT W1 FOV2 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/120_20260925_d5_CAT_W1_12_pN_50percent_500ms__p02_p1.png
+  experiment: 'Mean over cells: 5.2% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, CAT W1 FOV3 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/121_20260925_d5_CAT_W1_12_pN_50percent_500ms__p03_p1.png
+  experiment: 'Mean over cells: 12.2% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, CAT W1 FOV4 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/122_20260925_d5_CAT_W1_12_pN_50percent_500ms__p04_p1.png
+  experiment: 'Mean over cells: 22.6% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, CAT W1 FOV5 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/123_20260925_d5_CAT_W1_12_pN_50percent_500ms__p05_p1.png
+  experiment: 'Mean over cells: 13.8% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, CAT W1 FOV6 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/124_20260925_d5_CAT_W1_12_pN_50percent_500ms__p06_p1.png
+  experiment: 'Mean over cells: 8.7% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, CAT W1 FOV7 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/125_20260925_d5_CAT_W1_12_pN_50percent_500ms__p07_p1.png
+  experiment: 'Mean over cells: 16.1% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, CAT W1 FOV8 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/126_20260925_d5_CAT_W1_12_pN_50percent_500ms__p08_p1.png
+  experiment: 'Mean over cells: 20.9% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, CAT W1 FOV9 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/127_20260925_d5_CAT_W1_12_pN_50percent_500ms__p09_p1.png
+  experiment: 'Mean over cells: 17.8% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, CAT W2 FOV1 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/128_20260925_d5_CAT_W2_12_pN_50percent_500ms__p01_p1.png
+  experiment: 'Mean over cells: 3.8% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, CAT W2 FOV2 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/129_20260925_d5_CAT_W2_12_pN_50percent_500ms__p02_p1.png
+  experiment: 'Mean over cells: 9.3% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, CAT W2 FOV3 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/130_20260925_d5_CAT_W2_12_pN_50percent_500ms__p03_p1.png
+  experiment: 'Mean over cells: 9.3% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, CAT W2 FOV4 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/131_20260925_d5_CAT_W2_12_pN_50percent_500ms__p04_p1.png
+  experiment: 'Mean over cells: 15.6% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, CAT W2 FOV5 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/132_20260925_d5_CAT_W2_12_pN_50percent_500ms__p05_p1.png
+  experiment: 'Mean over cells: 2.1% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, CAT W2 FOV6 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/133_20260925_d5_CAT_W2_12_pN_50percent_500ms__p06_p1.png
+  experiment: 'Mean over cells: 12.5% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, CAT W2 FOV7 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/134_20260925_d5_CAT_W2_12_pN_50percent_500ms__p07_p1.png
+  experiment: 'Mean over cells: 11.7% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, CAT W2 FOV8 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/135_20260925_d5_CAT_W2_12_pN_50percent_500ms__p08_p1.png
+  experiment: 'Mean over cells: 6.5% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, CAT W2 FOV9 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/136_20260925_d5_CAT_W2_12_pN_50percent_500ms__p09_p1.png
+  experiment: 'Mean over cells: 7.8% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, CAT W2 FOV10 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/137_20260925_d5_CAT_W2_12_pN_50percent_500ms__p10_p1.png
+  experiment: 'Mean over cells: 12.5% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, FMC W1 FOV1 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/138_20260925_d5_FMC_W1_12_pN_50percent_500ms__p01_p1.png
+  experiment: 'Mean over cells: 0.9% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, FMC W1 FOV2 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/139_20260925_d5_FMC_W1_12_pN_50percent_500ms__p02_p1.png
+  experiment: 'Mean over cells: 1.1% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, FMC W1 FOV3 (1 of 2)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/140_20260925_d5_FMC_W1_12_pN_50percent_500ms__p03_p1.png
+  experiment: 'Mean over cells: 0.8% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, FMC W1 FOV3 (2 of 2)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/140_20260925_d5_FMC_W1_12_pN_50percent_500ms__p03_p2.png
+  experiment: 'Mean over cells: 0.8% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, FMC W1 FOV4 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/141_20260925_d5_FMC_W1_12_pN_50percent_500ms__p04_p1.png
+  experiment: 'Mean over cells: 0.7% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, FMC W1 FOV5 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/142_20260925_d5_FMC_W1_12_pN_50percent_500ms__p05_p1.png
+  experiment: 'Mean over cells: 1.0% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, FMC W1 FOV6 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/143_20260925_d5_FMC_W1_12_pN_50percent_500ms__p06_p1.png
+  experiment: 'Mean over cells: 0.6% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, FMC W1 FOV7 (1 of 2)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/144_20260925_d5_FMC_W1_12_pN_50percent_500ms__p07_p1.png
+  experiment: 'Mean over cells: 0.4% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, FMC W1 FOV7 (2 of 2)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/144_20260925_d5_FMC_W1_12_pN_50percent_500ms__p07_p2.png
+  experiment: 'Mean over cells: 0.4% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, FMC W1 FOV8 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/145_20260925_d5_FMC_W1_12_pN_50percent_500ms__p08_p1.png
+  experiment: 'Mean over cells: 1.2% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, FMC W1 FOV9 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/146_20260925_d5_FMC_W1_12_pN_50percent_500ms__p09_p1.png
+  experiment: 'Mean over cells: 0.8% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, FMC W1 FOV10 (1 of 2)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/147_20260925_d5_FMC_W1_12_pN_50percent_500ms__p10_p1.png
+  experiment: 'Mean over cells: 1.4% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, FMC W1 FOV10 (2 of 2)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/147_20260925_d5_FMC_W1_12_pN_50percent_500ms__p10_p2.png
+  experiment: 'Mean over cells: 1.4% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, FMC W1 FOV11 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/148_20260925_d5_FMC_W1_12_pN_50percent_500ms__p11_p1.png
+  experiment: 'Mean over cells: 1.2% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, FMC W1 FOV12 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/149_20260925_d5_FMC_W1_12_pN_50percent_500ms__p12_p1.png
+  experiment: 'Mean over cells: 0.6% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, FMC W2 FOV2 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/150_20260925_d5_FMC_W2_12_pN_50percent_500ms__p02_p1.png
+  experiment: 'Mean over cells: 0.7% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, FMC W2 FOV3 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/151_20260925_d5_FMC_W2_12_pN_50percent_500ms__p03_p1.png
+  experiment: 'Mean over cells: 1.2% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, FMC W2 FOV4 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/152_20260925_d5_FMC_W2_12_pN_50percent_500ms__p04_p1.png
+  experiment: 'Mean over cells: 4.0% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, FMC W2 FOV5 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/153_20260925_d5_FMC_W2_12_pN_50percent_500ms__p05_p1.png
+  experiment: 'Mean over cells: 9.1% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, FMC W2 FOV6 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/154_20260925_d5_FMC_W2_12_pN_50percent_500ms__p06_p1.png
+  experiment: 'Mean over cells: 2.1% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, FMC W2 FOV7 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/155_20260925_d5_FMC_W2_12_pN_50percent_500ms__p07_p1.png
+  experiment: 'Mean over cells: 2.0% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, FMC W2 FOV8 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/156_20260925_d5_FMC_W2_12_pN_50percent_500ms__p08_p1.png
+  experiment: 'Mean over cells: 1.7% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, FMC W2 FOV9 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/157_20260925_d5_FMC_W2_12_pN_50percent_500ms__p09_p1.png
+  experiment: 'Mean over cells: 1.0% of cell area above the threshold'
+  footer: *id001
+- title: September 25 2026, FMC W2 FOV10 (1 of 1)
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/spots_all_movies_v4/emccd/158_20260925_d5_FMC_W2_12_pN_50percent_500ms__p10_p1.png
+  experiment: 'Mean over cells: 1.1% of cell area above the threshold'
+  footer: *id001

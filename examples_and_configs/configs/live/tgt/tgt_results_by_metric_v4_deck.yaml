@@ -1,0 +1,39 @@
+# TGT results by metric, v2 pictures, figure first (FF 2026-12-01, relayed by the director: "make it just largge enough
+# to that images do not need to shrink"). The pictures keep the size they have with no experiment line (EMCCD 835 x 411
+# pt, as in the version FF called close); "EMCCD" / "Confocal" and CAT / FMC (in proportion, 28/44) go in the gap
+# between the title's letters and the figure (labels_at "fit"), at the largest size that fits on both slides. The
+# per-well slide is unchanged from tgt_results_by_metric_v2_deck.yaml.
+output: "K:/FF/PPT/PPT_autogeneration/TGT/_archive/review/results_by_metric/tgt_results_by_metric_away_rise_v4.pptx"
+approved_text: "cat_fmc_approved_text.yaml"
+
+title_page:
+  title: "TGT Results: CAT and FMC CAR T Cells"   # draft, not approved (as tgt_results_deck.yaml)
+  subtitle: "Per-Day Measures"   # draft, not approved (as tgt_results_deck.yaml)
+
+details: []
+days: []
+
+figure_labels_at: [0.70, 0.10]
+figures:
+  # --- TGT Signal Away From Cells Relative To First Frame ---
+  - title: "TGT Signal Away From Cells Relative To First Frame"
+    experiment: "EMCCD"   # draft, not approved
+    experiment_pt: 45
+    label_pt: 28.6
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/v2/away_rise_emccd/away_rise_emccd.png"
+    labels_at: fit
+    note: "Mean TGT over pixels away from cells, each frame / first frame; one line per FOV"
+  - title: "TGT Signal Away From Cells Relative To First Frame"
+    experiment: "Confocal"   # draft, not approved
+    experiment_pt: 45
+    label_pt: 28.6
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/v2/away_rise_confocal/away_rise_confocal.png"
+    labels_at: fit
+    note: "Mean TGT over pixels away from cells, each frame / first frame; one line per FOV"
+  - title: "TGT Signal Away From Cells Relative To First Frame, Per Well"   # unchanged from tgt_results_by_metric_deck.yaml
+    experiment: "September 2026, EMCCD"   # draft, not approved
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/three_days/per_well/v4_away_rise/away_rise/per_well_away_rise.png"
+    labels_at: [0.255, 0.10]
+    note:
+      - "One dot per FOV at its last frame; line: median of the well"
+      - "20260924 d4 CAT W2: 20 frames, last frame at 19 min"

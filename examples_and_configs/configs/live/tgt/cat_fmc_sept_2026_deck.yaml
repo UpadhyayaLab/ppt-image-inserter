@@ -8,7 +8,7 @@
 # FF 2026-11-22: "do not name things like v3" (no version suffixes); on rebuilds: "overwrite" (back up the old deck to
 # backups/ first; the builder itself stops when the output exists, so the swap is done by hand after the build).
 # File renamed 2026-11-23 (FF: "how was tgt_cat_fmc_all_days not renamed????"); name approved by FF 2026-11-23, relayed: "those names arefine".
-output: "K:/FF/PPT/PPT_autogeneration/TGT/tgt_cat_fmc_sept_2026.pptx"
+output: "K:/FF/PPT/PPT_autogeneration/TGT/TGT_EMCCD_confocal_Sept_2026.pptx"
 approved_text: "cat_fmc_approved_text.yaml"
 
 # FF 2026-11-23, relayed: "example slide looks good. standing go for remaing full ppt"; the director: build only with
@@ -18,14 +18,45 @@ approved_text: "cat_fmc_approved_text.yaml"
 # review/fov_numbers_example_v7). columns: the csv columns of FF's four labels, in label order. csv v3: the 3x MAD
 # threshold (relayed 2026-11-23 from "TGT per-cell measurement (implementer)", figure review PASS).
 fov_numbers:
-  csv: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/measurements/fov_slide_numbers/v3/fov_slide_numbers.csv"
+  csv:
+    - "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/measurements/fov_slide_numbers/excl66_sept2026/fov_slide_numbers.csv"
+    - "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/measurements/fov_slide_numbers/excl66_confocal_sept/fov_slide_numbers.csv"   # 20260925_d5_confocal, "TGT per-cell measurement (implementer)" 2026-12-01, complete with the area columns (supersedes confocal_v1)
   columns: [away_rise, ratio_last, low_last_pooled, high_last_pooled]
+  # Confocal movie slides only: spot rows and the "TGT signal (counts)" table, as the test slide TGT_spot_rows_test.pptx
+  # v6 (FF 2026-12-02, relayed by the director: "yes" to the rollout; area rows "% of cell area above threshold").
+  # EMCCD days too since the bright-spot round (the director 2026-12-02, bright-spot round); the 4-row block is gone.
+  spot_rows:
+    p10_mad: "3X"   # the 10th-percentile section first, no cell-threshold section (the director 2026-12-02, FF: "with the key measure for each cell")
+    cv_row: true   # the director 2026-12-02, mean round
+    fov_row: true   # the director 2026-12-02: whole-FOV row from p10_spot_area_fov
+    spr_section: true   # bright spots replace the 10th-percentile section; the director 2026-12-02, bright-spot round
+    away_section: false   # FF via the director 2026-12-02: the away section "should go too"
+    csv: {"20260923": "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/measurements/spots_two_refs_emccd_v5_mean/20260923/per_movie_last_frame.csv", "20260924_d4": "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/measurements/spots_two_refs_emccd_v5_mean/20260924_d4/per_movie_last_frame.csv", "20260925_d5": "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/measurements/spots_two_refs_emccd_v5_mean/20260925_d5/per_movie_last_frame.csv", "20260925_d5_confocal": "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/measurements/spots_two_refs_v5_mean/20260925_d5_confocal/per_movie_last_frame.csv"}
+    counts_csv: {"20260923": "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/measurements/movie_slide_table_emccd_mean_v1/20260923/movie_slide_table.csv", "20260924_d4": "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/measurements/movie_slide_table_emccd_mean_v1/20260924_d4/movie_slide_table.csv", "20260925_d5": "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/measurements/movie_slide_table_emccd_mean_v1/20260925_d5/movie_slide_table.csv", "20260925_d5_confocal": "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/measurements/movie_slide_table_mean_v1/20260925_d5_confocal/movie_slide_table.csv"}
+    counts_decimals: {"20260923": 0, "20260924_d4": 0, "20260925_d5": 0, "20260925_d5_confocal": 1}   # EMCCD whole counts, as the summary deck
+  definitions_by_day:   # the v6 footer (the director's draft on the test slide), "I away" written Iaway for the subscript
+    "20260925_d5_confocal":
+      - "I: TGT, offset subtracted, smoothed (Gaussian, 0.16 μm). Iaway: median of I at least 0.5 μm from every object in every IRM frame. Pixels outside yellow line left out."   # the summary decks' three lines (the director 2026-12-02)
+      - "Cell rows: mean over every cell in the frame; 0.5 μm at the outline left out. MAD: median absolute deviation. Brightest 5%: mean of a cell's brightest 5% of pixels."   # the summary decks' three lines (the director 2026-12-02)
+      - "Spots: touching pixels above the threshold, at least about 0.05 μm². Spot peak: brightest pixel of a spot (cells with a spot). Whole FOV: all cells pooled."   # the summary decks' three lines (the director 2026-12-02)
+    "20260923":   # EMCCD footer, the director 2026-12-02, bright-spot round
+      - "I: TGT, offset subtracted, smoothed with a 0.16 μm (1 pixel) Gaussian. Iaway: median of I at least 0.5 μm from every object in every IRM frame."
+      - "Cell rows: mean over every cell in the frame; 0.5 μm at the outline left out. MAD: median absolute deviation. Brightest 5%: mean of a cell's brightest 5% of pixels."
+      - "Spots: touching pixels above the threshold, at least about 0.05 μm². Spot peak: brightest pixel of a spot (cells with a spot). Whole FOV: all cells pooled."
+    "20260924_d4":   # EMCCD footer, the director 2026-12-02, bright-spot round
+      - "I: TGT, offset subtracted, smoothed with a 0.16 μm (1 pixel) Gaussian. Iaway: median of I at least 0.5 μm from every object in every IRM frame."
+      - "Cell rows: mean over every cell in the frame; 0.5 μm at the outline left out. MAD: median absolute deviation. Brightest 5%: mean of a cell's brightest 5% of pixels."
+      - "Spots: touching pixels above the threshold, at least about 0.05 μm². Spot peak: brightest pixel of a spot (cells with a spot). Whole FOV: all cells pooled."
+    "20260925_d5":   # EMCCD footer, the director 2026-12-02, bright-spot round
+      - "I: TGT, offset subtracted, smoothed with a 0.16 μm (1 pixel) Gaussian. Iaway: median of I at least 0.5 μm from every object in every IRM frame."
+      - "Cell rows: mean over every cell in the frame; 0.5 μm at the outline left out. MAD: median absolute deviation. Brightest 5%: mean of a cell's brightest 5% of pixels."
+      - "Spots: touching pixels above the threshold, at least about 0.05 μm². Spot peak: brightest pixel of a spot (cells with a spot). Whole FOV: all cells pooled."
 
 title_page:
   title: "CAT and FMC CAR T Cells on 12 pN TGT Surfaces, September 2026"   # FF 2026-11-23, relayed: "Use that"
   # FF saw "IRM and TGT Movies, 20260925 d5 (Data from Kiet)"; dates widened for the three-day deck (not yet seen)
   # FF 2026-11-23, relayed: "remove (Data from Kiet)"
-  subtitle: "IRM and TGT Movies, 20260923 to 20260925"
+  subtitle: "IRM and TGT Movies, EMCCD and Confocal, 20260923 to 20260925"   # director 2026-12-01, draft, not approved
 
 details:
   # "Summary" slide removed: FF 2026-11-23, relayed: "ok thanks for now just remove theslide."
@@ -50,7 +81,7 @@ details:
       - text: "FOVs"   # FF 2026-11-23, relayed: always "FOVs", never the words spelled out
         sub:
           - "86 on 20260923, 70 on 20260924 d4, 43 on 20260925 d5"
-          - "9 removed from analysis: 20260923 FMC W6 FOV7 to FOV12, FMC W1 FOV1, FMC W4 FOV1 and FOV4"   # FF 2026-11-23, relayed: "fix 1." (FOV numbers, as the marks); wording unapproved
+          - "47 excluded from analysis: 25 on 20260923, 19 on 20260924 d4, 3 on 20260925 d5"   # draft, not approved (director 2026-12-01); was "9 removed from analysis: 20260923 FMC W6 FOV7 to FOV12, FMC W1 FOV1, FMC W4 FOV1 and FOV4"
   - title: "How movies will be displayed in this PPT"
     # "at 3 spatial scales" kept from the earlier slide 3 line (the director's rule: keep a current fact under the
     # heading it fits). The director's list also had "Compare brightness within a movie, not between movies"; left
@@ -132,139 +163,11 @@ details:
 # "TGT Line Plots With Dots: Review" and answered "Put the dot figures into the deck as rendered?" with "Yes, build"
 # (relayed by the director). Each slide got the dots version of the file it held.
 figure_labels_at: [0.70, 0.10]
-figures:
-  - title: "Defining Pixels Under Cells And Away From Cells"   # FF: "should be Defining "Pixels Under Cells And Away From Cells""
-    # body: FF 2026-11-23, relayed: "ok for now. rebuild main"
-    # Grouped (v2): FF 2026-11-25 (via the director), on the flat 9-bullet proposal: "improve formatting here! fwer
-    # bullets.sub-bullets and such. bold occasionally. Also note that (needs to be confirmed) after 100 counts bullet".
-    # Structure the director's; main lines bold as a whole (the director's pick (a), 2026-11-25). Existing wording kept;
-    # new: "Frames:" lead, the combined frames line split into two sub-bullets, "(needs to be confirmed)".
-    # Into the live deck: FF 2026-11-25 (via the director), after seeing the proposed slide: "Yes, swap in".
-    bullets:
-      - text: "Cell: segmented object of 500 pixels or more, outlined on each IRM frame"
-        sub: ["Cells used: tracked through every IRM frame of the movie"]
-      - text: "Under a cell: pixels inside that cell's outline in that IRM frame"
-        sub: ["Under cells, whole FOV: pixels inside a cell in every IRM frame of the movie"]
-      - text: "Away from cells: pixels at least 0.5 μm from every object, of any size, in every IRM frame of the movie"
-        sub: ["In neither group: pixels covered in only some frames; the 0.5 μm band around objects; objects under 500 pixels; the last 3 pixel columns"]
-      - text: "Frames: TGT image in every frame; IRM image in frames 1, 5, 9, ..."
-        sub:
-          - "Whole-FOV measures: every frame, same pixels in every frame"
-          - "Per-cell measures: IRM frames only"
-      - "Camera offset of 100 counts subtracted from all TGT values (needs to be confirmed)"
-    own_bullet_pt: true   # sized on its own: the largest main-bullet size from the deck's 23 pt that fits
-    min_bullet_pt: 16     # the director 2026-11-25: "stop and tell me if it would go below 16 pt"
-  # Rise of TGT away from cells, first among the metric slides: FF 2026-11-23, relayed: "I agree with 1-3. add".
-  # Figures from "TGT per-cell measurement (implementer)", paths to be relayed (png: null, the build stops). Titles
-  # and notes: the director's wording, not approved.
-  - title: "TGT Signal Away From Cells Relative To First Frame"
-    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/three_days/away_rise/per_day_v1_dots/per_day_away_rise.png"   # relayed by the director 2026-11-23, released after figure review
-    note: "Mean TGT over pixels away from cells, each frame / first frame; one line per FOV"
-  - title: "TGT Signal Away From Cells Relative To First Frame, Per Well"
-    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/three_days/per_well/v4_away_rise/away_rise/per_well_away_rise.png"   # relayed by the director 2026-11-23, released after figure review
-    labels_at: [0.785, 0.10]   # as the other per-well figures; re-check on the new figure
-    note:
-      - "One dot per FOV at its last frame; line: median of the well"
-      - "20260924 d4 CAT W2: 20 frames, last frame at 19 min"   # FF 2026-11-23 (via the director): "(A) keep it and add a slide note saying so"; wording the director's, unapproved
-  - title: "TGT Under Cells / Away From Cells (Mean Of Pixels)"   # not approved yet
-    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/three_days/pooled_mean_ratio/per_day_v6_dots/per_day_pooled_mean_ratio.png"
-    note: "Pixels under a cell in every IRM frame, pooled; one line per FOV"   # director's draft, not approved
-  - title: "TGT Under Cells / Away From Cells (Mean Of Pixels), Per Well"   # director's wording, not approved
-    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/three_days/per_well/v2/pooled_mean_ratio/per_well_pooled_mean_ratio.png"   # figure review PASS ("TGT per-cell measurement (implementer)"), relayed 2026-11-23
-    labels_at: [0.785, 0.10]   # the empty top of the 20260925_d5 panel (checked on all five figures)
-    note:   # director's wording, not approved
-      - "One dot per FOV at its last frame; line: median of the well"
-      - "20260924 d4 CAT W2: 20 frames, last frame at 19 min"   # FF 2026-11-23 (via the director): "(A) keep it and add a slide note saying so"; wording the director's, unapproved
-  - title: "TGT Under Cells / Away From Cells (Mean Of Cells)"   # not approved yet
-    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/three_days/cell_over_glass/per_day_v6_mean_dots/per_day_cell_over_glass_mean.png"
-    note: "Ratio per cell, then mean of the FOV's cells; one line per FOV"   # director's wording (FF: "say FOVs never ay Fields of View"), not approved
-  - title: "TGT Under Cells / Away From Cells (Mean Of Cells), Per Well"   # director's wording, not approved
-    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/three_days/per_well/v2/per_cell_mean_ratio/per_well_per_cell_mean_ratio.png"   # figure review PASS ("TGT per-cell measurement (implementer)"), relayed 2026-11-23
-    labels_at: [0.785, 0.10]   # the empty top of the 20260925_d5 panel (checked on all five figures)
-    note:   # director's wording, not approved
-      - "One dot per FOV at its last frame; line: median of the well"
-      - "20260924 d4 CAT W2: 20 frames, last frame at 19 min"   # FF 2026-11-23 (via the director): "(A) keep it and add a slide note saying so"; wording the director's, unapproved
-  - title: "Fraction Of Cell Area With Low TGT Signal"   # FF: "sounds good"
-    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/three_days/dark_share/per_day_v7_mad3_dots/per_day_low_area_mad3.png"   # 3x MAD, figure review PASS ("TGT per-cell measurement (implementer)"), relayed 2026-11-23
-    note:
-      - "Low: TGT < median − 3× MAD of TGT away from cells (MAD: median absolute deviation); Gaussian smoothing 1 pixel"
-      - "Per cell, whole outline. The numbers beside the movies use only pixels under a cell in every IRM frame."   # fix 5, FF: "ok on 5 and 6"; this line the director's wording, unapproved
-  - title: "Fraction Of Cell Area With Low TGT Signal, Per Well"   # director's wording, not approved
-    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/three_days/per_well/v3_mad3/low_area_mad3/per_well_low_area_mad3.png"   # 3x MAD, figure review PASS ("TGT per-cell measurement (implementer)"), relayed 2026-11-23
-    labels_at: [0.785, 0.10]   # the empty top of the 20260925_d5 panel (checked on all five figures)
-    note:   # first line: director's wording, not approved
-      - "One dot per FOV at its last frame; line: median of the well"
-      - "Per cell, whole outline. The numbers beside the movies use only pixels under a cell in every IRM frame."   # fix 5, FF: "ok on 5 and 6"; this line the director's wording, unapproved
-      - "20260924 d4 CAT W2: 20 frames, last frame at 19 min"   # FF 2026-11-23 (via the director): "(A) keep it and add a slide note saying so"; wording the director's, unapproved
-  - title: "Fraction Of Cell Area With High TGT Signal"   # FF: "sounds good"
-    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/three_days/bright_share/per_day_v7_mad3_dots/per_day_high_area_mad3.png"   # 3x MAD, figure review PASS ("TGT per-cell measurement (implementer)"), relayed 2026-11-23
-    note:
-      - "High: TGT > median + 3× MAD of TGT away from cells (MAD: median absolute deviation); Gaussian smoothing 1 pixel"
-      - "Per cell, whole outline. The numbers beside the movies use only pixels under a cell in every IRM frame."   # fix 5, FF: "ok on 5 and 6"; this line the director's wording, unapproved
-  - title: "Fraction Of Cell Area With High TGT Signal, Per Well"   # director's wording, not approved
-    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/three_days/per_well/v3_mad3/high_area_mad3/per_well_high_area_mad3.png"   # 3x MAD, figure review PASS ("TGT per-cell measurement (implementer)"), relayed 2026-11-23
-    labels_at: [0.785, 0.10]   # the empty top of the 20260925_d5 panel (checked on all five figures)
-    note:   # first line: director's wording, not approved
-      - "One dot per FOV at its last frame; line: median of the well"
-      - "Per cell, whole outline. The numbers beside the movies use only pixels under a cell in every IRM frame."   # fix 5, FF: "ok on 5 and 6"; this line the director's wording, unapproved
-      - "20260924 d4 CAT W2: 20 frames, last frame at 19 min"   # FF 2026-11-23 (via the director): "(A) keep it and add a slide note saying so"; wording the director's, unapproved
-  - title: "Coefficient Of Variation Of TGT Signal Under Cells"   # the director's, to match the per-well title; not approved
-    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/three_days/cv_under_cells/per_day_v6_dots/per_day_cv.png"
-    note: "SD / mean of TGT over pixels under cells in every IRM frame; one line per FOV"   # director's draft, not approved
-  - title: "Coefficient Of Variation Of TGT Signal Under Cells, Per Well"   # FF 2026-11-23, relayed: "should have Coefficient of at front"
-    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/three_days/per_well/v2/cv_under_cells/per_well_cv_under_cells.png"   # figure review PASS ("TGT per-cell measurement (implementer)"), relayed 2026-11-23
-    labels_at: [0.785, 0.10]   # the empty top of the 20260925_d5 panel (checked on all five figures)
-    note:   # director's wording, not approved
-      - "One dot per FOV at its last frame; line: median of the well"
-      - "20260924 d4 CAT W2: 20 frames, last frame at 19 min"   # FF 2026-11-23 (via the director): "(A) keep it and add a slide note saying so"; wording the director's, unapproved
-  # Under-cells rise and raw counts, immediately before the peak-to-mean slides: FF 2026-11-28 (via the director):
-  # "we should show for under cells too." / "I feel like we should searatey show raw counts without any bg subtraction"
-  # / "they hould go immediately before peak to mean stuff". Titles and notes the director's, not approved.
-  # Into the live deck: FF 2026-11-28 (via the director), after seeing the proposed slides: "Yes, swap in".
-  - title: "TGT Signal Under Cells Relative To First Frame"
-    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/three_days/under_rise/per_day_dots/per_day_under_rise.png"
-    note: "Mean TGT over pixels under a cell in every IRM frame, each frame / first frame; one line per FOV"
-  - title: "Mean Raw TGT Signal Away From Cells"   # FF 2026-11-29 (via the director): "Raw TGT Counts  is not a good nameat all." / "Mean Raw TGT Signal Away From Cells" / "have titles changed"
-    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/three_days/raw_away/per_day_dots_v4/per_day_away_raw.png"   # y label to match the title: FF 2026-11-29 (via the director): "Yes, match titles"
-    note:
-      - "Mean raw TGT signal over pixels away from cells; camera offset not subtracted; one line per FOV"   # "Mean raw TGT signal": FF 2026-11-29 (via the director): "Yes, change notes"
-      - "20260923 FMC W4 imaged at lamp level 100; all other wells at 50"
-  - title: "Mean Raw TGT Signal Under Cells"   # FF 2026-11-29 (via the director): "Raw TGT Counts  is not a good nameat all." / "Mean Raw TGT Signal Under Cells" / "have titles changed"
-    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/three_days/raw_under/per_day_dots_v5/per_day_under_raw.png"   # y label to match the title: FF 2026-11-29 (via the director): "Yes, match titles"
-    note:
-      - "Mean raw TGT signal over pixels under a cell in every IRM frame; camera offset not subtracted; one line per FOV"   # "Mean raw TGT signal": FF 2026-11-29 (via the director): "Yes, change notes"
-      - "20260923 FMC W4 imaged at lamp level 100; all other wells at 50"
-  # Peak-to-mean slides, last in the deck: FF 2026-11-24 (via the director): "yes", "put it at the end of ppt", then
-  # "just build it an i will see". All text the director's, not approved. Notes broken into lines at "; " (words
-  # unchanged, "Then" capitalized): the director's pick (b), 2026-11-24, after the one-line notes did not fit.
-  # Figures by "TGT peak-to-mean under cells (implementer)", figure review PASS, relayed 2026-11-24.
-  # Example cells: FF 2026-11-24 (via the director), from the candidates page: "C2 CAT W2 p06, track 4," and "F3 FMC W5
-  # p10, track 7" (after "the cells chosen in slide 120 aren't good rep. there should be clear dark regions undder the
-  # cells."); ids checked against deck_candidates_v3/candidates.csv. Fifth note line: the director's replacement.
-  - title: "Detecting TGT Clusters Under Cells"
-    pair:
-      - png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/peak_to_mean/all_k2_20261124_143255/deck_candidates_v3/cell_20260923_CAT_W2_12_pN_50percent_500ms_005_p06_trk004_f29_peak_to_mean_pair.png"
-        label: "CAT W2 FOV6"
-        ctype: "CAT"
-      - png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/peak_to_mean/all_k2_20261124_143255/deck_candidates_v3/cell_20260923_FMC_W5_12_pN_50percent_500ms_009_p10_trk007_f29_peak_to_mean_pair.png"
-        label: "FMC W5 FOV10"
-        ctype: "FMC"
-    note:
-      - "Cluster: 2 or more connected pixels above median + 2× MAD of the band-passed TGT in the cell"
-      - "Band-pass: Gaussian smoothing 1 pixel, minus the mean of a 7 × 7 pixel box"
-      - "MAD from the values at or below the median"
-      - "Yellow: cluster edges; magenta: cluster centers; red: cell outline; scale bar 5 μm"
-      - "20260923, last IRM frame; cells chosen to show low TGT signal under the cell"
-  # Median peak / mean before clusters per μm²: FF 2026-11-24 (via the director): "alsoput slide 122 before slide 121"
-  - title: "Median Peak / Mean Of TGT Clusters"
-    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/three_days/peak_to_mean/per_day_peak_all_k2_dots/per_day_median_peak_to_mean.png"
-    note:
-      - "Per cluster: brightest pixel / mean TGT of the cell; median of the cell's clusters"
-      - "Then mean of the FOV's cells; one line per FOV"
-  - title: "TGT Clusters Per μm² Under Cells"
-    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/three_days/peak_to_mean/per_day_density_all_k2_dots/per_day_clusters_per_um2.png"
-    note: "Number of clusters / cell area, per cell; then mean of the FOV's cells; one line per FOV"
-  # "Caveats And Questions For Kiet" slide removed: FF 2026-11-23, relayed: "remove Caveats And Questions For Kiet slide this is not good"
+# Figure slides, the definitions slide and "Detecting TGT Clusters Under Cells" moved to the results deck
+# (configs/live/tgt/tgt_results_deck.yaml, copied verbatim there with their comments): the director 2026-12-01,
+# after figure review flagged them sitting after the confocal section; FF: "we can have one ppt just for results.
+# then: maybe one ppt per expt with movies". Draft in the _building deck, not swapped until FF has looked.
+figures: []
 
 # Removed FOVs, marked on their movie slides (FF 2026-11-23, relayed: "on the deck slides we need to highlight removed
 # FOVs. this should be one of them"). The mark (a red line under the movie) and its wording are the director's
@@ -288,6 +191,66 @@ removed_fovs:
     well: "FMC_W1"
     positions: [1]
     mark: "{fov} removed from analysis: fixed edge in TGT image"
+  # Excluded movies (FF 2026-12-01, relayed by the director: "there are artifacts in many movies. we should exclude
+  # these from analysis", mark "just excluded."; list "Complete, will close it"; the nine earlier removals keep their
+  # reason lines: "Keep reasons"). 38 from movie_review_2026-12-01.csv (removed_before_this_review = no), plus the four
+  # 20260925 d5 confocal FOVs excluded in TGT_confocal_Sept_2026 (director 2026-12-01: both decks agree).
+  - day: "20260923"
+    well: "CAT_W2"
+    positions: [2]
+    mark: "Excluded"
+  - day: "20260923"
+    well: "FMC_W1"
+    positions: [2, 4, 5]
+    mark: "Excluded"
+  - day: "20260923"
+    well: "FMC_W3"
+    positions: [3, 7, 10]   # p03 added 2026-12-02 (FF, relayed by the director: "removeit"; excluded_fields.json entry 68)
+    mark: "Excluded"
+  - day: "20260923"
+    well: "FMC_W4"
+    positions: [2, 3, 5, 6, 7, 8, 9, 10, 11]
+    mark: "Excluded"
+  - day: "20260923"
+    well: "FMC_W5"
+    positions: [3]
+    mark: "Excluded"
+  - day: "20260924_d4"
+    well: "CAT_W1"
+    positions: [7]
+    mark: "Excluded"
+  - day: "20260924_d4"
+    well: "CAT_W2"
+    positions: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    mark: "Excluded"
+  - day: "20260924_d4"
+    well: "CAT_W3"
+    positions: [5, 10]
+    mark: "Excluded"
+  - day: "20260924_d4"
+    well: "FMC_W2"
+    positions: [3, 4, 6, 7]
+    mark: "Excluded"
+  - day: "20260924_d4"
+    well: "FMC_W3"
+    positions: [3, 6]
+    mark: "Excluded"
+  - day: "20260925_d5"
+    well: "CAT_W1"
+    positions: [10]
+    mark: "Excluded"
+  - day: "20260925_d5"
+    well: "FMC_W2"
+    positions: [1, 11]
+    mark: "Excluded"
+  - day: "20260925_d5_confocal"
+    well: "CAT_W4"
+    positions: [1, 6]   # p06 added 2026-12-02 (FF, relayed by the director: "that CAT FOV should also be marked as excluded in movie deck"; excluded_fields.json entry 67)
+    mark: "Excluded"
+  - day: "20260925_d5_confocal"
+    well: "FMC_W4"
+    positions: [1, 4, 5]
+    mark: "Excluded"
 
 # One grey line on the movie slides of a day that show a FOV of that cell type, in the red-mark slot under the bottom
 # movie of the left column (build_cat_fmc_slides.movie_note_box). FF 2026-11-23, relayed: "'20260924 d4' the cat fov
@@ -306,15 +269,34 @@ days:
     movies_root: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/first_look/cat_fmc_0923_d4"
   - day: "20260925_d5"
     movies_root: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/first_look/cat_fmc_20260925_d5"
+  # Confocal movies of 20260925 d5 (Prime BSI, wells CAT_W3/W4, FMC_W3/W4), from "TGT confocal: Aug 2025 and Sept 2026
+  # (implementer)" 2026-12-01; their own section (FF: September confocal added to this deck as its own section).
+  # Divider wording: draft, not approved. Numbers and means csv: fov_numbers.csv and fov_means.csv (2026-12-01).
+  - day: "20260925_d5_confocal"
+    divider: "September 2026 Confocal"   # draft, not approved
+    # Acquisition slide: the director's draft 2026-12-01 ("FF saw in chat last night and has not approved"), verbatim.
+    details:
+      - title: "September 2026 Confocal Movies"
+        bullets:
+          - "Wells CAT W3, CAT W4, FMC W3, FMC W4 (20260925 d5), 10 FOVs each"
+          - "Spinning disk light path, 100x oil objective, Prime BSI camera"
+          - "2048 x 2048 pixels, 0.064 μm per pixel; movies shown as 4 x 4 pixel means"
+          - "TGT: 561 nm laser, 500 ms. IRM: 100 ms, every frame"
+          - "31 frames, one per minute"
+          - "Camera offset: 100 counts (needs to be confirmed)"
+          - "Not corrected: uneven 561 illumination; dark edge of the IRM image"
+    movies_root: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/first_look/cat_fmc_20260925_d5_confocal_excl80_largest_v1"   # as TGT_confocal_Sept_2026 (director 2026-12-01: both decks show the same numbers for the same movies)
 
-# Mean TGT signal table on every movie slide (build_cat_fmc_slides.means_boxes). FF saw proposed slide 6 (review\r
+# Mean TGT signal table on every movie slide (build_cat_fmc_slides.means_boxes). FF saw proposed slide 6 (review
 # proposed_slide_means, page v6) and said "Go" (2026-11-30, relayed) for all movie slides.
 # FF 2026-11-30, relayed: "please write on each slide the mean values away from cells and under cells in both th efirst
 # and the last frames. show me one slide first"
 fov_means:
   # FF 2026-11-30, relayed: "Last TGT frame"; "Minus 100" (camera offset, as in the ratios); "Blank where no value"
   offset: 100
+  decimals: {"20260925_d5_confocal": 1}   # director 2026-12-01, draft: confocal means are 5-49 counts, whole counts disagree with the row 1 ratios; other days whole counts (FF)
   csv:
     "20260923": "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/measurements/20260923/under_vs_away/area500_margin0p5um_offset100_group500_cellpose_sam_3pass_exclcol3_masks20261121_145209/tgt_under_away_per_frame.csv"
     "20260924_d4": "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/measurements/20260924_d4/under_vs_away/area500_margin0p5um_offset100_group500_cellpose_sam_3pass_exclcol3_masks20261121_161553/tgt_under_away_per_frame.csv"
     "20260925_d5": "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/measurements/20260925_d5/under_vs_away/area500_margin0p5um_offset100_group500_cellpose_sam_3pass_exclcol3_masks20261121_162343/tgt_under_away_per_frame.csv"
+    "20260925_d5_confocal": "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/measurements/20260925_d5_confocal/under_vs_away/area3085_margin0p5um_offset100_group3085_cellpose_sam_3pass_unlit2_masks20261130_235202/tgt_under_away_per_frame.csv"   # offset100 in its measurement, as the others

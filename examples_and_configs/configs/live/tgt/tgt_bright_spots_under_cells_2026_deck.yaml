@@ -1,0 +1,204 @@
+# TGT bright spots under cells, 2026: a dedicated deck for the peak-to-mean measures (FF 2026-12-01, relayed by the
+# director "TGT experiment 2026 analysis plan": "we should have a dedicated ppt prepared for that! it needs to be super
+# clean"). SKELETON ONLY: not buildable yet, and nothing is to be built until FF lifts his stop on deck builds.
+# Measures (FF's choice 2026-12-01, relayed): top 1% over the cell mean, top 5% over the cell mean, and spots
+# (connected regions above the cell median + 2 x MAD), each for the whole cell outline and with the pixels within
+# 0.5 μm of the outline left out. Tables: "TGT peak-to-mean under cells (implementer)"; figures: the per-cell and
+# per-well implementers.
+# "Super clean" (director's reading of FF's rules): one figure per slide, as large as fits, at most one note line,
+# plain titles, no interpretation, no internal names, nothing shrunk, CAT / FMC as colored text, chronological,
+# confocal before EMCCD.
+# Text: every line comes from approved_text or is listed to the director for FF's OK first (see the drafts note below).
+# Build (no movies), when allowed:
+#   python examples_and_configs\tgt\build_cat_fmc_slides.py --config examples_and_configs\configs\live\tgt\tgt_bright_spots_under_cells_2026_deck.yaml
+output: "K:/FF/PPT/PPT_autogeneration/TGT/TGT_bright_spots_under_cells_2026.pptx"   # name proposed by the director; FF may rename
+approved_text: "cat_fmc_approved_text.yaml"
+
+# Text: drafts FF has seen but not approved line by line (FF 2026-12-01, relayed by the director: "2. yes", build once with
+# draft definition text for him to correct later). Not added to the approved-text file, so the text check lists them.
+
+title_page:
+  title: "CAT and FMC CAR T Cells, Bright TGT Under Cells, 2026"
+  subtitle: ""
+
+details:
+  - title: "Measuring Bright TGT Under Cells"
+    bullets:
+      - "TGT image: camera offset of 100 counts subtracted, then smoothed with a 0.16 μm Gaussian"
+      - "Top 1% over cell mean: mean of the brightest 1% of a cell's pixels / mean of all its pixels"
+      - "Top 5% over cell mean: the same with the brightest 5%"
+      - "Spots: touching pixels above the cell's median + 2X MAD, covering at least about 0.05 μm²"
+      - "Fraction of cell area in spots: pixels in spots / all pixels of the cell"
+      - "Each measure in two versions: the whole cell outline; and with the pixels within 0.5 μm of the outline left out of every number"
+      - "Cells used: tracked through every IRM frame of the movie"
+
+days: []   # no movies
+
+figures:
+  # Example cells: September 25 2026 confocal, CAT W3 FOV10 and FMC W3 FOV1, without and with marks; from "TGT peak-to-mean
+  # under cells (implementer)", path relayed by the director 2026-12-01 (reviewed).
+  - title: "Example Cells, September 25 2026, Confocal"
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/measures_deck/example_cells_mad2_whole_v3.png"
+    note: "Red: cell outline. Yellow: spots (2X MAD, whole cell). Scale bar: 5 μm"   # draft, director 2026-12-01
+  # 30 result slides: per measure, whole cell then band left out, each Confocal then the four EMCCD days.
+  # Pictures: "TGT per-cell measurement (implementer)", all_experiments/v17_emccd and v17_confocal (2026-12-01: the results-deck arrangements, 3925 x 1546 px; v16, v15_emccd, v14_confocal and earlier superseded).
+  - title: "Top 1% Over Cell Mean"
+    experiment: "Confocal"
+    labels_at: "fit"
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/spots/top1_over_mean_whole_confocal/top1_over_mean_whole_confocal.png"
+    note: "Whole cell"
+  - title: "Top 1% Over Cell Mean"
+    experiment: "February 2026, EMCCD"
+    labels_at: "fit"
+    label_types: [FMC]   # February: FMC wells only (as the results deck, director 2026-12-01)
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/spots/top1_over_mean_whole_emccd_feb/top1_over_mean_whole_emccd_feb.png"
+    note: "Whole cell"
+  - title: "Top 1% Over Cell Mean"
+    experiment: "April 30 2026, EMCCD"
+    labels_at: "fit"
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/spots/top1_over_mean_whole_emccd_apr30/top1_over_mean_whole_emccd_apr30.png"
+    note: "Whole cell"
+  - title: "Top 1% Over Cell Mean"
+    experiment: "May 1 2026, EMCCD"
+    labels_at: "fit"
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/spots/top1_over_mean_whole_emccd_may1/top1_over_mean_whole_emccd_may1.png"
+    note: "Whole cell"
+  - title: "Top 1% Over Cell Mean"
+    experiment: "September 2026, EMCCD"
+    labels_at: "fit"
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/spots/top1_over_mean_whole_emccd_sept/top1_over_mean_whole_emccd_sept.png"
+    note: "Whole cell"
+  - title: "Top 1% Over Cell Mean"
+    experiment: "Confocal"
+    labels_at: "fit"
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/spots/top1_over_mean_inner_confocal/top1_over_mean_inner_confocal.png"
+    note: "Cell edge (0.5 μm band) left out"
+  - title: "Top 1% Over Cell Mean"
+    experiment: "February 2026, EMCCD"
+    labels_at: "fit"
+    label_types: [FMC]   # February: FMC wells only (as the results deck, director 2026-12-01)
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/spots/top1_over_mean_inner_emccd_feb/top1_over_mean_inner_emccd_feb.png"
+    note: "Cell edge (0.5 μm band) left out"
+  - title: "Top 1% Over Cell Mean"
+    experiment: "April 30 2026, EMCCD"
+    labels_at: "fit"
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/spots/top1_over_mean_inner_emccd_apr30/top1_over_mean_inner_emccd_apr30.png"
+    note: "Cell edge (0.5 μm band) left out"
+  - title: "Top 1% Over Cell Mean"
+    experiment: "May 1 2026, EMCCD"
+    labels_at: "fit"
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/spots/top1_over_mean_inner_emccd_may1/top1_over_mean_inner_emccd_may1.png"
+    note: "Cell edge (0.5 μm band) left out"
+  - title: "Top 1% Over Cell Mean"
+    experiment: "September 2026, EMCCD"
+    labels_at: "fit"
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/spots/top1_over_mean_inner_emccd_sept/top1_over_mean_inner_emccd_sept.png"
+    note: "Cell edge (0.5 μm band) left out"
+  - title: "Top 5% Over Cell Mean"
+    experiment: "Confocal"
+    labels_at: "fit"
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/spots/top5_over_mean_whole_confocal/top5_over_mean_whole_confocal.png"
+    note: "Whole cell"
+  - title: "Top 5% Over Cell Mean"
+    experiment: "February 2026, EMCCD"
+    labels_at: "fit"
+    label_types: [FMC]   # February: FMC wells only (as the results deck, director 2026-12-01)
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/spots/top5_over_mean_whole_emccd_feb/top5_over_mean_whole_emccd_feb.png"
+    note: "Whole cell"
+  - title: "Top 5% Over Cell Mean"
+    experiment: "April 30 2026, EMCCD"
+    labels_at: "fit"
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/spots/top5_over_mean_whole_emccd_apr30/top5_over_mean_whole_emccd_apr30.png"
+    note: "Whole cell"
+  - title: "Top 5% Over Cell Mean"
+    experiment: "May 1 2026, EMCCD"
+    labels_at: "fit"
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/spots/top5_over_mean_whole_emccd_may1/top5_over_mean_whole_emccd_may1.png"
+    note: "Whole cell"
+  - title: "Top 5% Over Cell Mean"
+    experiment: "September 2026, EMCCD"
+    labels_at: "fit"
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/spots/top5_over_mean_whole_emccd_sept/top5_over_mean_whole_emccd_sept.png"
+    note: "Whole cell"
+  - title: "Top 5% Over Cell Mean"
+    experiment: "Confocal"
+    labels_at: "fit"
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/spots/top5_over_mean_inner_confocal/top5_over_mean_inner_confocal.png"
+    note: "Cell edge (0.5 μm band) left out"
+  - title: "Top 5% Over Cell Mean"
+    experiment: "February 2026, EMCCD"
+    labels_at: "fit"
+    label_types: [FMC]   # February: FMC wells only (as the results deck, director 2026-12-01)
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/spots/top5_over_mean_inner_emccd_feb/top5_over_mean_inner_emccd_feb.png"
+    note: "Cell edge (0.5 μm band) left out"
+  - title: "Top 5% Over Cell Mean"
+    experiment: "April 30 2026, EMCCD"
+    labels_at: "fit"
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/spots/top5_over_mean_inner_emccd_apr30/top5_over_mean_inner_emccd_apr30.png"
+    note: "Cell edge (0.5 μm band) left out"
+  - title: "Top 5% Over Cell Mean"
+    experiment: "May 1 2026, EMCCD"
+    labels_at: "fit"
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/spots/top5_over_mean_inner_emccd_may1/top5_over_mean_inner_emccd_may1.png"
+    note: "Cell edge (0.5 μm band) left out"
+  - title: "Top 5% Over Cell Mean"
+    experiment: "September 2026, EMCCD"
+    labels_at: "fit"
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/spots/top5_over_mean_inner_emccd_sept/top5_over_mean_inner_emccd_sept.png"
+    note: "Cell edge (0.5 μm band) left out"
+  # Back in 2026-12-01: redrawn without the noise floor (per-cell implementer, v18_confocal_spots); the v17 figure
+  # used a noise floor and was left out (FF, relayed by the director: "we need to fix wrong things").
+  - title: "Fraction Of Cell Area In Spots"
+    experiment: "Confocal"
+    labels_at: "fit"
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/spots/spot_share_whole_confocal/spot_share_whole_confocal.png"
+    note: "Whole cell"
+  - title: "Fraction Of Cell Area In Spots"
+    experiment: "February 2026, EMCCD"
+    labels_at: "fit"
+    label_types: [FMC]   # February: FMC wells only (as the results deck, director 2026-12-01)
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/spots/spot_share_whole_emccd_feb/spot_share_whole_emccd_feb.png"
+    note: "Whole cell"
+  - title: "Fraction Of Cell Area In Spots"
+    experiment: "April 30 2026, EMCCD"
+    labels_at: "fit"
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/spots/spot_share_whole_emccd_apr30/spot_share_whole_emccd_apr30.png"
+    note: "Whole cell"
+  - title: "Fraction Of Cell Area In Spots"
+    experiment: "May 1 2026, EMCCD"
+    labels_at: "fit"
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/spots/spot_share_whole_emccd_may1/spot_share_whole_emccd_may1.png"
+    note: "Whole cell"
+  - title: "Fraction Of Cell Area In Spots"
+    experiment: "September 2026, EMCCD"
+    labels_at: "fit"
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/spots/spot_share_whole_emccd_sept/spot_share_whole_emccd_sept.png"
+    note: "Whole cell"
+  # Back in 2026-12-01: redrawn without the noise floor (per-cell implementer, v18_confocal_spots); the v17 figure
+  # used a noise floor and was left out (FF, relayed by the director: "we need to fix wrong things").
+  - title: "Fraction Of Cell Area In Spots"
+    experiment: "Confocal"
+    labels_at: "fit"
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/spots/spot_share_inner_confocal/spot_share_inner_confocal.png"
+    note: "Cell edge (0.5 μm band) left out"
+  - title: "Fraction Of Cell Area In Spots"
+    experiment: "February 2026, EMCCD"
+    labels_at: "fit"
+    label_types: [FMC]   # February: FMC wells only (as the results deck, director 2026-12-01)
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/spots/spot_share_inner_emccd_feb/spot_share_inner_emccd_feb.png"
+    note: "Cell edge (0.5 μm band) left out"
+  - title: "Fraction Of Cell Area In Spots"
+    experiment: "April 30 2026, EMCCD"
+    labels_at: "fit"
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/spots/spot_share_inner_emccd_apr30/spot_share_inner_emccd_apr30.png"
+    note: "Cell edge (0.5 μm band) left out"
+  - title: "Fraction Of Cell Area In Spots"
+    experiment: "May 1 2026, EMCCD"
+    labels_at: "fit"
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/spots/spot_share_inner_emccd_may1/spot_share_inner_emccd_may1.png"
+    note: "Cell edge (0.5 μm band) left out"
+  - title: "Fraction Of Cell Area In Spots"
+    experiment: "September 2026, EMCCD"
+    labels_at: "fit"
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/all_experiments/excl66/spots/spot_share_inner_emccd_sept/spot_share_inner_emccd_sept.png"
+    note: "Cell edge (0.5 μm band) left out"

@@ -1,0 +1,63 @@
+# TGT results by metric, several plots per slide (FF 2026-12-01, relayed by the director: "we should show more plots
+# in one slide. ibe one slide can have all confocal, one all emccd? if that fits"). Same metric as
+# tgt_results_by_metric_deck.yaml, same pictures, placed with grid_slide (one scale per slide, never pooled).
+# All 9 EMCCD panels on one slide do not fit readably with these pictures (figure text about 6 pt), so the EMCCD
+# panels go one experiment per slide; the per-well slide stays its own slide (director). New lines ("EMCCD",
+# "Confocal", "April 2026", "May 2026", "September 2026"): this agent's drafts (2026-12-01), not approved.
+output: "K:/FF/PPT/PPT_autogeneration/TGT/_archive/review/results_by_metric/tgt_results_by_metric_away_rise_grid.pptx"
+approved_text: "cat_fmc_approved_text.yaml"
+
+title_page:
+  title: "TGT Results: CAT and FMC CAR T Cells"   # draft, not approved (as tgt_results_deck.yaml)
+  subtitle: "Per-Day Measures"   # draft, not approved (as tgt_results_deck.yaml)
+
+details: []
+days: []
+
+figure_labels_at: [0.70, 0.10]   # turns on the CAT/FMC label check for the per-well slide (its own labels_at)
+
+figures:
+  # --- TGT Signal Away From Cells Relative To First Frame ---
+  - title: "TGT Signal Away From Cells Relative To First Frame"
+    grid:
+      header: "EMCCD"
+      rows:
+        - - label: "April 2026"
+            pngs:
+              - "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/20260430/per_day_v2/away_rise/per_day_away_rise.png"
+              - "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/20260430_12_pN/per_day_v2/away_rise/per_day_away_rise.png"
+              - "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/20260430_56_pN/per_day_v2/away_rise/per_day_away_rise.png"
+    note: "Mean TGT over pixels away from cells, each frame / first frame; one line per FOV"
+  - title: "TGT Signal Away From Cells Relative To First Frame"
+    grid:
+      header: "EMCCD"
+      rows:
+        - - label: "May 2026"
+            pngs:
+              - "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/20260501/per_day_v2/away_rise/per_day_away_rise.png"
+              - "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/20260501_12_pN/per_day_v2/away_rise/per_day_away_rise.png"
+              - "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/20260501_56_pN/per_day_v2/away_rise/per_day_away_rise.png"
+    note: "Mean TGT over pixels away from cells, each frame / first frame; one line per FOV"
+  - title: "TGT Signal Away From Cells Relative To First Frame"
+    grid:
+      header: "EMCCD"
+      rows:
+        - - label: "September 2026"
+            pngs:
+              - "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/three_days/away_rise/per_day_v1_dots/per_day_away_rise.png"
+    note: "Mean TGT over pixels away from cells, each frame / first frame; one line per FOV"
+  - title: "TGT Signal Away From Cells Relative To First Frame, Per Well"   # unchanged from tgt_results_by_metric_deck.yaml
+    experiment: "September 2026, EMCCD"   # draft, not approved
+    png: "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/three_days/per_well/v4_away_rise/away_rise/per_well_away_rise.png"
+    labels_at: [0.255, 0.10]
+    note:
+      - "One dot per FOV at its last frame; line: median of the well"
+      - "20260924 d4 CAT W2: 20 frames, last frame at 19 min"
+  - title: "TGT Signal Away From Cells Relative To First Frame"
+    grid:
+      header: "Confocal"
+      rows:
+        - - label: "September 2026"
+            pngs:
+              - "Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/20260925_d5_confocal/per_day_v1/away_rise/per_day_away_rise.png"
+    note: "Mean TGT over pixels away from cells, each frame / first frame; one line per FOV"
