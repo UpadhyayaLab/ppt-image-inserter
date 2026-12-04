@@ -4,6 +4,30 @@ One page per subject; republish to the same URL instead of minting new ones.
 
 | URL | Holds | Was | Source |
 |---|---|---|---|
+| https://claude.ai/artifact/9vY6s1auU3wmsDbfdoCZ9x | TGT_EMCCD_summary_full_Dec3_d3_2026.pptx, 40 slides (md5 f133140b), s8 p = 0.84 | 40-slide build 5c4181de (p = 0.845) | review_pages/d3_full |
+| https://claude.ai/artifact/9vY6s1auU3wmsDbfdoCZ9x | TGT_EMCCD_summary_full_Dec3_d3_2026.pptx, 40 slides (md5 5c4181de), first-frame counts dot slide added as s8 | 39-slide build 01606261 | review_pages/d3_full |
+| https://claude.ai/artifact/9vY6s1auU3wmsDbfdoCZ9x | TGT_EMCCD_summary_full_Dec3_d3_2026.pptx, 39 slides (md5 01606261), 6 dot slides added | 33-slide build e9005864 | review_pages/d3_full |
+| https://claude.ai/artifact/9vY6s1auU3wmsDbfdoCZ9x | TGT_EMCCD_summary_full_Dec3_d3_2026 slides (33), lamp 50 | v1 deleted by FF | TGT/TGT_EMCCD_summary_full_Dec3_d3_2026.pptx md5 e9005864 |
+| https://claude.ai/artifact/6nBSB2SNTASDusVAqCURPc | TGT_EMCCD_summary_condensed_Dec3_d3_2026 slides (6), lamp 50 | v1 deleted by FF | TGT/TGT_EMCCD_summary_condensed_Dec3_d3_2026.pptx md5 18e9ae40 |
+| https://claude.ai/artifact/518fG5rsYq45mN62VAZHen | TGT_EMCCD_Dec3_d3_2026 slides (29), lamp 50, blue/red | v1 green/magenta, deleted by FF | TGT/TGT_EMCCD_Dec3_d3_2026.pptx md5 d6ce48d1 |
+| https://claude.ai/artifact/9vY6s1auU3wmsDbfdoCZ9x | TGT_EMCCD_summary_full_Dec3_d3_2026 slides (60) | new | TGT/TGT_EMCCD_summary_full_Dec3_d3_2026.pptx md5 b5bd2a8b |
+| https://claude.ai/artifact/6nBSB2SNTASDusVAqCURPc | TGT_EMCCD_summary_condensed_Dec3_d3_2026 slides (10) | new | TGT/TGT_EMCCD_summary_condensed_Dec3_d3_2026.pptx md5 0d536e53 |
+| https://claude.ai/artifact/518fG5rsYq45mN62VAZHen | TGT_EMCCD_Dec3_d3_2026 slides (41) | new | TGT/TGT_EMCCD_Dec3_d3_2026.pptx md5 287e8226 |
+| https://claude.ai/artifact/UJ2qes3td2NupqfYJNVcao | TGT_EMCCD_summary_full_Dec3_2026 slides (33), lamp labels | v1 md5 31e1a67b | TGT/TGT_EMCCD_summary_full_Dec3_2026.pptx md5 699c1790 |
+| https://claude.ai/artifact/CJVNWyjv3M8wB8HcM4Xjz6 | TGT_EMCCD_summary_condensed_Dec3_2026 slides (6), lamp labels | v1 md5 9ffcd35e | TGT/TGT_EMCCD_summary_condensed_Dec3_2026.pptx md5 28ca7fbe |
+| https://claude.ai/artifact/KXxKJr7V8fdAUPXZQvwnF9 | TGT_EMCCD_Dec3_2026 slides (13), lamp labels | v1 md5 f82d8f77 | TGT/TGT_EMCCD_Dec3_2026.pptx md5 71c33d9c |
+| https://claude.ai/artifact/UJ2qes3td2NupqfYJNVcao | TGT_EMCCD_summary_full_Dec3_2026 slides (33) | new | TGT/TGT_EMCCD_summary_full_Dec3_2026.pptx md5 31e1a67b |
+| https://claude.ai/artifact/CJVNWyjv3M8wB8HcM4Xjz6 | TGT_EMCCD_summary_condensed_Dec3_2026 slides (6) | new | TGT/TGT_EMCCD_summary_condensed_Dec3_2026.pptx md5 9ffcd35e |
+| https://claude.ai/artifact/KXxKJr7V8fdAUPXZQvwnF9 | TGT_EMCCD_Dec3_2026 slides (13) | new | TGT/TGT_EMCCD_Dec3_2026.pptx md5 f82d8f77 |
+| https://claude.ai/artifact/CvV6eYV9BwHEy75sB5dDMk | TGT_confocal_summary_full_Dec_2026 slides (33), example pair W3 FOV2 | v1 md5 22361a6e | TGT/TGT_confocal_summary_full_Dec_2026.pptx md5 ca51e9af |
+| https://claude.ai/artifact/9GptoeSE6jirvU6zNQ8P3q | TGT_confocal_summary_condensed_Dec_2026 slides (5), example pair W3 FOV2 | v1 md5 7f8d4289 | TGT/TGT_confocal_summary_condensed_Dec_2026.pptx md5 aca5f77d |
+| https://claude.ai/artifact/CvV6eYV9BwHEy75sB5dDMk | TGT_confocal_summary_full_Dec_2026 slides (33) | new | TGT/TGT_confocal_summary_full_Dec_2026.pptx md5 22361a6e |
+| https://claude.ai/artifact/9GptoeSE6jirvU6zNQ8P3q | TGT_confocal_summary_condensed_Dec_2026 slides (5) | new | TGT/TGT_confocal_summary_condensed_Dec_2026.pptx md5 7f8d4289 |
+| https://claude.ai/artifact/8b1BLQdmb53PBP83PEdrqY | TGT_confocal_Dec_2026 slides (21) | new | TGT/TGT_confocal_Dec_2026.pptx md5 b2f70ff6 |
+| https://claude.ai/artifact/2qgWPj67UCnUU4oPEB1sWr | TGT_EMCCD_summary_full_Dec_2026.pptx, 33 slides (md5 26a8c7f4) | new | director 2026-12-03 |
+| https://claude.ai/artifact/PnfWv6RAmwDHAjMKkqTVrU | TGT_EMCCD_summary_condensed_Dec_2026.pptx, 5 slides (md5 68408892) | new | director 2026-12-03 |
+| https://claude.ai/artifact/NkLLtcEzwwBAvK32VBdrNk | TGT_EMCCD_Dec_2026.pptx, 19 slides (md5 66ea0f4c), standard layout | 6029891c (collab layout) | director 2026-12-03 |
+| https://claude.ai/artifact/NkLLtcEzwwBAvK32VBdrNk | TGT_EMCCD_confocal_Dec_2026.pptx, 19 slides (md5 6029891c) | new | Dec 2 deck, EMCCD part |
 | https://claude.ai/artifact/32njPCZk2e9dj2GVxENWdm | TGT_collab_summary_Sept2026.pptx, 10 slides (subtitle, CAT / FMC over movies) | 06d9cf66 | FF via director 2026-12-02 |
 | https://claude.ai/artifact/32njPCZk2e9dj2GVxENWdm | TGT_collab_summary_Sept2026.pptx md5 06d9cf66, 10 slides (slide 8 takeaway reworded) | e106d2eb | FF via director 2026-12-02 |
 | https://claude.ai/artifact/32njPCZk2e9dj2GVxENWdm | TGT_collab_summary_Sept2026.pptx md5 e106d2eb, 10 slides (slides 7-10 changes, Major Puzzle) | 8d760401 | FF via director 2026-12-02 |

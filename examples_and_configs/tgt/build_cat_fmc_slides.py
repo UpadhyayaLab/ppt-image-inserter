@@ -58,6 +58,52 @@ ROWS_TOP, ROWS_BOTTOM, ROW_GAP, COL_GAP = 88.0, 532.0, 8.0, 30.0
 COLOR_BGR = {"CAT": 0xD97333, "FMC": 0x4040D9}   # CAT [0.20 0.45 0.85], FMC [0.85 0.25 0.25] as BGR integers
 GREY_BGR = 0x707070                               # the cytokine deck's grey (subtitle, caption)
 CELL_TYPES = ("CAT", "FMC")
+COLUMNS = {}   # config columns: {well: label}, e.g. {"FMC_W1": "FMC W1"}; empty = columns by cell type
+PAIR_BY_POSITION = False   # config columns: left well pNN beside right well pNN
+
+
+def bgr(hex_rgb):
+    """'#rrggbb' -> the BGR integer PowerPoint takes (as COLOR_BGR)."""
+    r, g, b = (int(hex_rgb.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4))
+    return (b << 16) | (g << 8) | r
+
+
+def apply_labels(cfg_labels):
+    """Config labels {by_well: {well: label}, colors: {CAT: "#rrggbb", FMC: ...}, figure_labels: [...]}: CAT left,
+    FMC right as usual, but each movie column is labeled by its well (e.g. "CAT W2, Lamp 50") and the colors are the
+    config's (20261203_d3, FF 2026-12-04, relayed: "you must say lamp level in label everywhere", "green and
+    magenta"). figure_labels: the label texts plot slides may use (each figure's label_types), colored by their first
+    word's cell type."""
+    global CELL_TYPES
+    colors = {t: bgr(c) for t, c in cfg_labels["colors"].items()}
+    COLOR_BGR.update(colors)
+    for well, lab in cfg_labels["by_well"].items():
+        COLUMNS[well] = lab
+        COLOR_BGR[lab] = colors[well.split("_")[0]]
+    for lab in cfg_labels.get("figure_labels") or []:
+        COLOR_BGR[lab] = colors[lab.split(",")[0].split()[0]]
+    CELL_TYPES = ("CAT", "FMC") + tuple(cfg_labels.get("figure_labels") or [])
+
+
+def apply_columns(cols):
+    """Config columns [{well, label, color "#rrggbb"}, left first]: one cell type, two wells side by side. Movies pair
+    by position (left well pNN beside right well pNN) and the column labels and colors are the wells' instead of
+    CAT / FMC (December 3 2026 set, FF 2026-12-03, relayed: "can we use green and magenta colors pls")."""
+    global CELL_TYPES, PAIR_BY_POSITION
+    PAIR_BY_POSITION = True
+    if len(cols) != 2:
+        sys.exit(f"STOP: columns: expected 2 entries (left, right), got {len(cols)}")
+    for c in cols:
+        COLUMNS[c["well"]] = c["label"]
+        r, g, b = (int(c["color"].lstrip("#")[i:i + 2], 16) for i in (0, 2, 4))
+        COLOR_BGR[c["label"]] = (b << 16) | (g << 8) | r
+    CELL_TYPES = tuple(c["label"] for c in cols)
+
+
+def col_key(stem):
+    """A movie's column key: its cell type ("CAT" / "FMC"), or with config columns its well's label."""
+    m = re.search(r"_((CAT|FMC)_W\d+)_p", stem)
+    return COLUMNS.get(m[1], m[2])
 POSTER_JPEG_QUALITY = 90
 WORKERS = 12   # threads reading movies (posters, movie checks); the global cap is 12; 1 = serial
 POSTER_RULE = f"poster: first frame of the movie, JPEG q{POSTER_JPEG_QUALITY}"   # in every slide hash (incremental)
@@ -135,15 +181,29 @@ def full_day_plan(cat, fmc, one_type="both_columns", start="left"):
     return slides
 
 
-def day_plan(movies_root, day, version, layout=None, wells=None):
+def day_plan(movies_root, day, version, layout=None, wells=None, fovs=None):
     """wells (optional): keep only these wells, e.g. ["FMC_W6"] (the flagged-wells deck, FF 2026-11-23)."""
     layout = layout or {}
     movie_dir = Path(movies_root) / version / day
-    by_type = {c: day_movies(movie_dir, day, c) for c in CELL_TYPES}
+    by_type = {c: day_movies(movie_dir, day, c) for c in ("CAT", "FMC")}   # the file names' cell types
     if wells:
         by_type = {c: [p for p in v if any(p.name.startswith(f"{day}_{w}_p") for w in wells)]
                    for c, v in by_type.items()}
+    if fovs:   # only these movie stems, e.g. a summary deck's example pair (FF 2026-12-03)
+        by_type = {c: [p for p in v if p.stem in fovs] for c, v in by_type.items()}
+        if sum(len(v) for v in by_type.values()) != len(fovs):
+            sys.exit(f"STOP: days[].fovs: not every stem found in {movie_dir}: {fovs}")
     print(f"{movie_dir}: " + ", ".join(f"{c} {len(v)} movies" for c, v in by_type.items()))
+    if PAIR_BY_POSITION:   # config columns: left well pNN beside right well pNN, two positions per slide
+        pos = lambda p: int(re.search(r"_p(\d+)$", p.stem)[1])   # noqa: E731
+        by_well = [{pos(p): p for v in by_type.values() for p in v if p.name.startswith(f"{day}_{w}_p")}
+                   for w in COLUMNS]
+        if set(by_well[0]) != set(by_well[1]):
+            sys.exit(f"STOP: columns: the two wells have different positions: {sorted(by_well[0])} vs "
+                     f"{sorted(by_well[1])}")
+        ps = sorted(by_well[0])
+        return [[(lab, [bw[q] for q in ps[i:i + 2]]) for lab, bw in zip(COLUMNS.values(), by_well)]
+                for i in range(0, len(ps), 2)]
     return full_day_plan(by_type["CAT"], by_type["FMC"], layout.get("one_type", "both_columns"),
                          layout.get("start", "left"))
 
@@ -1385,7 +1445,7 @@ def pair_slide(spec, make, rows, removed, columns, means=None, offset=0.0, defin
         return spot_pair_slide(s, shown, row2, make, removed, spot, gap_l, gap_r, row2_top)
     key_top, extra = row2_top + (h - key_h) / 2, ()
     if means is not None:   # the means table, then the key, centered as a group in row 2's gap
-        fovs = [(0 if m.left_pt < SLIDE_W / 2 else 1, re.search(r"_(CAT|FMC)_W", Path(m.movie_path).stem)[1],
+        fovs = [(0 if m.left_pt < SLIDE_W / 2 else 1, col_key(Path(m.movie_path).stem),
                  [""] * 4 if Path(m.movie_path).stem in removed else means_for(Path(m.movie_path).stem, means, offset, decimals))
                 for m in row2]
         if not any(v for _, _, vals in fovs for v in vals):
@@ -1414,7 +1474,7 @@ def spot_pair_slide(s, shown, row2, make, removed, spot, gap_l, gap_r, row2_top)
     fovs = []   # (side, cell type, 10 spot values or None, 4 counts or None)
     for m in row2:
         stem = Path(m.movie_path).stem
-        side, ctype = (0 if m.left_pt < SLIDE_W / 2 else 1), re.search(r"_(CAT|FMC)_W", stem)[1]
+        side, ctype = (0 if m.left_pt < SLIDE_W / 2 else 1), col_key(stem)
         if stem in removed:
             fovs.append((side, ctype, None, None))
             continue
@@ -1480,8 +1540,9 @@ def spot_pair_slide(s, shown, row2, make, removed, spot, gap_l, gap_r, row2_top)
         tbs = []
         for tb in s.textboxes:
             if tb.text in CELL_TYPES and tb.top_pt < top1:   # the title band's CAT / FMC
-                tb = replace(tb, left_pt=gap_l if tb.text == CELL_TYPES[0] else gap_r - tb.width_pt, top_pt=top1,
-                             height_pt=LEFT_HEAD_H, align="left" if tb.text == CELL_TYPES[0] else "right")
+                lc = tb.left_pt + tb.width_pt / 2 < SLIDE_W / 2   # its column (one-type slides: FMC + FMC, Dec 2026)
+                tb = replace(tb, left_pt=gap_l if lc else gap_r - tb.width_pt, top_pt=top1,
+                             height_pt=LEFT_HEAD_H, align="left" if lc else "right")
                 tbs.append(tb)   # placed: not moved with the movies
                 continue
             tbs.append(mv(tb))
@@ -1491,7 +1552,7 @@ def spot_pair_slide(s, shown, row2, make, removed, spot, gap_l, gap_r, row2_top)
             labs = tuple(TextboxSpec(ct, m.left_pt, top1 - band - 2.0, w, band + 2.0, MOVIE_LABEL_PT, bold=True,
                                      align="center", anchor="middle", font_name=FONT, color_rgb=COLOR_BGR[ct],
                                      side_margin_pt=0.0, vert_margin_pt=0.0)
-                         for m in s.movies for ct in [re.search(r"_(CAT|FMC)_W", Path(m.movie_path).stem)[1]])
+                         for m in s.movies for ct in [col_key(Path(m.movie_path).stem)])
             s = SlideSpec(tuple(s.textboxes) + labs, s.movies, s.pictures)
     mid = (top1 + h + row2_top) / 2
     keys = tuple(fn.box(SPOT_KEY, m.left_pt, mid - SPOT_KEY_PITCH / 2, w, SPOT_KEY_PITCH, SPOT_KEY_PT, "center",
@@ -1637,6 +1698,10 @@ def config_plan(cfg, version="movie", pairs=False):
     dividers, ("movie", title, columns, day) for movie slides. Movie titles count that day's movie slides.
     cfg["layout"] (optional) holds FF's open layout choices: details_title_pt, one_type, start, day_dividers."""
     layout = cfg.get("layout") or {}
+    if cfg.get("columns"):   # one cell type, two wells side by side (December 3 2026)
+        apply_columns(cfg["columns"])
+    if cfg.get("labels"):   # CAT vs FMC, each well labeled (20261203_d3)
+        apply_labels(cfg["labels"])
     tp = cfg.get("title_page")   # optional: a small test deck may have none (threshold trial, director 2026-12-02)
     entries = [("slide", title_page(tp["title"], tp["subtitle"]))] if tp else []
     figs = split_figures(cfg.get("figures") or [])
@@ -1680,10 +1745,13 @@ def config_plan(cfg, version="movie", pairs=False):
         if layout.get("day_dividers"):
             entries.append(("slide", divider_slide(d["day"].replace("_", " "))))
         entries += [("movie", None, cols, d["day"])
-                    for cols in day_plan(d["movies_root"], d["day"], version, layout, d.get("wells"))]
+                    for cols in day_plan(d["movies_root"], d["day"], version, layout, d.get("wells"), d.get("fovs"))]
     if pairs:   # one slide per row of the current movie slides: (column, [movie, its per-frame movie])
         entries = [x for e in entries for x in ([e] if e[0] != "movie" else pair_entries(e))]
         entries = repair_one_type(entries)
+        if COLUMNS:   # each column labeled by its movie's well (config columns / labels)
+            entries = [(e[0], e[1], [(col_key(ps[0].stem) if ps else c, ps) for c, ps in e[2]], e[3])
+                       if e[0] == "movie" else e for e in entries]
     # first_only on a day: only that day's first movie slide that shows no excluded movie (summary decks, the director
     # 2026-12-02: "slide 6 = the first movie slide of TGT_confocal_Aug_2025.pptx"; EMCCD: "first movie slide without
     # an excluded movie")

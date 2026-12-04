@@ -219,8 +219,23 @@ def numbers_slide(spec, maker, rows, removed, columns, provisional=False, defini
                                  vert_margin_pt=0.0))
         else:   # CAT / FMC header, on the title line above its column
             center = lefts[col(tb.left_pt)] + w / 2
-            boxes.append(replace(tb, left_pt=center - HEAD_W / 2, width_pt=HEAD_W, top_pt=b.TITLE_TOP,
-                                 height_pt=b.TITLE_H, anchor="middle"))
+            hw, more = HEAD_W, {}
+            if b.wrapped_lines(tb.text, tb.font_size_pt, HEAD_W, font_path=b.FONT_FILE_BOLD) > 1:
+                # a longer label (config columns, e.g. "FMC W1", Dec 3 2026): as wide as the room up to the title box,
+                # no inner side margins; still wrapping stops the build
+                hw = 2 * min(center - 0.0, (b.SLIDE_W - TITLE_W) / 2 - center if col(tb.left_pt) == 0
+                             else center - (b.SLIDE_W + TITLE_W) / 2, b.SLIDE_W - center)
+                more = {"side_margin_pt": 0.0}
+                pt = tb.font_size_pt   # one line if it fits; else two lines ("FMC W1," over "Lamp 50"), shrunk until
+                # both fit the title line's height (FF 2026-12-03, relayed: "you must say lamp level in label everywhere")
+                while b.wrapped_lines(tb.text, pt, hw, font_path=b.FONT_FILE_BOLD, insets_pt=0.0) > (
+                        1 if pt == tb.font_size_pt else 2) or (pt < tb.font_size_pt and 2 * 1.22 * pt > b.TITLE_H):
+                    pt -= 0.5
+                    if pt < 14:
+                        sys.exit(f"STOP: column label {tb.text!r} does not fit two lines in {hw:.0f} pt beside the title")
+                more.update(font_size_pt=pt, vert_margin_pt=0.0)
+            boxes.append(replace(tb, left_pt=center - hw / 2, width_pt=hw, top_pt=b.TITLE_TOP,
+                                 height_pt=b.TITLE_H, anchor="middle", **more))
     movies = [replace(mv, left_pt=lefts[col(mv.left_pt)], top_pt=mv.top_pt + dy) for mv in spec.movies]
 
     gap_l, gap_r = EDGE + w + CLEAR, b.SLIDE_W - EDGE - w - CLEAR
