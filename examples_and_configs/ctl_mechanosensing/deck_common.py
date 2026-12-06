@@ -1,4 +1,4 @@
-"""Shared settings and build steps for the three GzB decks (two line-profile decks, GzB puncta segmentation).
+"""Shared settings and build steps for the two GzB decks (all-polarized line profiles, GzB puncta segmentation).
 
 Settings (deck folder, run folders, template) are at the top of this file; each builder holds its own slide text and
 calls build(); the methods slides they share are in pipeline_text.py. One slide spec per slide after the title slide:
@@ -11,6 +11,10 @@ calls build(); the methods slides they share are in pipeline_text.py. One slide 
      "copy"  {"source": deck path, "slide": 1-based number}: that slide of another deck, copied unchanged (FF's
             own slides; its text is approved as copied and left out of the lint)}
     Optional "bullet_gap_pt": space after each bullet instead of add_bullets' 16 pt.
+    Optional on "top": "bullet_pt" (bullet size, or one size per bullet; default 28), "bullet_h" (band height, default BULLET_H) and
+    "figure_top" (top of the figure box, default the band's default bottom); a taller band may reach over white
+    space at the top of the figure. Optional "figure_bottom" (bottom of the figure box, default FIG_BOTTOM; lower for
+    a slide with a one-line footnote, FOOT_ONE_LINE_TOP).
 Sizes (director "Figure 5 supplement description" 2026-12-05, after FF: "text way larger", "some text can be in
 footnote (in italics)"): titles 32 pt, bullets 28 pt (FF's repo rule "use bullets overall - period"), footnote
 italic 18 pt, no bullet, one or two lines at the bottom of the slide.
@@ -27,7 +31,7 @@ from copy import deepcopy
 from pathlib import Path
 
 import yaml
-from PIL import Image
+from PIL import Image, ImageFont
 from pptx import Presentation
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.oxml.ns import qn
@@ -42,8 +46,10 @@ from ppt_image_inserter.workflow import _add_title  # noqa: E402  (the same titl
 # ---- settings -----------------------------------------------------------------------------------------------------
 DECK_DIR = "K:/FF/PPT/PPT_autogeneration/actin_foci_ctl_mechanosensing paper"   # decks, template, slide_png/
 RUNS = "J:/FF/fixed_cell/CTL_fixed_lamp1_GzB_no_treatment/20240620_Fixed_CTLs_Gels_Lamp1_GzB/tests"
-RUN_PILOT = f"{RUNS}/gzb_puncta_pilot_20261205"                 # 15 random polarized cells per stiffness
+RUN_PILOT = f"{RUNS}/gzb_puncta_pilot_20261205"   # 15 random polarized cells per stiffness (montage tiles)
 RUN_ALL = f"{RUNS}/gzb_puncta_all_polarized_20261205"           # all polarized cells
+RUNS_0531 = "J:/FF/fixed_cell/CTL_fixed_lamp1_GzB_no_treatment/20240531_Fixed_CTLs_Gels_Lamp1_GzB/tests"
+RUN_ALL_0531 = f"{RUNS_0531}/gzb_puncta_all_polarized_20261205"   # experiment 20240531, all polarized
 TEMPLATE = f"{DECK_DIR}/gzb_granule_line_profiles_template.pptx"   # made by make_gzb_line_profiles_template.py
 # --------------------------------------------------------------------------------------------------------------------
 CONFIG_DIR = REPO / "examples_and_configs/configs/live/ctl_mechanosensing"
@@ -58,11 +64,41 @@ BULLET_TOP, BULLET_H = 0.7, 0.6           # "top": one bullet band under the tit
 FOOT_H = 0.65                             # two 18 pt lines, bottom-anchored
 FOOT_TOP = SLIDE_H - MARGIN - FOOT_H      # 6.70
 FIG_BOTTOM = FOOT_TOP - 0.05
+FOOT_ONE_LINE_TOP = SLIDE_H - MARGIN - 0.05 - FOOT_PT * 1.2 / 72   # top of a one-line footnote (7.0)
 # "pipeline" slides (director 2026-12-05): group names bold 22 pt, steps 22 pt bullets, sources 16 pt bottom right
 PIPE_PT, SOURCE_PT = 22, 16
 PIPE_TOP = 0.85
 PIPE_STEP_INDENT = 0.375                  # as FF's model slides (342900 EMU)
 SOURCE_W = SLIDE_W - 2 * MARGIN           # right-aligned, so a one-line source list can run across
+
+
+PIPE_MAX_LINES = 14                       # most lines a pipeline slide takes (director 2026-12-05)
+FOOT_MAX_LINES = 2                        # footnote band: two 18 pt lines
+FONTS = {(False, False): "calibri.ttf", (True, False): "calibrib.ttf", (False, True): "calibrii.ttf"}
+
+
+def text_lines(text, width_in, size_pt, bold=False, italic=False):
+    """Estimated wrapped line count of one paragraph (word wrap with Calibri metrics, as PowerPoint draws it)."""
+    font = ImageFont.truetype(f"C:/Windows/Fonts/{FONTS[(bold, italic)]}", size_pt * 10)   # 720 px per inch
+    n, line = 1, ""
+    for word in text.split(" "):
+        trial = f"{line} {word}" if line else word
+        if font.getlength(trial) > width_in * 720 * 1.005 and line:   # 1.005: matches the rendered slides of these decks
+            n, line = n + 1, word
+        else:
+            line = trial
+    return n
+
+
+def pipeline_lines(groups):
+    """Estimated line count of a pipeline slide's groups (names and wrapped steps)."""
+    width = SLIDE_W - 0.8 - 0.2                      # text box minus its insets
+    return sum(text_lines(name, width, PIPE_PT, bold=True) +
+               sum(text_lines(t, width - PIPE_STEP_INDENT - 0.3, PIPE_PT) for t in steps) for name, steps in groups)
+
+
+def footnote_lines(text):
+    return text_lines(text, SLIDE_W - 2 * MARGIN - 0.2, FOOT_PT, italic=True)
 
 
 def figure_box(spec):
@@ -72,8 +108,9 @@ def figure_box(spec):
         w, h = Image.open(spec["figure"]).size
         width = SLIDE_W - 2 * MARGIN
         return {"left": MARGIN, "top": TITLE_BOTTOM, "width": width, "height": width * h / w}
-    top = BULLET_TOP + BULLET_H if spec.get("bullets") else TITLE_BOTTOM
-    return {"left": MARGIN, "top": top, "width": SLIDE_W - 2 * MARGIN, "height": FIG_BOTTOM - top}
+    top = spec.get("figure_top", BULLET_TOP + BULLET_H) if spec.get("bullets") else TITLE_BOTTOM
+    bottom = spec.get("figure_bottom", FIG_BOTTOM)   # lower for a slide with a one-line footnote or none
+    return {"left": MARGIN, "top": top, "width": SLIDE_W - 2 * MARGIN, "height": bottom - top}
 
 
 def add_footnote(slide, text):
@@ -196,7 +233,8 @@ def set_subtitle(prs, text):
 
 
 def build(slides, title_slide_text, subtitle, out_pptx, approved_sources, export=True):
-    """Build the deck. approved_sources: [(lines, source)] written to the approved-text file."""
+    """Build the deck. approved_sources: [(lines, source)] written to the approved-text file. title_slide_text None:
+    no title slide (the template's is dropped)."""
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # slide text has μ and ±
     stem = Path(out_pptx).stem
     config_path = CONFIG_DIR / f"{stem}_deck.yaml"
@@ -229,7 +267,8 @@ def build(slides, title_slide_text, subtitle, out_pptx, approved_sources, export
         sys.exit(f"[ERROR] build failed (exit {run.returncode})")
 
     prs = Presentation(out_pptx)
-    set_subtitle(prs, subtitle)
+    if title_slide_text:
+        set_subtitle(prs, subtitle)
     for k, s in enumerate(slides, start=1):   # slide 0 is the title slide; text slides go in at their place
         if s["layout"] == "pipeline":
             add_text_slide(prs, k, s["title"])
@@ -250,13 +289,28 @@ def build(slides, title_slide_text, subtitle, out_pptx, approved_sources, export
             top = box["top"] + box["height"] + 0.1
             tb = add_bullets(slide, items, 0.5, top, SLIDE_W - 1.0, FOOT_TOP - top, size=BULLET_PT)
         elif items:
-            tb = add_bullets(slide, items, 0.5, BULLET_TOP, SLIDE_W - 1.0, BULLET_H, size=BULLET_PT)
+            sizes = s.get("bullet_pt", BULLET_PT)
+            sizes = sizes if isinstance(sizes, list) else [sizes] * len(items)
+            tb = add_bullets(slide, items, 0.5, BULLET_TOP, SLIDE_W - 0.5 - MARGIN, s.get("bullet_h", BULLET_H),
+                             size=sizes[0])
+            for para, size in zip(tb.text_frame.paragraphs, sizes):
+                para.runs[0].font.size = Pt(size)
         if items and s.get("bullet_gap_pt") is not None:   # space after each bullet (add_bullets: 16 pt)
             for para in tb.text_frame.paragraphs:
                 para.space_after = Pt(s["bullet_gap_pt"])
         if s.get("footnote"):
             add_footnote(slide, s["footnote"])
+    if not title_slide_text:   # no title slide: drop the template's
+        first = prs.slides._sldIdLst[0]
+        prs.part.drop_rel(first.rId)
+        prs.slides._sldIdLst.remove(first)
     prs.save(out_pptx)
+    for k, s in enumerate(slides, start=2):
+        if s["layout"] == "pipeline" and pipeline_lines(s["groups"]) > PIPE_MAX_LINES:
+            print(f"[OVER] slide {k} '{s['title']}': about {pipeline_lines(s['groups'])} lines (limit {PIPE_MAX_LINES})")
+        if s.get("footnote") and footnote_lines(s["footnote"]) > FOOT_MAX_LINES:
+            print(f"[OVER] slide {k} '{s['title']}': footnote about {footnote_lines(s['footnote'])} lines "
+                  f"(band holds {FOOT_MAX_LINES})")
 
     copied = {k + 1 for k, s in enumerate(slides, start=1) if s["layout"] == "copy"}   # 1-based deck numbers
     problems = [p for p in lint_presentation(prs) if int(p.split(":")[0].split()[1]) not in copied]

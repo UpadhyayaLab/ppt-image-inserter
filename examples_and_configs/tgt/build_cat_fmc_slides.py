@@ -273,6 +273,84 @@ EXP_H = 40.0   # pt band under the title for a figure slide's `experiment` label
 # plotted is emccd confocal etc")
 
 
+def side_below_slide(title, png, ratio, top, title_box, side_text, label_types):
+    """side_text with "below": the side layout's text under the figure instead of beside it (director 2026-12-06;
+    FF: "Yes, on top", for the 14-well per-well plots). The figure on top, as large as fits (aspect kept, centered
+    with its p texts, the CAT / FMC labels stacked to their right); under it the bullets in one box across the slide (below "pt",
+    default 16, and "gap", default 6, as the overview's below_text); the p texts beside the right-hand panels and the
+    footer at the bottom as in the side layout. Uses the side keys bullets, p, p_pt, footer, labels, lab_pt; the
+    column keys (col_left, col_right, fig_w, fig_v, pt, pt_max, pt_min, gap) do not apply."""
+    import fov_numbers as fn
+    import numpy as np
+    from PIL import ImageFont
+    below = side_text["below"] if isinstance(side_text["below"], dict) else {}
+    b_pt, b_gap = float(below.get("pt", 16)), float(below.get("gap", 6))
+    if not side_text.get("all_regular", False):
+        sys.exit(f"STOP: figure '{title}': side below needs all_regular (one bullet box)")
+    p_texts = list(side_text.get("p", []))
+    p_x, p_fracs = right_panels(png) if p_texts else (1.0, [])
+    if len(p_fracs) != len(p_texts):
+        sys.exit(f"STOP: figure '{title}': {len(p_texts)} p texts for {len(p_fracs)} right-hand panels")
+    p_pt = float(side_text.get("p_pt", b_pt - 2))
+    font_reg = ImageFont.truetype(FONT_FILE, 100)
+    p_w = max((font_reg.getlength(ln) / 100 * p_pt for t in p_texts for ln in t.split("\n")), default=0.0)
+    foot = side_text.get("footer", "")
+    bottom = SLIDE_H - 3 - fn.DEF_PITCH - 3 if foot else SLIDE_H - FIG_MARGIN
+    labels = side_text.get("labels", True)
+    lab_pt = float(side_text.get("lab_pt", HEAD_PT))
+    lw, lh = LABEL_MIN_W * lab_pt / HEAD_PT, HEAD_H * lab_pt / HEAD_PT
+    lw = max(lw, max(ImageFont.truetype(FONT_FILE_BOLD, 100).getlength(t) / 100 * lab_pt for t in label_types)
+             + 14.4 + 6.0)
+    b_w = SLIDE_W - 2 * FIG_MARGIN
+    bullets = list(side_text.get("bullets", []))
+    b_items = ["• " + t for t in bullets]
+    b_ind = bullet_indent_pt(b_pt)
+    b_n = [wrapped_lines(SUBSCRIPT_RE.sub(lambda m: m.group()[:max(1, round(0.6 * len(m.group())))], t), b_pt,
+                         b_w - b_ind, slack=1.05) for t in bullets]
+    b_h = sum(b_n) * 1.22 * b_pt + b_gap * max(len(b_items) - 1, 0) + 7.2 if b_items else 0.0
+    room_h = bottom - top - SIDE_PARA_GAP - b_h
+    lab_w = SIDE_GAP + lw if labels else 0.0   # CAT over FMC, right of the figure and its p texts, top-aligned:
+    w = min(room_h * ratio, b_w - lab_w)   # the side room a height-limited figure leaves (no label row under it)
+    if p_texts:   # the p texts right of the axis line stay on the slide
+        w = min(w, (b_w - lab_w - SIDE_P_GAP - p_w - 2.0) / p_x)
+    h = w / ratio
+    total_w = max(w, p_x * w + SIDE_P_GAP + p_w + 2.0) if p_texts else w
+    pic_top = top + (room_h - h) / 2   # figure centered in its room, the text right under it
+    left = (SLIDE_W - total_w - lab_w) / 2
+    pic = PictureSpec(str(png), left, pic_top, w, h)
+    boxes = [title_box]
+    if labels:
+        for k, ctype in enumerate(label_types):
+            boxes.append(TextboxSpec(ctype, left + total_w + SIDE_GAP, pic_top + k * lh, lw, lh, lab_pt,
+                                     color_rgb=COLOR_BGR[ctype], align="left", font_name=FONT))
+    y = pic_top + h + SIDE_PARA_GAP
+    if b_items:
+        text = "\r".join(b_items)
+        boxes.append(TextboxSpec(text, FIG_MARGIN, y, b_w, b_h, b_pt, bold=False, align="left", anchor="top",
+                                 font_name=FONT, hanging_indent_pt=b_ind, space_after_pt=b_gap,
+                                 subscripts=subscript_ranges(text), line_spacing_pt=1.22 * b_pt))
+    if p_texts:
+        p_left = pic.left_pt + p_x * w + SIDE_P_GAP
+        grey = np.asarray(Image.open(png).convert("L"))
+        sx = grey.shape[1] / w
+        for t, f in zip(p_texts, p_fracs):   # as the side layout: in the figure's white margin, never on its ink
+            ph = 1.2 * p_pt * (t.count("\n") + 1)
+            top_p = pic.top_pt + f * h - ph / 2
+            x0, x1 = (p_left - pic.left_pt) * sx, (min(p_left + p_w + 2.0, pic.left_pt + w) - pic.left_pt) * sx
+            under = grey[int((top_p - pic.top_pt) * sx):int((top_p + ph - pic.top_pt) * sx) + 1, int(x0):int(x1) + 1]
+            if under.size and under.min() < 245:
+                sys.exit(f"STOP: figure '{title}': p text {t!r} would cover the figure's ink")
+            boxes.append(fn.box(t, p_left, top_p, p_w + 2.0, ph, p_pt, "left", pitch=1.2 * p_pt))
+    if foot:
+        if wrapped_lines(foot, fn.DEF_PT, SLIDE_W - 16, insets_pt=0.0, slack=1.0) > 1:
+            sys.exit(f"STOP: figure '{title}': the footer does not fit one line at {fn.DEF_PT:g} pt")
+        boxes.append(fn.box(foot, 8, SLIDE_H - 3 - fn.DEF_PITCH, SLIDE_W - 16, fn.DEF_PITCH, fn.DEF_PT, "center",
+                            italic=True, anchor="bottom", subs=subscript_ranges(foot)))
+    print(f"  '{title}': side text below, figure {w:.1f} x {h:.1f} pt, bullets {b_pt:g} pt, "
+          f"{', '.join(str(n) for n in b_n)} lines, {bottom - y - b_h:.0f} pt left under them")
+    return SlideSpec(boxes, [], [pic])
+
+
 def figure_slide(title, png, title_pt=TITLE_PT, labels_at=None, note="", label_types=CELL_TYPES, experiment="",
                  experiment_pt=HEAD_PT, label_pt=HEAD_PT, title_raise=0.0, note_beside=False, fit_grow=False,
                  side_text=None, footer=None, takeaway="", takeaway_pt=None, below_text=None):
@@ -377,6 +455,8 @@ def figure_slide(title, png, title_pt=TITLE_PT, labels_at=None, note="", label_t
             top_min = (title_ink + 2 * FIT_GROW_GAP + word_h - ink_frac * bottom) / (1 - ink_frac)
             top = min(top, max(top_min, bottom - FIT_FULL_H))
             room_h = bottom - top
+    if side_text and side_text.get("below"):   # text under the figure (side_below_slide)
+        return side_below_slide(title, png, ratio, top, title_box, side_text, label_types)
     if side_text:
         import fov_numbers as fn
         foot = side_text.get("footer", "")

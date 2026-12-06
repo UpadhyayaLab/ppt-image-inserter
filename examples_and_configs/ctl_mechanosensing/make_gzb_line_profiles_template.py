@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Make the template the three GzB decks are built on (deck_common.TEMPLATE).
+"""Make the template the two GzB decks are built on (deck_common.TEMPLATE).
 
 From the Naive CTL summary template (left unchanged), the same style as the GzB puncta montage deck:
   slide 1 = title slide (theme's "Title Slide" layout): title set by the deck config's title_slide_text, subtitle

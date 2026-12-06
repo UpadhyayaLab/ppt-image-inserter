@@ -4,6 +4,14 @@ One page per subject; republish to the same URL instead of minting new ones.
 
 | URL | Holds | Was | Source |
 |---|---|---|---|
+| https://claude.ai/artifact/GqAERBGzBMHfWuCeAJqFkG | TGT_EMCCD_Dec5_d5_2026.pptx, 69 slides (md5 ff39f35f), s2 text below | 4e6e72c3 | director 2026-12-06 |
+| https://claude.ai/artifact/1xfogA3TD8J5fPvsYgiC4g | TGT_EMCCD_summary_condensed_Dec5_d5_2026.pptx, 6 slides (md5 23a788b3), s3 text below | 83d265e1 | director 2026-12-06 |
+| https://claude.ai/artifact/TcNr99Q5e3HaHSPLYWsKc8 | TGT_EMCCD_summary_full_Dec5_d5_2026.pptx, 54 slides (md5 0a2bd3a9), per-well slides text below | 0c675001 | director 2026-12-06 (FF: "Yes, on top") |
+| https://claude.ai/artifact/GqAERBGzBMHfWuCeAJqFkG | TGT_EMCCD_Dec5_d5_2026.pptx, 69 slides (md5 4e6e72c3), 4 front plots added | 21b4dc27 | director 2026-12-06 |
+| https://claude.ai/artifact/1xfogA3TD8J5fPvsYgiC4g | TGT_EMCCD_summary_condensed_Dec5_d5_2026.pptx, 6 slides (md5 83d265e1) | new | director 2026-12-06 |
+| https://claude.ai/artifact/TcNr99Q5e3HaHSPLYWsKc8 | TGT_EMCCD_summary_full_Dec5_d5_2026.pptx, 54 slides (md5 0c675001), overview v2 | d1ec79b4 | director 2026-12-06 |
+| https://claude.ai/artifact/TcNr99Q5e3HaHSPLYWsKc8 | TGT_EMCCD_summary_full_Dec5_d5_2026.pptx, 54 slides (md5 d1ec79b4) | new | director 2026-12-06 "Same as Dec 3 d3" |
+| https://claude.ai/artifact/GqAERBGzBMHfWuCeAJqFkG | TGT_EMCCD_Dec5_d5_2026.pptx, 65 slides (md5 21b4dc27), movie deck, no plots | new | review_pages/d5_movie |
 | https://claude.ai/artifact/ArY4KTZHgcM9X4C8d861yT | naive_cliffs_delta.pptx, 10 slides (overlap note on s4); THE page FF sees, published by chromatin-analysis-f2 from its account | pool page | CTL_Nucleus/naive_cliffs_delta/slide_png, 2026-12-05 9:26 build |
 | https://claude.ai/artifact/KqxtLEzttR67j2RYiksuRY | naive_cliffs_delta.pptx, 10 slides, same build (Desktop-login account; FF can't see it from his account, so don't update it, use ArY4KTZH... above) | Synapse regions, FMC 30 min trial cells | CTL_Nucleus/naive_cliffs_delta/slide_png |
 | https://claude.ai/artifact/6nBSB2SNTASDusVAqCURPc | TGT_EMCCD_summary_condensed_Dec3_d3_2026.pptx, 6 slides (md5 d0756374), example pair p03 | build c60166c0 | review_pages/d3_condensed |
