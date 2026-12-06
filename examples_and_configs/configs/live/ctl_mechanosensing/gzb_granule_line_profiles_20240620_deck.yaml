@@ -14,14 +14,6 @@ title_size: 32
 approved_text: gzb_granule_line_profiles_20240620_approved_text.yaml
 images:
 - images:
-  - J:/FF/fixed_cell/CTL_fixed_lamp1_GzB_no_treatment/20240620_Fixed_CTLs_Gels_Lamp1_GzB/tests/gzb_puncta_pilot_20261205/granule_line_profiles/fig_verification_line_positions_slide.png
-  positions:
-  - left: 0.15
-    top: 0.75
-    width: 5.8999999999999995
-    height: 5.8999999999999995
-  title: Where the lines are read
-- images:
   - J:/FF/fixed_cell/CTL_fixed_lamp1_GzB_no_treatment/20240620_Fixed_CTLs_Gels_Lamp1_GzB/tests/gzb_puncta_pilot_20261205/granule_line_profiles/fig_granule_line_profiles_per_cell_slide.png
   positions:
   - left: 0.15

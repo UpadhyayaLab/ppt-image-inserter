@@ -6,27 +6,13 @@ exact:
 - text: 20240620, polarized cells, 1.5 / 6 / 12 kPa
   source: FF 2026-12-05 saw the exact slide text and said "go" (via director "Figure
     5 supplement description")
-- text: Where the lines are read
-  source: FF 2026-12-05 saw the exact slide text and said "go" (via director "Figure
-    5 supplement description")
 - text: Actin foci density by distance to the nearest GzB punctum
   source: FF 2026-12-05 saw the exact slide text and said "go" (via director "Figure
     5 supplement description")
-- text: 50 lines through each GzB punctum
-  source: 'FF 2026-12-05: "i cannot approe text in this manner. just ok for now."
-    (via director "Figure 5 supplement description")'
-- text: Length ±1.5 μm
-  source: 'FF 2026-12-05: "i cannot approe text in this manner. just ok for now."
-    (via director "Figure 5 supplement description")'
 - text: Averaged per cell
   source: 'FF 2026-12-05: "i cannot approe text in this manner. just ok for now."
     (via director "Figure 5 supplement description")'
 - text: Averaged per punctum
-  source: 'FF 2026-12-05: "i cannot approe text in this manner. just ok for now."
-    (via director "Figure 5 supplement description")'
-- text: 'Yellow: 1.5 μm circles (left) and the 50 lines (right). Red: GzB punctum
-    centers. White: synapse outline. Dashed box: zoomed area. Scale bars: 2 μm (left),
-    0.5 μm (right).'
   source: 'FF 2026-12-05: "i cannot approe text in this manner. just ok for now."
     (via director "Figure 5 supplement description")'
 - text: Mean ± SEM over cells. Profiles averaged with their mirror image. F-actin
@@ -104,8 +90,8 @@ exact:
 - text: 'Detection:'
   source: 'FF 2026-12-05: "ok go" (via director "Figure 5 supplement description");
     every statement checked against the code by implementer A'
-- text: 'Punctum centers: local maxima of the filtered image inside the synapse above
-    a threshold of 2.5 (one value for all gels)'
+- text: 'Puncta: local maxima of the filtered image inside the synapse above a threshold
+    of 2.5 (one value for all gels)'
   source: 'FF 2026-12-05: "ok go" (via director "Figure 5 supplement description");
     every statement checked against the code by implementer A'
 - text: 'Extent:'
@@ -118,8 +104,8 @@ exact:
 - text: 'Output per punctum:'
   source: 'FF 2026-12-05: "ok go" (via director "Figure 5 supplement description");
     every statement checked against the code by implementer A'
-- text: Intensity-weighted center; peak and summed GzB intensity (no local background
-    subtracted)
+- text: 'Position: GzB intensity-weighted center of the punctum (used for the line
+    profiles and distances)'
   source: 'FF 2026-12-05: "ok go" (via director "Figure 5 supplement description");
     every statement checked against the code by implementer A'
 - text: 'Pipeline: actin foci segmentation'
@@ -221,15 +207,6 @@ exact:
 - text: Bands of 0.25 μm from 0 to 2 μm
   source: 'FF 2026-12-05: "ok go" (via director "Figure 5 supplement description");
     every statement checked against the code by implementer A'
-- text: Foci per μm² = actin focus centers in the band / synapse area in the band
-  source: 'FF 2026-12-05: "ok go" (via director "Figure 5 supplement description");
-    every statement checked against the code by implementer A'
-- text: 'Focus center: centroid of each segmented focus'
-  source: 'FF 2026-12-05: "ok go" (via director "Figure 5 supplement description");
-    every statement checked against the code by implementer A'
-- text: A band with less than 0.2 μm² of synapse in a cell is left out for that cell
-  source: 'FF 2026-12-05: "ok go" (via director "Figure 5 supplement description");
-    every statement checked against the code by implementer A'
 - text: One curve per cell, then mean ± SEM over cells
   source: 'FF 2026-12-05: "ok go" (via director "Figure 5 supplement description");
     every statement checked against the code by implementer A'
@@ -240,3 +217,31 @@ exact:
 - text: 1000 repeats per cell, averaged
   source: 'FF 2026-12-05: "ok go" (via director "Figure 5 supplement description");
     every statement checked against the code by implementer A'
+- text: 'Experiment date: 2024-06-20'
+  source: 'FF''s own slide 52 of K:/FF/PPT/Actin_foci_granules_PPT/20260124_Actin
+    Foci, Granules.pptx, copied unchanged (FF 2026-12-05: "copying the slides exactly",
+    via director "Figure 5 supplement description")'
+- text: Rhodamine phalloidin
+  source: 'FF''s own slide 52 of K:/FF/PPT/Actin_foci_granules_PPT/20260124_Actin
+    Foci, Granules.pptx, copied unchanged (FF 2026-12-05: "copying the slides exactly",
+    via director "Figure 5 supplement description")'
+- text: LAMP1  Granzyme B  (overlap = white)
+  source: 'FF''s own slide 52 of K:/FF/PPT/Actin_foci_granules_PPT/20260124_Actin
+    Foci, Granules.pptx, copied unchanged (FF 2026-12-05: "copying the slides exactly",
+    via director "Figure 5 supplement description")'
+- text: 1.5 kPa
+  source: 'FF''s own slide 52 of K:/FF/PPT/Actin_foci_granules_PPT/20260124_Actin
+    Foci, Granules.pptx, copied unchanged (FF 2026-12-05: "copying the slides exactly",
+    via director "Figure 5 supplement description")'
+- text: Actin and granules at the synapse
+  source: 'FF''s own slide 52 of K:/FF/PPT/Actin_foci_granules_PPT/20260124_Actin
+    Foci, Granules.pptx, copied unchanged (FF 2026-12-05: "copying the slides exactly",
+    via director "Figure 5 supplement description")'
+- text: 6 kPa
+  source: 'FF''s own slide 53 of K:/FF/PPT/Actin_foci_granules_PPT/20260124_Actin
+    Foci, Granules.pptx, copied unchanged (FF 2026-12-05: "copying the slides exactly",
+    via director "Figure 5 supplement description")'
+- text: 12 kPa
+  source: 'FF''s own slide 54 of K:/FF/PPT/Actin_foci_granules_PPT/20260124_Actin
+    Foci, Granules.pptx, copied unchanged (FF 2026-12-05: "copying the slides exactly",
+    via director "Figure 5 supplement description")'

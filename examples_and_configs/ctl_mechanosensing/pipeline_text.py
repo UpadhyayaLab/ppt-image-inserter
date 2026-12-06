@@ -1,17 +1,19 @@
 """Text of the methods ("pipeline") slides, defined once and used by every GzB deck that shows them.
 
-  p1_data(last)  "Data and cell selection" (all three decks; last = the deck's own last bullet(s), LAST_*)
-  P3_GZB         "Pipeline: GzB puncta segmentation" (all three decks)
-  P4_FOCI, P5_PROFILES, P6_DENSITY   actin foci, line profiles, foci density (the two line-profile decks)
+  data_slide(last)   "Data and cell selection" (all three decks; last = the deck's own last bullet(s), LAST_*)
+  GZB_SEGMENTATION   "Pipeline: GzB puncta segmentation" (all three decks)
+  FOCI_SEGMENTATION, LINE_PROFILES, FOCI_DENSITY: the other methods slides (the two line-profile decks)
 Layout "pipeline" in deck_common.py, after FF's slides 10 and 37 of
 K:/FF/PPT/Actin_foci_granules_PPT/20260124_Actin Foci, Granules.pptx.
 
 Source: the director "Figure 5 supplement description"'s exact text, every statement checked against the code by
-implementer A; FF 2026-12-05 "ok go", then FF's later changes, each as the director's exact text: P4 shortened, its
-sources on one line; synapse slide dropped ("I am just using Aashli's code. you need to say that"); P3 detection one
-step ("just say thresh hof 2.5"); Oxford comma and P1 in three groups; "1 to 4 planes per cell" ("is usually 2 planes
-corrrect?"); extrapolation step removed; GzB profile rows dropped from P5 ("drop both"). Non-breaking space in
-"12 kPa" and non-breaking hyphen in "per-pixel" keep wraps clean (director).
+implementer A; FF 2026-12-05 "ok go". FF's later changes, each as the director's exact text: actin foci steps
+shortened, sources on one line; synapse slide dropped ("I am just using Aashli's code. you need to say that");
+detection one step ("just say thresh hof 2.5"); Oxford comma, data slide in three groups; "1 to 4 planes per cell"
+("is usually 2 planes corrrect?"); extrapolation step removed; GzB profile rows dropped ("drop both"); density
+group cut to its first step ("I think only the first bullet is needed?"); GzB segmentation detection and output
+steps reworded (FF: yes).
+Non-breaking space in "12 kPa" and non-breaking hyphen in "per-pixel" keep wraps clean (director).
 """
 
 SOURCE = ('FF 2026-12-05: "ok go" (via director "Figure 5 supplement description"); every statement checked '
@@ -24,7 +26,7 @@ LAST_PILOT = ["Pilot: 15 randomly chosen polarized cells per stiffness",
 LAST_SEGMENTATION = ["Montages: 15 randomly chosen polarized cells per stiffness"]
 
 
-def p1_data(last):
+def data_slide(last):
     return {"title": "Data and cell selection", "layout": "pipeline", "sources": [], "groups": [
         ("Data:", [
             "Confocal stacks of beads, F-actin, LAMP1, and Granzyme B in 3SI CTLs fixed on 1.5, 6, or 12 kPa gels "
@@ -41,20 +43,20 @@ def p1_data(last):
     ]}
 
 
-P3_GZB = {"title": "Pipeline: GzB puncta segmentation", "layout": "pipeline", "groups": [
+GZB_SEGMENTATION = {"title": "Pipeline: GzB puncta segmentation", "layout": "pipeline", "groups": [
     ("Feature extraction:", [
         "GzB projection band-pass filtered at two object sizes, 3 and 7 pixels (0.2 and 0.46 μm); per‑pixel "
         "maximum kept"]),
     ("Detection:", [
-        "Punctum centers: local maxima of the filtered image inside the synapse above a threshold of 2.5 (one value "
-        "for all gels)"]),
+        "Puncta: local maxima of the filtered image inside the synapse above a threshold of 2.5 (one value for all "
+        "gels)"]),
     ("Extent:", [
         "Connected pixels above 50% of the punctum's filtered peak; touching puncta split along watershed lines"]),
     ("Output per punctum:", [
-        "Intensity-weighted center; peak and summed GzB intensity (no local background subtracted)"]),
+        "Position: GzB intensity-weighted center of the punctum (used for the line profiles and distances)"]),
 ], "sources": []}
 
-P4_FOCI = {"title": "Pipeline: actin foci segmentation", "layout": "pipeline", "groups": [
+FOCI_SEGMENTATION = {"title": "Pipeline: actin foci segmentation", "layout": "pipeline", "groups": [
     ("Feature extraction (adapted from Roper et al.):", [
         "Applied dual-scale bandpass filtering (3 and 7 pixels) and subtracted linear signals to suppress "
         "filamentous structures and isolate puncta"]),
@@ -70,7 +72,7 @@ P4_FOCI = {"title": "Pipeline: actin foci segmentation", "layout": "pipeline", "
         "Removed elongated objects (eccentricity > 0.9) and objects < 10 or > 2000 pixels in area"]),
 ], "sources": ["Kumari et al., eLife, 2015; Roper et al., eLife, 2019"]}
 
-P5_PROFILES = {"title": "Pipeline: line profiles through GzB puncta", "layout": "pipeline", "groups": [
+LINE_PROFILES = {"title": "Pipeline: line profiles through GzB puncta", "layout": "pipeline", "groups": [
     ("Sampling:", [
         "50 lines through each punctum center, 3.6° apart (0° to 176.4°), each ±23 pixels (±1.5 μm)",
         "Read on the F-actin synapse projection by linear interpolation; samples outside the mask ignored",
@@ -84,15 +86,12 @@ P5_PROFILES = {"title": "Pipeline: line profiles through GzB puncta", "layout": 
         "Same analysis through 50 random points per cell, drawn uniformly from the synapse mask"]),
 ], "sources": ["Profile code from the RNA Pol II / ERα foci analysis"]}
 
-P6_DENSITY = {"title": "Pipeline: actin foci density near GzB puncta", "layout": "pipeline", "sources": [],
+FOCI_DENSITY = {"title": "Pipeline: actin foci density near GzB puncta", "layout": "pipeline", "sources": [],
               "groups": [
     ("Distance map:", [
         "Distance from every synapse pixel to the nearest GzB punctum center"]),
     ("Density:", [
-        "Bands of 0.25 μm from 0 to 2 μm",
-        "Foci per μm² = actin focus centers in the band / synapse area in the band",
-        "Focus center: centroid of each segmented focus",
-        "A band with less than 0.2 μm² of synapse in a cell is left out for that cell"]),
+        "Bands of 0.25 μm from 0 to 2 μm"]),
     ("Averaging:", [
         "One curve per cell, then mean ± SEM over cells"]),
     ("Control:", [

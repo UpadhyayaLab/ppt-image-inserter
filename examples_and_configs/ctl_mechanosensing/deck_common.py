@@ -4,11 +4,12 @@ Settings (deck folder, run folders, template) are at the top of this file; each 
 calls build(); the methods slides they share are in pipeline_text.py. One slide spec per slide after the title slide:
     {"title": str, "figure": path or None, "bullets": [str], "footnote": str or None, "layout": one of
      "top"   bullets in one band under the title, figure between them and the footnote
-     "side"  square figure on the left, as tall as fits; bullets on the right, vertically centered
      "below" figure across the slide under the title (height from its aspect); bullets under it
      "pipeline" no figure; "groups": [(group name, [step, ...]), ...] and "sources": [line, ...] instead of
             bullets (FF's model: K:/FF/PPT/Actin_foci_granules_PPT/20260124_Actin Foci, Granules.pptx, slides 10
-            and 37): group name bold, no bullet; its steps as bullets indented under it; sources bottom right}
+            and 37): group name bold, no bullet; its steps as bullets indented under it; sources bottom right
+     "copy"  {"source": deck path, "slide": 1-based number}: that slide of another deck, copied unchanged (FF's
+            own slides; its text is approved as copied and left out of the lint)}
     Optional "bullet_gap_pt": space after each bullet instead of add_bullets' 16 pt.
 Sizes (director "Figure 5 supplement description" 2026-12-05, after FF: "text way larger", "some text can be in
 footnote (in italics)"): titles 32 pt, bullets 28 pt (FF's repo rule "use bullets overall - period"), footnote
@@ -19,8 +20,10 @@ for the figure slides (each figure in its own box, aspect kept, centered); text-
 the title-slide subtitle; lint_presentation and the approved-text check (reported, never stop the build); export
 every slide to PNG (1920x1080) in <deck folder>/slide_png/<deck stem>/.
 """
+import io
 import subprocess
 import sys
+from copy import deepcopy
 from pathlib import Path
 
 import yaml
@@ -55,7 +58,6 @@ BULLET_TOP, BULLET_H = 0.7, 0.6           # "top": one bullet band under the tit
 FOOT_H = 0.65                             # two 18 pt lines, bottom-anchored
 FOOT_TOP = SLIDE_H - MARGIN - FOOT_H      # 6.70
 FIG_BOTTOM = FOOT_TOP - 0.05
-SIDE_GAP = 0.3
 # "pipeline" slides (director 2026-12-05): group names bold 22 pt, steps 22 pt bullets, sources 16 pt bottom right
 PIPE_PT, SOURCE_PT = 22, 16
 PIPE_TOP = 0.85
@@ -66,9 +68,6 @@ SOURCE_W = SLIDE_W - 2 * MARGIN           # right-aligned, so a one-line source 
 def figure_box(spec):
     """The box batch_insert_images fits the figure into (aspect kept, centered)."""
     layout = spec["layout"]
-    if layout == "side":
-        side = FIG_BOTTOM - TITLE_BOTTOM
-        return {"left": MARGIN, "top": TITLE_BOTTOM, "width": side, "height": side}
     if layout == "below":
         w, h = Image.open(spec["figure"]).size
         width = SLIDE_W - 2 * MARGIN
@@ -146,6 +145,50 @@ def add_text_slide(prs, index, title):
     return slide
 
 
+def copy_slide(src_slide, prs, index):
+    """Insert an unchanged copy of src_slide (another deck's slide) at position index (0-based): its own background
+    and every shape as they are, each picture's image carried into this deck under a new relationship id. The copy
+    uses this deck's layout of the same name with its placeholders removed (only for source slides without
+    placeholders)."""
+    assert not src_slide.placeholders, "copy_slide: the source slide has placeholders; not handled"
+    refs = src_slide._element.xpath(".//@r:*")
+    embeds = src_slide._element.xpath(".//a:blip/@r:embed")
+    assert len(refs) == len(embeds), "copy_slide: the source slide links something other than picture images"
+    layout = next(l for l in prs.slide_layouts if l.name == src_slide.slide_layout.name)
+    slide = prs.slides.add_slide(layout)
+    for ph in list(slide.placeholders):
+        ph._element.getparent().remove(ph._element)
+    bg = src_slide._element.cSld.bg
+    if bg is not None:
+        slide._element.cSld.insert(0, deepcopy(bg))
+    tree = slide.shapes._spTree
+    for el in src_slide.shapes._spTree.iterchildren():
+        if el.tag.endswith("}nvGrpSpPr") or el.tag.endswith("}grpSpPr"):
+            continue
+        new = deepcopy(el)
+        for blip in new.xpath(".//a:blip[@r:embed]"):
+            rid = blip.get(qn("r:embed"))
+            _, new_rid = slide.part.get_or_add_image_part(io.BytesIO(src_slide.part.related_part(rid).blob))
+            blip.set(qn("r:embed"), new_rid)
+        tree.append(new)
+    ids = prs.slides._sldIdLst
+    el = ids[-1]
+    ids.remove(el)
+    ids.insert(index, el)
+    return slide
+
+
+def copied_lines(slides):
+    """[(lines, source)] for the text of the "copy" slides, read from their source decks."""
+    out = []
+    for s in slides:
+        if s["layout"] == "copy":
+            lines = [t for where, t in deck_strings(Presentation(s["source"])) if where == f"slide {s['slide']}"]
+            out.append((lines, f"FF's own slide {s['slide']} of {s['source']}, copied unchanged (FF 2026-12-05: "
+                               f"\"copying the slides exactly\", via director \"Figure 5 supplement description\")"))
+    return out
+
+
 def set_subtitle(prs, text):
     subs = [ph for ph in prs.slides[0].placeholders if ph.placeholder_format.type == 4]   # 4 = SUBTITLE
     assert len(subs) == 1, f"expected 1 subtitle box on the title slide, found {len(subs)}"
@@ -160,7 +203,7 @@ def build(slides, title_slide_text, subtitle, out_pptx, approved_sources, export
     approved_path = CONFIG_DIR / f"{stem}_approved_text.yaml"
 
     entries = [{"images": [str(s["figure"]).replace("\\", "/")], "positions": [figure_box(s)], "title": s["title"]}
-               for s in slides if s["layout"] != "pipeline"]
+               for s in slides if s["layout"] not in ("pipeline", "copy")]
     config = {
         "presentation": TEMPLATE, "output_path": str(out_pptx).replace("\\", "/"),
         "template_slide": 1, "preserve_slides": [0, 1], "remove_template_slide": True,
@@ -169,7 +212,7 @@ def build(slides, title_slide_text, subtitle, out_pptx, approved_sources, export
         "approved_text": approved_path.name, "images": entries,
     }
     seen, exact = set(), []
-    for lines, source in approved_sources:
+    for lines, source in list(approved_sources) + copied_lines(slides):
         for t in lines:
             if t and t not in seen:
                 seen.add(t)
@@ -179,7 +222,7 @@ def build(slides, title_slide_text, subtitle, out_pptx, approved_sources, export
     config_path.write_text(gen + yaml.safe_dump(config, sort_keys=False, allow_unicode=True), encoding="utf-8")
     approved_path.write_text(gen + yaml.safe_dump({"exact": exact}, sort_keys=False, allow_unicode=True),
                              encoding="utf-8")
-    print(f"wrote {config_path} ({len(entries)} figure slides, {len(slides) - len(entries)} text slides)")
+    print(f"wrote {config_path} ({len(entries)} figure slides, {len(slides) - len(entries)} text or copied slides)")
 
     run = subprocess.run([PY, str(REPO / "examples_and_configs/batch_insert_images.py"), str(config_path)])
     if run.returncode != 0:
@@ -190,17 +233,19 @@ def build(slides, title_slide_text, subtitle, out_pptx, approved_sources, export
     for k, s in enumerate(slides, start=1):   # slide 0 is the title slide; text slides go in at their place
         if s["layout"] == "pipeline":
             add_text_slide(prs, k, s["title"])
+        elif s["layout"] == "copy":
+            src = Presentation(s["source"])   # read only, never saved
+            if (src.slide_width, src.slide_height) != (prs.slide_width, prs.slide_height):
+                sys.exit(f"[STOP] {s['source']} has a different slide size; not copying")
+            copy_slide(src.slides[s["slide"] - 1], prs, k)
     for k, s in enumerate(slides, start=1):
+        if s["layout"] == "copy":
+            continue
         slide = prs.slides[k]
         if s["layout"] == "pipeline":
             add_pipeline(slide, s["groups"], s.get("sources", []))
         items = [(b, 0) for b in s.get("bullets", [])]
-        if items and s["layout"] == "side":
-            box = figure_box(s)
-            left = MARGIN + box["width"] + SIDE_GAP
-            tb = add_bullets(slide, items, left, box["top"], SLIDE_W - left - MARGIN, box["height"], size=BULLET_PT)
-            tb.text_frame.vertical_anchor = MSO_ANCHOR.MIDDLE
-        elif items and s["layout"] == "below":
+        if items and s["layout"] == "below":
             box = figure_box(s)
             top = box["top"] + box["height"] + 0.1
             tb = add_bullets(slide, items, 0.5, top, SLIDE_W - 1.0, FOOT_TOP - top, size=BULLET_PT)
@@ -213,7 +258,10 @@ def build(slides, title_slide_text, subtitle, out_pptx, approved_sources, export
             add_footnote(slide, s["footnote"])
     prs.save(out_pptx)
 
-    problems = lint_presentation(prs)
+    copied = {k + 1 for k, s in enumerate(slides, start=1) if s["layout"] == "copy"}   # 1-based deck numbers
+    problems = [p for p in lint_presentation(prs) if int(p.split(":")[0].split()[1]) not in copied]
+    if copied:
+        print(f"lint leaves out copied slides {sorted(copied)} (FF's own slides, unchanged)")
     missing = unapproved(deck_strings(prs), load_approved(approved_path))
     print(f"lint_presentation: {len(problems)} problem(s)" + "".join(f"\n  {p}" for p in problems))
     print(f"approved-text check: {len(missing)} line(s) not approved" + "".join(f"\n  {m}" for m in missing))

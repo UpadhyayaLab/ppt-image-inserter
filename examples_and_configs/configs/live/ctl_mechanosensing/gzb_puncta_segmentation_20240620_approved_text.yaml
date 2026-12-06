@@ -106,8 +106,8 @@ exact:
 - text: 'Detection:'
   source: 'FF 2026-12-05: "ok go" (via director "Figure 5 supplement description");
     every statement checked against the code by implementer A'
-- text: 'Punctum centers: local maxima of the filtered image inside the synapse above
-    a threshold of 2.5 (one value for all gels)'
+- text: 'Puncta: local maxima of the filtered image inside the synapse above a threshold
+    of 2.5 (one value for all gels)'
   source: 'FF 2026-12-05: "ok go" (via director "Figure 5 supplement description");
     every statement checked against the code by implementer A'
 - text: 'Extent:'
@@ -120,7 +120,7 @@ exact:
 - text: 'Output per punctum:'
   source: 'FF 2026-12-05: "ok go" (via director "Figure 5 supplement description");
     every statement checked against the code by implementer A'
-- text: Intensity-weighted center; peak and summed GzB intensity (no local background
-    subtracted)
+- text: 'Position: GzB intensity-weighted center of the punctum (used for the line
+    profiles and distances)'
   source: 'FF 2026-12-05: "ok go" (via director "Figure 5 supplement description");
     every statement checked against the code by implementer A'
