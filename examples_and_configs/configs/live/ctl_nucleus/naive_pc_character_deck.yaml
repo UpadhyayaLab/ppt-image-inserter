@@ -1,0 +1,41 @@
+# Naive CTL PC character deck: one slide per experiment, each PC's correlations with single nucleus features.
+# FF 2026-12-05 (relayed by Nucleus Cellpose segmentation setup): "we should make a PPT with these PCA plots. you need to
+# mention that Periph. DNA is using 0.5 µm thresh in PPT though".
+# Panels: chromatin-analysis cross-experiment naive compilation, pca_loadings/pc_character/.
+# Slide titles: the naive PCA trajectory deck's "<date>, <mark> experiment" strings (approved there 2026-11-24).
+
+# Template: examples_and_configs/ctl_nucleus/make_naive_pca_trajectory_template.py --one-box (the naive PCA trajectory
+# template's look, slide 2 = one picture box filling the slide under the title band). remove_template_slide drops slide
+# 2 after the build.
+presentation: "K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/naive_pc_character/naive_pc_character_template.pptx"
+output_path: "K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/naive_pc_character/naive_pc_character.pptx"
+template_slide: 1
+preserve_slides: [0, 1]
+remove_template_slide: true
+title_slide_text: "Naive CTLs: PC correlations with single features, 7 experiments"
+# FF 2026-12-05 ("actually A"): largest whole size at which the title takes 2 lines, measured in PowerPoint (56 pt wraps to 3).
+title_slide_size: 55
+base_dir: "K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/cross_experiment_naive/nucleus_morphology_naive_0129_0219_0318_0422_0708_0729_1211/pca_loadings/pc_character"
+auto_position: true
+add_label: false
+title_size: 32
+approved_text: "naive_pc_character_approved_text.yaml"
+# FF 2026-12-05: Periph. DNA uses the 0.5 μm threshold; FF chose the formula ("B"; "it should make a formula").
+# Every plot slide, not the title slide.
+corner_note: "Periph. DNA: Hoechst in outer 0.5 μm ÷ whole nucleus"
+
+images:
+  - path: pc_character_0129.png
+    title: "2024-01-29, H3K27me3 experiment"
+  - path: pc_character_0219.png
+    title: "2024-02-19, H3K27me3 experiment"
+  - path: pc_character_0318.png
+    title: "2024-03-18, H3K27me3 experiment"
+  - path: pc_character_0422.png
+    title: "2024-04-22, H3K9me3 experiment"
+  - path: pc_character_0708.png
+    title: "2024-07-08, H3K27ac experiment"
+  - path: pc_character_0729.png
+    title: "2024-07-29, H3K27ac experiment"
+  - path: pc_character_1211.png
+    title: "2024-12-11, H3K9me3 experiment"

@@ -51,8 +51,8 @@ days:
   - FMC_W4
   first_only: true
   fovs:
-  - 20261203_d3_CAT_W2_p01
-  - 20261203_d3_FMC_W1_p01
+  - 20261203_d3_CAT_W2_p03
+  - 20261203_d3_FMC_W1_p03
 fov_numbers:
   csv: []
   columns:
@@ -102,7 +102,7 @@ figures:
   - CAT, Lamp 50
   - FMC, Lamp 50
 - title: TGT Away From Cells (Counts), First Frame
-  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/dec2026/20261203_d3_v3/per_well_away_rise_emccd_suite/14_away_median_first_frame/14_away_median_first_frame.png
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/dec2026/20261203_d3_v3/per_well_example/per_well_14_away_median_first_frame/per_well_14_away_median_first_frame.png
   label_types: *id001
   side:
     all_regular: true
@@ -121,10 +121,10 @@ figures:
     - 'Iaway: median TGT away from cells in each frame (pixels at least 0.5 μm from every object in every IRM frame)'
     - 'Plotted: Iaway in counts (camera offset subtracted)'
     - One dot per FOV
-    - 'Black line: median of the group''s FOVs'
-    col_left: 533.0
+    - 'Black line: median of the well''s FOVs'
+    col_left: 537.0
 - title: TGT Away From Cells (Counts), Last Frame
-  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/dec2026/20261203_d3_v3/per_well_away_rise_emccd_suite/14_away_median_last_frame/14_away_median_last_frame.png
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/dec2026/20261203_d3_v3/per_well_example/per_well_14_away_median_last_frame/per_well_14_away_median_last_frame.png
   label_types: *id001
   side:
     all_regular: true
@@ -143,8 +143,8 @@ figures:
     - 'Iaway: median TGT away from cells in each frame (pixels at least 0.5 μm from every object in every IRM frame)'
     - 'Plotted: Iaway in counts (camera offset subtracted)'
     - One dot per FOV
-    - 'Black line: median of the group''s FOVs'
-    col_left: 533.0
+    - 'Black line: median of the well''s FOVs'
+    col_left: 537.0
 - title: TGT Away From Cells, Relative To The First Frame
   side:
     all_regular: true
@@ -168,7 +168,7 @@ figures:
   - CAT, Lamp 50
   - FMC, Lamp 50
 - title: 'EMCCD: TGT Away From Cells, Last Frame / First Frame'
-  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/dec2026/20261203_d3_v3/per_well_away_rise_emccd/per_well_away_rise_emccd.png
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/dec2026/20261203_d3_v3/per_well_example/per_well_away_rise_lamp50/per_well_away_rise_lamp50.png
   label_types: *id002
   side:
     all_regular: true
@@ -187,8 +187,8 @@ figures:
     - 'Iaway: median TGT away from cells in each frame (pixels at least 0.5 μm from every object in every IRM frame)'
     - 'Plotted: Iaway at the last frame / Iaway at the first frame'
     - One dot per FOV
-    - 'Black line: median of the group''s FOVs'
-    col_left: 526.0
+    - 'Black line: median of the well''s FOVs'
+    col_left: 530.0
 - title: TGT Under Cells (Counts)
   side:
     all_regular: true
@@ -235,7 +235,7 @@ figures:
   - CAT, Lamp 50
   - FMC, Lamp 50
 - title: TGT Under Cells / TGT Away From Cells, Last Frame
-  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/dec2026/20261203_d3_v3/per_well_away_rise_emccd_suite/02_cell_over_away/02_cell_over_away.png
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/dec2026/20261203_d3_v3/per_well_example/per_well_02_cell_over_away/per_well_02_cell_over_away.png
   label_types: *id003
   side:
     all_regular: true
@@ -256,7 +256,7 @@ figures:
     - 'Iaway: median TGT away from cells in each frame (pixels at least 0.5 μm from every object in every IRM frame)'
     - 'Plotted: cell mean / Iaway'
     - One dot per FOV
-    - 'Black line: median of the group''s FOVs'
+    - 'Black line: median of the well''s FOVs'
     col_left: 526.0
 - title: '% Of Cell Area Below Iaway − 2X MAD'
   side:
@@ -282,17 +282,16 @@ figures:
   - CAT, Lamp 50
   - FMC, Lamp 50
 - title: '% Of Cell Area Below Iaway − 2X MAD, Last Frame'
-  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/dec2026/20261203_d3_v3/per_well_away_rise_emccd_suite/03_area_below_away/03_area_below_away.png
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/dec2026/20261203_d3_v3/per_well_example/per_well_03_area_below_away/per_well_03_area_below_away.png
   label_types: *id004
   side:
     all_regular: true
-    pt_max: 26
+    pt_max: 20
     lab_pt: 24
     pt_min: 15
     col_right: 931.2
     gap: 10
     fig_w: 470.0
-    pt: 20
     p:
     - p = 0.52
     p_pt: 14
@@ -303,7 +302,7 @@ figures:
     - Pixels within 0.5 μm of the cell outline are left out
     - 'Plotted: % of the cell''s pixels below Iaway − 2X MAD'
     - One dot per FOV
-    - 'Black line: median of the group''s FOVs'
+    - 'Black line: median of the well''s FOVs'
     col_left: 526.0
 - title: CV Of TGT Under Cells
   side:
@@ -351,7 +350,7 @@ figures:
   - CAT, Lamp 50
   - FMC, Lamp 50
 - title: '% Of Cell Area In Bright Spots, Last Frame'
-  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/dec2026/20261203_d3_v3/per_well_away_rise_emccd_suite/23_spr_spot_area/23_spr_spot_area.png
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/dec2026/20261203_d3_v3/per_well_example/per_well_23_spr_spot_area/per_well_23_spr_spot_area.png
   label_types: *id005
   side:
     all_regular: true
@@ -372,8 +371,8 @@ figures:
     - Pixels within 0.5 μm of the cell outline are left out
     - 'Plotted: % of cell area in bright spots'
     - One dot per FOV
-    - 'Black line: median of the group''s FOVs'
-    col_left: 526.0
+    - 'Black line: median of the well''s FOVs'
+    col_left: 530.0
 - title: 'Whole FOV: % Of Area In Bright Spots'
   side:
     all_regular: true
@@ -478,22 +477,16 @@ figures:
   label_types:
   - CAT
   - FMC
-  side:
-    all_regular: true
-    pt_max: 20
-    pt_min: 15
-    col_right: 931.2
-    gap: 10
-    fig_w: 600.0
-    fig_v: center
-    labels: false
+  below:
+    pt: 16
+    gap: 6
     bullets:
     - 'Top 1%, 5%, 25%, 50%: mean of the cell''s brightest 1, 5, 25, 50% of pixels'
     - 'Spot Peak: brightest pixel of a bright spot (threshold: the cell''s 10th percentile + 3 × (the cell''s median − its 10th percentile))'
     - 'Left: / Iaway (median TGT away from cells). Right: / cell mean'
     - 'One dot per FOV; black line: median of the group''s FOVs'
 - title: Brightest 1% Under A Cell / TGT Away From Cells, Last Frame
-  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/dec2026/20261203_d3_v3/per_well_away_rise_emccd_suite/13_top1_over_away/13_top1_over_away.png
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/dec2026/20261203_d3_v3/per_well_example/per_well_13_top1_over_away/per_well_13_top1_over_away.png
   label_types: &id011
   - CAT, Lamp 50
   - FMC, Lamp 50
@@ -516,10 +509,10 @@ figures:
     - 'Iaway: median TGT away from cells in each frame (pixels at least 0.5 μm from every object in every IRM frame)'
     - 'Plotted: brightest 1% / Iaway'
     - One dot per FOV
-    - 'Black line: median of the group''s FOVs'
-    col_left: 526.0
+    - 'Black line: median of the well''s FOVs'
+    col_left: 530.0
 - title: Brightest 1% Under A Cell / Cell Mean, Last Frame
-  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/dec2026/20261203_d3_v3/per_well_away_rise_emccd_suite/12_top1_over_mean/12_top1_over_mean.png
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/dec2026/20261203_d3_v3/per_well_example/per_well_12_top1_over_mean/per_well_12_top1_over_mean.png
   label_types: &id009
   - CAT, Lamp 50
   - FMC, Lamp 50
@@ -542,10 +535,10 @@ figures:
     - Pixels within 0.5 μm of the cell outline are left out
     - 'Plotted: brightest 1% / cell mean'
     - One dot per FOV
-    - 'Black line: median of the group''s FOVs'
-    col_left: 533.0
+    - 'Black line: median of the well''s FOVs'
+    col_left: 537.0
 - title: Brightest 5% Under A Cell / TGT Away From Cells, Last Frame
-  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/dec2026/20261203_d3_v3/per_well_away_rise_emccd_suite/11_top5_over_away/11_top5_over_away.png
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/dec2026/20261203_d3_v3/per_well_example/per_well_11_top5_over_away/per_well_11_top5_over_away.png
   label_types: &id010
   - CAT, Lamp 50
   - FMC, Lamp 50
@@ -568,10 +561,10 @@ figures:
     - 'Iaway: median TGT away from cells in each frame (pixels at least 0.5 μm from every object in every IRM frame)'
     - 'Plotted: brightest 5% / Iaway'
     - One dot per FOV
-    - 'Black line: median of the group''s FOVs'
-    col_left: 526.0
+    - 'Black line: median of the well''s FOVs'
+    col_left: 530.0
 - title: Brightest 5% Under A Cell / Cell Mean, Last Frame
-  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/dec2026/20261203_d3_v3/per_well_away_rise_emccd_suite/04_top5_over_mean/04_top5_over_mean.png
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/dec2026/20261203_d3_v3/per_well_example/per_well_04_top5_over_mean/per_well_04_top5_over_mean.png
   label_types: &id008
   - CAT, Lamp 50
   - FMC, Lamp 50
@@ -594,10 +587,10 @@ figures:
     - Pixels within 0.5 μm of the cell outline are left out
     - 'Plotted: brightest 5% / cell mean'
     - One dot per FOV
-    - 'Black line: median of the group''s FOVs'
-    col_left: 526.0
+    - 'Black line: median of the well''s FOVs'
+    col_left: 530.0
 - title: Brightest 25% Under A Cell / TGT Away From Cells, Last Frame
-  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/dec2026/20261203_d3_v3/per_well_away_rise_emccd_suite/30_top25_over_away/30_top25_over_away.png
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/dec2026/20261203_d3_v3/per_well_example/per_well_30_top25_over_away/per_well_30_top25_over_away.png
   label_types: &id012
   - CAT, Lamp 50
   - FMC, Lamp 50
@@ -620,10 +613,10 @@ figures:
     - 'Iaway: median TGT away from cells in each frame (pixels at least 0.5 μm from every object in every IRM frame)'
     - 'Plotted: brightest 25% / Iaway'
     - One dot per FOV
-    - 'Black line: median of the group''s FOVs'
+    - 'Black line: median of the well''s FOVs'
     col_left: 526.0
 - title: Brightest 25% Under A Cell / Cell Mean, Last Frame
-  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/dec2026/20261203_d3_v3/per_well_away_rise_emccd_suite/29_top25_over_mean/29_top25_over_mean.png
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/dec2026/20261203_d3_v3/per_well_example/per_well_29_top25_over_mean/per_well_29_top25_over_mean.png
   label_types: &id013
   - CAT, Lamp 50
   - FMC, Lamp 50
@@ -646,10 +639,10 @@ figures:
     - Pixels within 0.5 μm of the cell outline are left out
     - 'Plotted: brightest 25% / cell mean'
     - One dot per FOV
-    - 'Black line: median of the group''s FOVs'
-    col_left: 526.0
+    - 'Black line: median of the well''s FOVs'
+    col_left: 530.0
 - title: Brightest 50% Under A Cell / TGT Away From Cells, Last Frame
-  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/dec2026/20261203_d3_v3/per_well_away_rise_emccd_suite/32_top50_over_away/32_top50_over_away.png
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/dec2026/20261203_d3_v3/per_well_example/per_well_32_top50_over_away/per_well_32_top50_over_away.png
   label_types: &id014
   - CAT, Lamp 50
   - FMC, Lamp 50
@@ -672,10 +665,10 @@ figures:
     - 'Iaway: median TGT away from cells in each frame (pixels at least 0.5 μm from every object in every IRM frame)'
     - 'Plotted: brightest 50% / Iaway'
     - One dot per FOV
-    - 'Black line: median of the group''s FOVs'
+    - 'Black line: median of the well''s FOVs'
     col_left: 526.0
 - title: Brightest 50% Under A Cell / Cell Mean, Last Frame
-  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/dec2026/20261203_d3_v3/per_well_away_rise_emccd_suite/31_top50_over_mean/31_top50_over_mean.png
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/dec2026/20261203_d3_v3/per_well_example/per_well_31_top50_over_mean/per_well_31_top50_over_mean.png
   label_types: &id015
   - CAT, Lamp 50
   - FMC, Lamp 50
@@ -698,14 +691,14 @@ figures:
     - Pixels within 0.5 μm of the cell outline are left out
     - 'Plotted: brightest 50% / cell mean'
     - One dot per FOV
-    - 'Black line: median of the group''s FOVs'
-    col_left: 533.0
+    - 'Black line: median of the well''s FOVs'
+    col_left: 537.0
 - title: 'Bright Spots: Spot Peak / Iaway, Last Frame'
-  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/dec2026/20261203_d3_v3/per_well_away_rise_emccd_suite/25_spr_peak_over_away/25_spr_peak_over_away.png
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/dec2026/20261203_d3_v3/per_well_example/per_well_25_spr_peak_over_away/per_well_25_spr_peak_over_away.png
   label_types: *id006
   side:
     all_regular: true
-    pt_max: 26
+    pt_max: 20
     lab_pt: 24
     pt_min: 15
     col_right: 931.2
@@ -723,14 +716,15 @@ figures:
     - 'Iaway: median TGT away from cells in each frame (pixels at least 0.5 μm from every object in every IRM frame)'
     - 'Plotted: spot peak / Iaway'
     - One dot per FOV
-    - 'Black line: median of the group''s FOVs'
+    - 'Black line: median of the well''s FOVs'
     col_left: 526.0
+    fig_v: center
 - title: 'Bright Spots: Spot Peak / Cell Mean, Last Frame'
-  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/dec2026/20261203_d3_v3/per_well_away_rise_emccd_suite/24_spr_peak_over_cell/24_spr_peak_over_cell.png
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/dec2026/20261203_d3_v3/per_well_example/per_well_24_spr_peak_over_cell/per_well_24_spr_peak_over_cell.png
   label_types: *id007
   side:
     all_regular: true
-    pt_max: 26
+    pt_max: 20
     lab_pt: 24
     pt_min: 15
     col_right: 931.2
@@ -748,8 +742,9 @@ figures:
     - 'Cell mean: mean TGT of the cell''s pixels'
     - 'Plotted: spot peak / cell mean'
     - One dot per FOV
-    - 'Black line: median of the group''s FOVs'
-    col_left: 526.0
+    - 'Black line: median of the well''s FOVs'
+    col_left: 530.0
+    fig_v: center
 - title: '% Of Cell Area Above The 10th-Percentile Threshold'
   side:
     all_regular: true

@@ -48,6 +48,9 @@ def load_approved(path) -> Dict[str, Set[str]]:
     return out
 
 
+from .equation import frame_text  # noqa: E402
+
+
 def deck_strings(prs) -> List[Tuple[str, str]]:
     """(where, line) for every non-empty line of text on every slide (paragraphs and line breaks split). Lines that
     are only digits (slide numbers) are skipped."""
@@ -56,7 +59,7 @@ def deck_strings(prs) -> List[Tuple[str, str]]:
         for shape in slide.shapes:
             if not shape.has_text_frame:
                 continue
-            for line in re.split(r"[\n\v]", shape.text_frame.text):
+            for line in re.split(r"[\n\v]", frame_text(shape.text_frame)):   # math objects included
                 line = line.strip()
                 if line and not line.isdigit():
                     out.append((f"slide {n}", line))

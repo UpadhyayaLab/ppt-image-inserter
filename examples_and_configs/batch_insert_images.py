@@ -22,6 +22,7 @@ from pptx import Presentation
 from pptx.oxml.ns import qn
 from pptx.enum.text import PP_ALIGN
 from pptx.util import Inches, Pt
+from pptx.dml.color import RGBColor
 from pathlib import Path
 
 
@@ -189,8 +190,10 @@ def validate_config(config, config_path):
             sys.exit(1)
 
 
-def set_title_slide_text(ppt_file, text):
+def set_title_slide_text(ppt_file, text, size_pt=None):
     """Replace the first slide's title, keeping its formatting (config: title_slide_text).
+
+    size_pt (config: title_slide_size) sets the title's font size in pt; None keeps the template's size.
 
     A newline in text becomes a line break inside the title, in the first run's formatting. A line written as
     *text* is set as a secondary line: italic, not bold, 24 pt (FF 2026-11-19: "italics, smaller font for
@@ -201,6 +204,8 @@ def set_title_slide_text(ppt_file, text):
     first, *more = text.split('\n')
     run = paragraph.runs[0]._r
     paragraph.runs[0].text = first
+    if size_pt:
+        run.get_or_add_rPr().set('sz', str(int(round(size_pt * 100))))
     for extra in list(paragraph._p):
         if extra is not run and extra.tag.rsplit('}', 1)[-1] in ('r', 'br', 'fld'):
             paragraph._p.remove(extra)
@@ -224,29 +229,127 @@ def set_title_slide_text(ppt_file, text):
     print(f"Title slide: {text}")
 
 
-def add_corner_note(ppt_file, text, size_pt=16, top_in=0.75, margin_in=0.15):
+def add_corner_note(ppt_file, text, size_pt=16, top_in=0.75, margin_in=0.15, skip=(), overrides=None,
+                    at_bottom=False, italic=False):
     """One short bold Calibri line at the upper right of every slide but the title slide (config: corner_note,
     corner_note_size, corner_note_top; FF 2026-11-24: "it should be in upper right hand of each slide. just a brief
     note"). Right-aligned, margin_in from the right edge, its top top_in below the slide top: under the title's
-    letters and above the panels on the naive PCA trajectory deck. Check the exported slides that it touches nothing."""
+    letters and above the panels on the naive PCA trajectory deck. Check the exported slides that it touches nothing.
+    skip: 0-based slide indices left without the note (an images entry with corner_note: false; FF 2026-12-05:
+    drop the note on the pooled PCA slide). overrides: {0-based slide index: text} shown there instead of text (an
+    images entry with corner_note: "..."; FF 2026-12-05: "To the ight say: \"One point per experiment\"").
+    A "\n" in the text starts a second line under the first, same size (FF 2026-12-05, relayed: fit note "yes").
+    at_bottom (config corner_note_position: bottom; corner_note_italic): the note goes to the slide bottom instead,
+    left-aligned across the slide, anchored to its bottom edge so a long line wraps upward (FF 2026-12-05, relayed:
+    "top right text should come at bottom in italics and be a bit larger"). It is named "Bottom text" so text_clear
+    keeps the data above it, and a bottom_text already on the slide is moved up to sit just above it."""
+    from pptx.enum.text import MSO_ANCHOR
     prs = Presentation(ppt_file)
-    w_in = prs.slide_width.inches
-    width_in, height_in = w_in / 2, size_pt / 72 * 1.5
-    for slide in list(prs.slides)[1:]:
-        box = slide.shapes.add_textbox(Inches(w_in - margin_in - width_in), Inches(top_in),
-                                       Inches(width_in), Inches(height_in))
-        box.name = "Corner note"
+    w_in, h_in = prs.slide_width.inches, prs.slide_height.inches
+    width_in = w_in - 2 * margin_in if at_bottom else w_in / 2
+    added = 0
+    for i, slide in enumerate(prs.slides):
+        if i == 0 or i in skip:
+            continue
+        added += 1
+        note = (overrides or {}).get(i, text)
+        height_in = size_pt / 72 * 1.5 * (note.count("\n") + 1)
+        if at_bottom:
+            top = h_in - margin_in - height_in
+            for other in [s for s in slide.shapes if s.name == "Bottom text"]:   # stack the takeaway above the note
+                other.top = Inches(top - other.height.inches - 4 / 72)
+            box = slide.shapes.add_textbox(Inches(margin_in), Inches(top), Inches(width_in), Inches(height_in))
+            box.name = "Bottom text"
+        else:
+            box = slide.shapes.add_textbox(Inches(w_in - margin_in - width_in), Inches(top_in),
+                                           Inches(width_in), Inches(height_in))
+            box.name = "Corner note"
         tf = box.text_frame
         tf.word_wrap = True
         tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
-        tf.text = text
-        para = tf.paragraphs[0]
-        para.alignment = PP_ALIGN.RIGHT
-        para.font.size = Pt(size_pt)
-        para.font.bold = True
-        para.font.name = "Calibri"
+        if at_bottom:
+            tf.vertical_anchor = MSO_ANCHOR.BOTTOM
+        tf.text = note
+        for para in tf.paragraphs:
+            para.alignment = PP_ALIGN.LEFT if at_bottom else PP_ALIGN.RIGHT
+            para.font.size = Pt(size_pt)
+            para.font.bold = True
+            para.font.italic = italic
+            para.font.name = "Calibri"
     prs.save(ppt_file)
-    print(f"Corner note on {len(prs.slides) - 1} slide(s): {text}")
+    print(f"Corner note on {added} slide(s): {text}" + (f"; {len(overrides)} with their own note" if overrides else ""))
+
+
+def add_side_text(slide, lines, slide_w, slide_h, size_pt=18, gap_in=0.2, margin_in=0.15):
+    """One bulleted text box (shape "Side text") in the column right of the slide's pictures (images entry
+    side_text: [...], side_text_size; FF 2026-12-05: "move text to right. plots go left pls. notes/explanation in one
+    bullet section on right in larger text"). The box starts gap_in right of the pictures' right edge and at their top,
+    and runs to margin_in from the slide's right and bottom edges; one bulleted paragraph per line, top-anchored,
+    wrapping inside the column. text_clear checks its letters against the data like the other texts.
+    A line may instead be {equation: {lhs, num, den}}: a typeset PowerPoint equation "lhs = num / den" with num stacked
+    over den, same size (FF 2026-12-05: "also: it should use actual equation"). An equation does not wrap, so measure
+    in PowerPoint that it fits the column. Google Slides drops math objects (FF 2026-12-05: "somehow equation is not
+    appearing in google slides"), so a line {fraction: {lhs, num, den}} draws the same stacked fraction in plain text:
+    "lhs =" as the bulleted line, then num underlined (the fraction bar) over den, both centered in the column.
+    A line {text, bullet, bold, color} sets its own bullet character (e.g. ● / ○ matching a plot's markers), bold
+    (FF 2026-12-05: key points stand out "we need to use bold to do this") and/or a hex color for its text and bullet,
+    e.g. a legend keyed to the plot's colors (FF 2026-12-05 on uncolored legend text: "terrible. we have done this
+    many times before")."""
+    from pptx.enum.text import MSO_ANCHOR
+    from ppt_image_inserter.equation import add_fraction
+    pics = [s for s in slide.shapes if s.shape_type == 13]
+    sw, sh = slide_w, slide_h
+    left = max(p.left + p.width for p in pics) + Inches(gap_in)
+    top = min(p.top for p in pics)
+    box = slide.shapes.add_textbox(left, top, sw - Inches(margin_in) - left, sh - Inches(margin_in) - top)
+    box.name = "Side text"
+    tf = box.text_frame
+    tf.word_wrap = True
+    tf.vertical_anchor = MSO_ANCHOR.TOP
+    tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+    indent = int(Pt(size_pt) * 0.9)
+    def plain_run(para, text, underline=False, bold=False, color=None):
+        run = para.add_run()
+        run.text = text
+        run.font.size = Pt(size_pt)
+        run.font.name = "Calibri"
+        run.font.underline = underline
+        run.font.bold = bold or None
+        if color:
+            run.font.color.rgb = RGBColor.from_string(color)
+    for k, line in enumerate(lines):
+        para = tf.paragraphs[0] if k == 0 else tf.add_paragraph()
+        fraction = line.get('fraction') if isinstance(line, dict) else None
+        if fraction:
+            plain_run(para, f"{fraction['lhs']} =")
+        elif isinstance(line, dict) and 'text' in line:   # {text, bullet, bold}: own bullet character and/or bold
+            plain_run(para, line['text'], bold=line.get('bold', False), color=line.get('color'))
+        elif isinstance(line, dict):
+            eq = line['equation']
+            add_fraction(para, eq['lhs'], eq['num'], eq['den'], size_pt)
+        else:
+            plain_run(para, line)
+        para.space_after = Pt(size_pt * (0.15 if fraction else 0.5))
+        ppr = para._p.get_or_add_pPr()
+        ppr.set('marL', str(indent))
+        ppr.set('indent', str(-indent))
+        char = line.get('bullet', '•') if isinstance(line, dict) else '•'   # e.g. ● / ○ matching a plot's markers
+        bu = ppr.makeelement(qn('a:buChar'), {'char': char})   # bullet; must precede tabLst / defRPr
+        later = [c for c in ppr if c.tag in (qn('a:tabLst'), qn('a:defRPr'), qn('a:extLst'))]
+        later[0].addprevious(bu) if later else ppr.append(bu)
+        color = line.get('color') if isinstance(line, dict) else None
+        if color:   # bullet in the line's color (a:buClr must precede a:buChar)
+            buclr = ppr.makeelement(qn('a:buClr'), {})
+            buclr.append(buclr.makeelement(qn('a:srgbClr'), {'val': color.upper()}))
+            bu.addprevious(buclr)
+        if fraction:   # numerator underlined as the fraction bar, denominator under it; both centered, unbulleted
+            for text, bar, after in ((fraction['num'], True, 0), (fraction['den'], False, 0.5)):
+                p2 = tf.add_paragraph()
+                plain_run(p2, text, underline=bar)
+                p2.alignment = PP_ALIGN.CENTER
+                p2.space_after = Pt(size_pt * after)
+                p2._p.get_or_add_pPr().set('marL', str(indent))
+    return box
 
 
 def main(config_path):
@@ -276,6 +379,13 @@ def main(config_path):
     # "bottom left, small margin"; unset keys use workflow.BOTTOM_TEXT_STYLE
     bottom_text_style = {"size": config.get('bottom_text_size'), "italic": config.get('bottom_text_italic'),
                          "align": config.get('bottom_text_align'), "margin": config.get('bottom_text_margin')}
+
+    def entry_bottom_style(spec):
+        """Per-entry bottom_text_size (pt) overrides the deck's size for that slide (FF 2026-12-05: "thetext at the
+        bottom of slide 2 should be much larger"); entries without it keep the deck style."""
+        if isinstance(spec, dict) and spec.get('bottom_text_size'):
+            return dict(bottom_text_style, size=spec['bottom_text_size'])
+        return bottom_text_style
     # Delete the template slide(s) once the slides are built (default off): a template's
     # placeholder picture otherwise stays in the deck as a slide of its own
     remove_template_slide = bool(config.get('remove_template_slide', False))
@@ -538,7 +648,7 @@ def main(config_path):
                         title=slide_title,
                         subtitle=image_spec.get('subtitle'),
                         bottom_text=image_spec.get('bottom_text'),
-                        bottom_text_style=bottom_text_style,
+                        bottom_text_style=entry_bottom_style(image_spec),
                         label_side=label_side,
                         trim_whitespace=trim_whitespace,
                         title_fit=title_fit,
@@ -576,7 +686,7 @@ def main(config_path):
                         title=image_spec.get('title', None),
                         subtitle=image_spec.get('subtitle'),
                         bottom_text=image_spec.get('bottom_text'),
-                        bottom_text_style=bottom_text_style,
+                        bottom_text_style=entry_bottom_style(image_spec),
                         label_side=label_side,
                         trim_whitespace=trim_whitespace,
                         title_fit=title_fit,
@@ -624,7 +734,7 @@ def main(config_path):
     # Step 3: Drop the template slide(s), only when every slide was built
     title_slide_text = config.get('title_slide_text')
     if title_slide_text and error_count == 0:
-        set_title_slide_text(ppt_file, title_slide_text)
+        set_title_slide_text(ppt_file, title_slide_text, config.get('title_slide_size'))
 
     if remove_template_slide and error_count == 0:
         template_slides = sorted(template_slide_remap[idx] for idx in template_slide_indices)
@@ -633,8 +743,27 @@ def main(config_path):
 
     corner_note = config.get('corner_note')
     if corner_note and error_count == 0:
+        # the built slides are the deck's last len(images) slides, one per images entry, in order
+        n_slides = len(Presentation(ppt_file).slides)
+        own = {n_slides - len(images) + i: spec.get('corner_note') for i, spec in enumerate(images)
+               if isinstance(spec, dict) and 'corner_note' in spec}
+        skip = {i for i, v in own.items() if v is False}
+        overrides = {i: v for i, v in own.items() if isinstance(v, str)}
         add_corner_note(ppt_file, corner_note, size_pt=config.get('corner_note_size', 16),
-                        top_in=config.get('corner_note_top', 0.75))
+                        top_in=config.get('corner_note_top', 0.75), skip=skip, overrides=overrides,
+                        at_bottom=config.get('corner_note_position') == 'bottom',
+                        italic=bool(config.get('corner_note_italic', False)))
+
+    # Per-entry bulleted side text right of the pictures (side_text: [...], side_text_size; default 18 pt)
+    side = [(i, spec) for i, spec in enumerate(images) if isinstance(spec, dict) and spec.get('side_text')]
+    if side and error_count == 0:
+        prs = Presentation(ppt_file)
+        first = len(prs.slides) - len(images)
+        for i, spec in side:
+            add_side_text(prs.slides[first + i], list(spec['side_text']), prs.slide_width, prs.slide_height,
+                          size_pt=spec.get('side_text_size', 18))
+        prs.save(ppt_file)
+        print(f"Side text on {len(side)} slide(s)")
 
     # Text never on the data, every deck (FF 2026-11-20: "it cannot overlap with any data. this needs a hard coded tst
     # (titles too)"; "if it overlaps something needs to moved"): measured as PowerPoint renders each slide; overlapping
@@ -689,6 +818,8 @@ def main(config_path):
 
 
 if __name__ == "__main__":
+    # slide text such as "μm" or "÷" crashed the build's prints on a cp1252 Windows console (2026-12-05)
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     if len(sys.argv) != 2:
         print("Usage: python batch_insert_images.py <config.yaml>")
         print("\nExample:")

@@ -1,0 +1,73 @@
+# Naive CTL classification deck: one slide per experiment, classification accuracy of the five PC-heatmap features vs
+# the full feature bank across 9 contrasts.
+# FF 2026-12-05 (relayed by chromatin-analysis-3a via Histone mark data agent presentation): "prepare ppt with
+# classification result"; "let's use the five going into the pca corr deck. we canrerender"; "make full deck pls".
+# Then (relayed by chromatin-analysis-3a): "remove the numbers on the bars which are not helpful. simplify plot titles
+# as we did for pca stuff. have agent make full ppt, basing it on the pca corr one. legend on right should be written
+# in ppt more nicely": the layout of naive_pc_character_trajectory_fit_deck.yaml (plot left, bulleted side text right),
+# the legend as slide text, no corner note (the Periph. DNA fraction is in the side text).
+# Panels: chromatin-analysis cross-experiment naive compilation, classification_accuracy/row_discrim5f_<mmdd>.png
+# (no bar values, no in-figure legend).
+# Slide titles: the "<date>, <mark> experiment" strings (approved 2026-11-24, naive PCA trajectory deck).
+# Template: the PC correlations deck's one-box template, used as is (output_path leaves it untouched);
+# remove_template_slide drops slide 2 after the build.
+presentation: "K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/naive_pc_character/naive_pc_character_template.pptx"
+output_path: "K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/naive_classification/naive_classification.pptx"
+template_slide: 1
+preserve_slides: [0, 1]
+remove_template_slide: true
+# FF: "ok.go". Template size (60 pt), 3 lines: measured in PowerPoint, it still takes 3 lines at 40 pt.
+title_slide_text: "Naive CTLs: classification accuracy, five features vs full feature bank, 7 experiments"
+base_dir: "K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/cross_experiment_naive/nucleus_morphology_naive_0129_0219_0318_0422_0708_0729_1211/classification_accuracy"
+auto_position: true
+add_label: false
+title_size: 32
+approved_text: "naive_classification_approved_text.yaml"
+
+# Side text: chromatin-analysis-3a's wording, FF 2026-12-05 "ok.". The legend lines take the plot's colors (text and ■
+# bullet; colors from chromatin-analysis-3a), FF 2026-12-05 on the earlier color words: "terrible. we have done this
+# many times before". The fraction is the PC correlations deck's plain-text one (Google Slides safe).
+# FF 2026-12-05 (relayed by chromatin-analysis-b4): Periph. DNA is now the 1 μm rim on the widest z-slice
+# (hoechst_broadest_slice_peripheral_enrichment_1um), kurtosis stays 3D: "ok go on all. standing go", "keep 3d. but
+# with the 2d 1 μm measure!". Header line + fraction is the director's suggested layout (fits at 25 pt), pending FF's look.
+images:
+  - images: [row_discrim5f_0129.png]
+    title: "2024-01-29, H3K27me3 experiment"
+    positions: &box [{left: 0.15, top: 0.8, width: 8.05, height: 6.55}]
+    side_text: &side
+      - {text: "Five features: volume, aspect ratio, concavity (3D), periph. DNA (widest slice), DNA exc. kurtosis (3D)", bullet: "■", color: "B3334A"}
+      - {text: "Full feature bank", bullet: "■", color: "3B6EA6"}
+      - "On the widest z-slice:"
+      - fraction: {lhs: "Periph. DNA", num: "Hoechst MFI, outer 1 μm", den: "Hoechst MFI, whole nucleus"}
+      - "Cross-validated LDA; dashed line = chance (0.5)"   # FF 2026-12-05: '"balancedaccuracy" should be removed.'
+    side_text_size: 25
+  - images: [row_discrim5f_0219.png]
+    title: "2024-02-19, H3K27me3 experiment"
+    positions: *box
+    side_text: *side
+    side_text_size: 25
+  - images: [row_discrim5f_0318.png]
+    title: "2024-03-18, H3K27me3 experiment"
+    positions: *box
+    side_text: *side
+    side_text_size: 25
+  - images: [row_discrim5f_0422.png]
+    title: "2024-04-22, H3K9me3 experiment"
+    positions: *box
+    side_text: *side
+    side_text_size: 25
+  - images: [row_discrim5f_0708.png]
+    title: "2024-07-08, H3K27ac experiment"
+    positions: *box
+    side_text: *side
+    side_text_size: 25
+  - images: [row_discrim5f_0729.png]
+    title: "2024-07-29, H3K27ac experiment"
+    positions: *box
+    side_text: *side
+    side_text_size: 25
+  - images: [row_discrim5f_1211.png]
+    title: "2024-12-11, H3K9me3 experiment"
+    positions: *box
+    side_text: *side
+    side_text_size: 25

@@ -20,8 +20,8 @@ days:
   - FMC_W4
   first_only: true
   fovs:
-  - 20261203_d3_CAT_W2_p01
-  - 20261203_d3_FMC_W1_p01
+  - 20261203_d3_CAT_W2_p03
+  - 20261203_d3_FMC_W1_p03
 fov_numbers:
   csv: []
   columns:
@@ -49,7 +49,7 @@ fov_numbers:
 removed_fovs: []
 figures:
 - title: 'EMCCD: TGT Away From Cells, Last Frame / First Frame'
-  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/dec2026/20261203_d3_v3/per_well_away_rise_emccd/per_well_away_rise_emccd.png
+  png: Y:/User_data/Kiet/TGT experiment 2026/TGT_analysis/figures/dec2026/20261203_d3_v3/per_well_example/per_well_away_rise_lamp50/per_well_away_rise_lamp50.png
   side:
     all_regular: true
     pt_max: 26
@@ -61,7 +61,7 @@ figures:
     - 'Iaway: median TGT away from cells in each frame (pixels at least 0.5 μm from every object in every IRM frame)'
     - 'Plotted: Iaway at the last frame / Iaway at the first frame'
     - One dot per FOV
-    - 'Black line: median of the group''s FOVs'
+    - 'Black line: median of the well''s FOVs'
     fig_w: 470.0
     col_left: 498.0
     pt: 20

@@ -5,7 +5,7 @@ High-level workflow functions for PowerPoint image replacement.
 from pptx import Presentation
 from pptx.slide import Slide
 from pptx.util import Inches, Pt
-from pptx.enum.text import PP_ALIGN
+from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.enum.shapes import PP_PLACEHOLDER
 from PIL import Image as PILImage
 import os
@@ -159,24 +159,33 @@ def _add_title(slide: Slide, text: str, subtitle: str = None, fit: bool = False,
         print(f"[WARNING] Could not add title: {e}")
 
 
-def _add_bottom_text(slide: Slide, text: str, slide_w: float, slide_h: float, style: dict = None) -> None:
+def _add_bottom_text(slide: Slide, text, slide_w: float, slide_h: float, style: dict = None) -> None:
     """Add one line (bottom_text, e.g. an experiment's dates) at the bottom of the slide (FF 2026-11-20: "dates need
     not be in title. they can be near bottom"; "date line should be italics. 18 pt"; "bottom left, small margin").
+    text may also be a list of lines (FF 2026-12-05: "we nee concise tkeaways. below"): one paragraph per line, all in
+    the same style, the box growing upward from the same bottom edge by one line height per line. A list's text is
+    anchored to the box bottom, so a line too long for the slide wraps upward instead of running off the bottom edge
+    (a plain string keeps its top anchor and its exact place).
     style (config keys bottom_text_size, bottom_text_italic, bottom_text_align, bottom_text_margin): font size in pt,
     italic, 'left' | 'center' | 'right', margin from the slide edges in inches. The figure is never moved or resized;
     measure_title_lines.py reports a line whose letters touch the figure."""
     st = dict(BOTTOM_TEXT_STYLE, **{k: v for k, v in (style or {}).items() if v is not None})
-    m, height = st["margin"], st["size"] / 72 * 1.5
+    lines = [text] if isinstance(text, str) else list(text)
+    m, height = st["margin"], st["size"] / 72 * 1.5 * len(lines)
     box = slide.shapes.add_textbox(Inches(m), Inches(slide_h - m - height), Inches(slide_w - 2 * m), Inches(height))
     box.name = "Bottom text"
     tf = box.text_frame
     tf.word_wrap = True
     tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
-    tf.text = text
-    para = tf.paragraphs[0]
-    para.font.size = Pt(st["size"])
-    para.font.italic = bool(st["italic"])
-    para.alignment = {"left": PP_ALIGN.LEFT, "center": PP_ALIGN.CENTER, "right": PP_ALIGN.RIGHT}[st["align"]]
+    if not isinstance(text, str):
+        tf.vertical_anchor = MSO_ANCHOR.BOTTOM
+    tf.text = lines[0]
+    for line in lines[1:]:
+        tf.add_paragraph().text = line
+    for para in tf.paragraphs:
+        para.font.size = Pt(st["size"])
+        para.font.italic = bool(st["italic"])
+        para.alignment = {"left": PP_ALIGN.LEFT, "center": PP_ALIGN.CENTER, "right": PP_ALIGN.RIGHT}[st["align"]]
 
 
 def _add_text_label(
@@ -275,7 +284,8 @@ def copy_slide_replace_image(ppt_path, source_slide_index, new_image_path, posit
         title_fit (bool): Shrink a long title so it stays on one line
         title_size (int, optional): Fixed title font size in pt; the title wraps to as many lines as it needs
                                     (overrides title_fit). Default: TITLE_FONT_SIZE_PT
-        bottom_text (str, optional): One line at the bottom of the slide (e.g. the experiment's dates)
+        bottom_text (str or list, optional): One line at the bottom of the slide (e.g. the experiment's dates), or
+                                     a list of lines (e.g. takeaways), stacked upward from the same bottom edge
         bottom_text_style (dict, optional): size (pt), italic, align ('left'|'center'|'right'), margin (in)
 
     Returns:
@@ -362,7 +372,8 @@ def copy_slide_replace_images(ppt_path, source_slide_index, new_image_paths, pos
         title_fit (bool): Shrink a long title so it stays on one line
         title_size (int, optional): Fixed title font size in pt; the title wraps to as many lines as it needs
                                     (overrides title_fit). Default: TITLE_FONT_SIZE_PT
-        bottom_text (str, optional): One line at the bottom of the slide (e.g. the experiment's dates)
+        bottom_text (str or list, optional): One line at the bottom of the slide (e.g. the experiment's dates), or
+                                     a list of lines (e.g. takeaways), stacked upward from the same bottom edge
         bottom_text_style (dict, optional): size (pt), italic, align ('left'|'center'|'right'), margin (in)
 
     Returns:

@@ -2,7 +2,8 @@
 period. no exceptions. no walls of text. no exceptions" / "how do we stop this for good ... for all future ppts?").
 
 Checked on every slide except the title slide (slide 1):
-- no middle dot or division sign in slide text (FF: "do not use · anywere"; a "Relative = ÷ ..." note was slop)
+- no middle dot in slide text (FF: "do not use · anywere"; the division-sign ban was dropped, FF 2026-12-05: "yes on
+  dropping ban")
 No line limit per text box (FF 2026-11-19: "drop it everytwhere") and no character limit (FF 2026-11-19: "there
 should not be any character limit").
 Text drawn inside images (rendered tables, figure labels) is not seen here; builders that render text images check
@@ -10,7 +11,9 @@ their own source text (e.g. fig6_metrics/rebuild_fig6_deck.py).
 """
 from typing import List
 
-FORBIDDEN = {"·": "middle dot", "÷": "division sign"}
+from .equation import frame_text
+
+FORBIDDEN = {"·": "middle dot"}
 
 
 def lint_presentation(prs) -> List[str]:
@@ -22,7 +25,7 @@ def lint_presentation(prs) -> List[str]:
         for shape in slide.shapes:
             if not shape.has_text_frame:
                 continue
-            text = shape.text_frame.text
+            text = frame_text(shape.text_frame)   # math objects included
             for ch, name in FORBIDDEN.items():
                 if ch in text:
                     problems.append(f"slide {n}: {name} in {text[:60]!r}")

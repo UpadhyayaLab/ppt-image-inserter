@@ -1,0 +1,105 @@
+# Naive CTL Cliff's δ deck: the 5 PC-character features, one Cliff's δ dot plot per feature, 7 experiments.
+# FF 2026-12-05 (relayed by Histone mark data agent presentation): "make me new, simplified ppt (maintain old)";
+# "make sre cliff delta and everything is clearly defind in initial slides". Picks 2026-12-05: dot plot only;
+# title "5 single features"; slide 2 = the 11-05 main deck's overview; figures used as they are.
+# Panels: chromatin-analysis naive_delta_summary.m (2026-11-05), delta_violin_all_curated/delta_B2_<tag>.png.
+# Features and order: PC_METRICS in chromatin-analysis scripts/nucleus_morphology_figure.py.
+
+# Template: examples_and_configs/ctl_nucleus/make_naive_cliffs_delta_template.py (slide 1 title, slides 2-5
+# definitions, slide 6 one picture box on the left for the Cliff's δ plots, slide 7 one full-width box for the violin
+# grids). remove_template_slide drops both after the build.
+# Folder and deck renamed 2026-12-05 (FF: "ok sounds good", relayed by chromatin-analysis-f2)
+presentation: "K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/naive_7expt_selected_5_features/naive_7expt_selected_5_features_template.pptx"
+output_path: "K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/naive_7expt_selected_5_features/naive_7expt_selected_5_features.pptx"
+template_slide: 5
+preserve_slides: [0, 1, 2, 3, 4, 5, 6]
+remove_template_slide: true
+title_slide_text: "5 Selected Features of Naive CTL Nuclei: 7 Experiments"   # FF 2026-12-05 (relayed by chromatin-analysis-f2)
+title_slide_size: 55
+# Re-rendered 2026-12-05 without 4 h (FF: "everywhere. drop 4 hr") and with the violin layout fixes (FF: "fix"):
+# chromatin-analysis dev/nucleus_morphology_grids.m + naive_delta_summary.m (opts), run script in the session scratchpad.
+# Cliff's δ from those violins' own stats. The 11-05 folders (delta_violin_all_curated, violin_all_curated) are unchanged.
+base_dir: "K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/cross_experiment_naive/nucleus_morphology_naive_0129_0219_0318_0422_0708_0729_1211/pc5_fixed/delta"
+auto_position: true
+add_label: false
+title_size: 32
+approved_text: "naive_cliffs_delta_approved_text.yaml"
+
+# How to read each plot, beside every Cliff's δ plot (FF 2026-12-05: "needs to go on the dot plot slides everywhere";
+# key points in bold: "we need to use bold to do this"; bullet 1 in FF's own words; parentheticals dropped: "go").
+reading: &reading
+  - {text: "All 7 experiments in one view, with the strength of differences and statistical significance assessed", bold: true}
+  - {text: "One dot = one experiment", bold: true}
+  - {text: "δ: −1 = all lower, 0 = no tendency, +1 = all higher", bold: true}
+  - "One row per comparison"
+  - "Substrate rows: two substrates in the same time window. Time rows: one substrate, earlier → later window"
+  - "Right of 0: higher on the stiffer substrate / at the later time. Left of 0: lower"
+  - {text: "Filled dot: significant, adj. p < 0.05", bullet: "●"}
+  - {text: "Open circle: not significant", bullet: "○"}
+  - "No dot: that experiment lacks the condition"
+  - "Dots can overlap: a color hidden behind another dot is not missing"
+
+# Each feature: its Cliff's δ slide, then its 3 violin slides (FF 2026-12-05: placement "b"; titles "for now")
+images:
+  - path: delta_B2_nuclear_volume.png
+    title: "Nuclear volume: Cliff’s δ"
+    side_text: *reading
+  - path: ../violin_all_curated/grid_morph3d_nuclear_volume.png
+    title: "Nuclear volume violins: all conditions"
+    template_slide: 6
+  - path: ../violin_all_curated/grid_morph3d_nuclear_volume_stiffness.png
+    title: "Nuclear volume violins: comparisons across stiffness"
+    template_slide: 6
+  - path: ../violin_all_curated/grid_morph3d_nuclear_volume_timepoint.png
+    title: "Nuclear volume violins: comparisons across timepoint"
+    template_slide: 6
+  - path: delta_B2_nuclear_aspect_ratio.png
+    title: "Nuclear aspect ratio: Cliff’s δ"
+    side_text: *reading
+  - path: ../violin_all_curated/grid_morph3d_aspect_ratio.png
+    title: "Nuclear aspect ratio violins: all conditions"
+    template_slide: 6
+  - path: ../violin_all_curated/grid_morph3d_aspect_ratio_stiffness.png
+    title: "Nuclear aspect ratio violins: comparisons across stiffness"
+    template_slide: 6
+  - path: ../violin_all_curated/grid_morph3d_aspect_ratio_timepoint.png
+    title: "Nuclear aspect ratio violins: comparisons across timepoint"
+    template_slide: 6
+  - path: delta_B2_concavity_3d.png
+    title: "Concavity (3D): Cliff’s δ"
+    side_text: *reading
+  - path: ../violin_all_curated/grid_morph3d_concavity_3d.png
+    title: "Concavity (3D) violins: all conditions"
+    template_slide: 6
+  - path: ../violin_all_curated/grid_morph3d_concavity_3d_stiffness.png
+    title: "Concavity (3D) violins: comparisons across stiffness"
+    template_slide: 6
+  - path: ../violin_all_curated/grid_morph3d_concavity_3d_timepoint.png
+    title: "Concavity (3D) violins: comparisons across timepoint"
+    template_slide: 6
+  # Peripheral DNA: the 1 μm widest-slice measure in place of the 0.5 μm 3D shell (FF 2026-12-05: "yes - go on
+  # replacement!"; "keep 3d. but with the 2d 1 μm measure!"), plots from bank70_fixed (same settings as pc5_fixed)
+  - path: ../../bank70_fixed/delta/delta_B2_hoechst_broadest_slice_peripheral_enrichment_1um.png
+    title: "Peripheral DNA enrichment (1 μm, widest slice): Cliff’s δ"
+    side_text: *reading
+  - path: ../../bank70_fixed/violin_all_curated/grid_hoechst_broadest_slice_peripheral_enrichment_1um.png
+    title: "Peripheral DNA enrichment (1 μm, widest slice) violins: all conditions"
+    template_slide: 6
+  - path: ../../bank70_fixed/violin_all_curated/grid_hoechst_broadest_slice_peripheral_enrichment_1um_stiffness.png
+    title: "Peripheral DNA enrichment (1 μm, widest slice) violins: comparisons across stiffness"
+    template_slide: 6
+  - path: ../../bank70_fixed/violin_all_curated/grid_hoechst_broadest_slice_peripheral_enrichment_1um_timepoint.png
+    title: "Peripheral DNA enrichment (1 μm, widest slice) violins: comparisons across timepoint"
+    template_slide: 6
+  - path: delta_B2_dna_intensity_excess_kurtosis.png
+    title: "DNA intensity excess kurtosis: Cliff’s δ"
+    side_text: *reading
+  - path: ../violin_all_curated/grid_chan_kurtosis_hoechst_3d_int.png
+    title: "DNA intensity excess kurtosis violins: all conditions"
+    template_slide: 6
+  - path: ../violin_all_curated/grid_chan_kurtosis_hoechst_3d_int_stiffness.png
+    title: "DNA intensity excess kurtosis violins: comparisons across stiffness"
+    template_slide: 6
+  - path: ../violin_all_curated/grid_chan_kurtosis_hoechst_3d_int_timepoint.png
+    title: "DNA intensity excess kurtosis violins: comparisons across timepoint"
+    template_slide: 6

@@ -2,15 +2,16 @@
 too)"; "if it overlaps something needs to moved").
 
 Measured as PowerPoint renders the slide (COM, Windows), never estimated: each slide is exported in memory three times,
-with only the pictures, only the title box, and only the bottom line (shape "Bottom text", workflow._add_bottom_text)
-visible. A text overlaps the data when any non-white figure pixel lies inside the box around that text's letters,
+with only the pictures, only the title box, only the bottom line (shape "Bottom text", workflow._add_bottom_text) and
+only the corner note (shape "Corner note", batch_insert_images.add_corner_note; 2026-12-05: "covers every text line")
+and only the side text (shape "Side text", batch_insert_images.add_side_text) visible. A text overlaps the data when any non-white figure pixel lies inside the box around that text's letters,
 widened by GAP_PT on every side, so text that nearly touches the data counts too (white margins of the picture do not
 count).
 
 - check(deck): every overlap, deck opened read-only and never saved.
 - fix(deck): for each slide that overlaps, moves the pictures, and scales them (aspect kept) only when they do not fit,
-  into the free band between the title's lowest letter and the bottom line's highest letter; the text is never moved or
-  shrunk. Saves the deck and returns what moved; a scale below BIG_SHRINK is FF's call and is flagged.
+  into the free band between the title's lowest letter and the bottom line's highest letter, and left of the side
+  text's leftmost letter; the text is never moved or shrunk. Saves the deck and returns what moved; a scale below BIG_SHRINK is FF's call and is flagged.
 The deck must be closed in PowerPoint.
 """
 import os
@@ -73,12 +74,18 @@ def _slide_layers(slide, n, tmp, wpx, hpx):
     texts = [s for s in shapes if s.Type != PICTURE and s.HasTextFrame and s.TextFrame.HasText
              and not s.TextFrame.TextRange.Text.strip().isdigit()]
     bottom = [s for s in texts if s.Name == "Bottom text"]
-    rest = [s for s in texts if s.Name != "Bottom text"]
+    corner = [s for s in texts if s.Name == "Corner note"]
+    side = [s for s in texts if s.Name == "Side text"]
+    rest = [s for s in texts if s.Name not in ("Bottom text", "Corner note", "Side text")]
     layers = {"figure": pics}
     if rest:
         layers["title"] = [min(rest, key=lambda s: s.Top)]
     if bottom:
         layers["bottom"] = bottom
+    if corner:
+        layers["corner"] = corner
+    if side:
+        layers["side"] = side
     pngs, boxes = {}, {}
     if not pics or len(layers) == 1:
         return pics, pngs, boxes
@@ -106,11 +113,11 @@ def _slide_layers(slide, n, tmp, wpx, hpx):
 
 
 def _overlaps(pngs, boxes, pad):
-    return [name for name in ("title", "bottom") if name in pngs and _hits(pngs["figure"], boxes[name], pad)]
+    return [name for name in ("title", "corner", "bottom", "side") if name in pngs and _hits(pngs["figure"], boxes[name], pad)]
 
 
 def check(deck, slides=None):
-    """[{"slide": n, "text": "title" | "bottom"}] for every text whose letters' box holds figure pixels; slides limits
+    """[{"slide": n, "text": "title" | "corner" | "bottom" | "side" | "edge"}] for every text whose letters' box holds figure pixels; slides limits
     the check to those slide numbers (e.g. the ones fix() just moved)."""
     pres = _open(deck, True)
     tmp = tempfile.mkdtemp(prefix="text_clear_")
@@ -147,7 +154,9 @@ def fix(deck):
                 continue
             # + 2 px: clear of the check's own rounding. Without a bottom line the band ends GAP_PT above the slide
             # edge (2026-11-20 reviewer: slides 3-4 were moved until the data ran off the bottom of the slide)
-            top = (boxes["title"][3] * pt + GAP_PT + 2 * pt) if boxes.get("title") else GAP_PT
+            # the band starts under the lowest letter of the texts above the data (title, corner note)
+            top_px = max((boxes[k][3] for k in ("title", "corner") if boxes.get(k)), default=None)
+            top = (top_px * pt + GAP_PT + 2 * pt) if top_px is not None else GAP_PT
             bot = (boxes["bottom"][1] * pt - GAP_PT - 2 * pt) if boxes.get("bottom") else sh - GAP_PT - 2 * pt
             fx0, fy0, fx1, fy1 = (v * pt for v in boxes["figure"])
             # data cut by the slide edge: the export cannot show its true extent, so use the pictures' own edge
@@ -160,6 +169,13 @@ def fix(deck):
                 continue
             s = min(1.0, (bot - top) / (fy1 - fy0))
             cx = (fx0 + fx1) / 2
+            if boxes.get("side"):   # the data must also end left of the side text: scale about the data's left edge
+                rgt = boxes["side"][0] * pt - GAP_PT - 2 * pt
+                if rgt <= fx0:
+                    out.append({"slide": n, "scale": None, "moved_in": None, "flag": "no free column left of the side text"})
+                    continue
+                s = min(s, (rgt - fx0) / (fx1 - fx0))
+                cx = fx0
             new_top = min(max(fy0, top), bot - (fy1 - fy0) * s)   # move as little as possible
             for p in pics:   # scale about the data's top-center, then shift the data's top to new_top
                 p.LockAspectRatio = -1
@@ -178,5 +194,6 @@ def fix(deck):
 def report(problems):
     """One line per failing slide, for build logs."""
     return [f"slide {p['slide']}: the data runs off the slide" if p["text"] == "edge" else
-            f"slide {p['slide']}: the {'title' if p['text'] == 'title' else 'bottom line'} overlaps the data"
+            f"slide {p['slide']}: the {({'title': 'title', 'corner': 'corner note', 'side': 'side text'}).get(p['text'], 'bottom line')} "
+            f"overlaps the data"
             for p in problems]

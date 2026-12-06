@@ -66,6 +66,9 @@ def main():
         if i == 0 and not files:   # title slide
             print(f"slide 1: title slide  {title!r}")
             continue
+        if files and all(f.startswith("row_pca_pooled_") for f in files):   # pooled PCA slide (FF 2026-12-05): no single experiment
+            print(f"slide {i + 1}: pooled PCA slide  {title!r}  panels={files}")
+            continue
         mmdds = []
         for f in files:
             m = PANEL_RE.match(f)
@@ -97,7 +100,7 @@ def main():
     if missing:
         print(f"NOTE: naive datasets with no slide: {missing}")
     ok = not fails and not dupes
-    print(f"Title check: {len(seen) - len(dupes)}/{len(prs.slides) - 1} experiment slides OK, {len(fails)} failed" + ("" if ok else ", FAILED"))
+    print(f"Title check: {len(seen) - len(dupes)}/{len(seen)} experiment slides OK, {len(fails)} failed" + ("" if ok else ", FAILED"))
     sys.exit(0 if ok else 1)
 
 

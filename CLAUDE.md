@@ -178,8 +178,8 @@ OUTPUT_PATH = PPT_PATH.replace("_template.pptx", ".pptx")
   like 36"; "we should not have super long titles"; then "make 32." and "change CLAUDE.md to 32"). No line limit per text box (FF 2026-11-19: "drop
   it everytwhere") and no character limit (FF 2026-11-19: "there should not be any character limit"). A contents or
   key row is one short phrase.
-- No middle dot (·), no formula notation in text ("Relative = ÷ ..."), no internal names (README, panel letters,
-  file or compile names, voxels).
+- Slide text goes in bullets, every deck (FF 2026-12-05: "use bullets overall - period").
+- No middle dot (·) and no internal names (README, panel letters, file or compile names, voxels). Formulas are fine (FF 2026-12-05: "it should make a formula").
 - `ppt_image_inserter.lint_presentation(prs)` checks this. `batch_insert_images.py` runs it on every build and lists
   every problem. Every other builder must call it and report its problems to FF with the deck. Text drawn into images
   (rendered tables, keys) is checked by that builder against the same limits.

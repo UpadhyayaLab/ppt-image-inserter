@@ -275,7 +275,7 @@ EXP_H = 40.0   # pt band under the title for a figure slide's `experiment` label
 
 def figure_slide(title, png, title_pt=TITLE_PT, labels_at=None, note="", label_types=CELL_TYPES, experiment="",
                  experiment_pt=HEAD_PT, label_pt=HEAD_PT, title_raise=0.0, note_beside=False, fit_grow=False,
-                 side_text=None, footer=None, takeaway="", takeaway_pt=None):
+                 side_text=None, footer=None, takeaway="", takeaway_pt=None, below_text=None):
     """A metric figure slide: the details slides' centered title band, then one figure as large as fits below it
     (aspect kept, centered) (FF 2026-11-22, relayed: "One figure per slide, as large as fits"). labels_at (x, y):
     "CAT" and "FMC" text boxes side by side, as the movie slides' headers (24 pt bold, same colors), their left edge
@@ -297,8 +297,13 @@ def figure_slide(title, png, title_pt=TITLE_PT, labels_at=None, note="", label_t
     footer: 2 or 3 lines in the movie slides' footer style (14 pt italic, one line each), the figure fits above it
     (the spot-detection decks, the director 2026-12-02); no note or side_text.
     takeaway: with footer, the footer lines left-aligned at the bottom left and this bold text (takeaway_pt) to their
-    right, word-wrapped; with side_text, a bold paragraph under the bullets (FF 2026-12-02, relayed)."""
+    right, word-wrapped; with side_text, a bold paragraph under the bullets (FF 2026-12-02, relayed).
+    below_text {"bullets": [...], "pt": 20, "gap": 10}: the figure across the full slide width, the bullets in one box
+    under it (FF 2026-12-04, relayed, for a wide two-panel overview: "Full width, bullets below"); no note, side_text,
+    footer, experiment or labels."""
     takeaway_pt = float(takeaway_pt or TAKEAWAY_PT)
+    if below_text and (note or side_text or footer or experiment or labels_at or takeaway):
+        sys.exit(f"STOP: figure '{title}': below_text goes without note, side_text, footer, experiment, labels, takeaway")
     if footer and (note or side_text):
         sys.exit(f"STOP: figure '{title}': footer goes without note and side_text")
     if side_text and (note or experiment or labels_at):
@@ -379,6 +384,15 @@ def figure_slide(title, png, title_pt=TITLE_PT, labels_at=None, note="", label_t
         room_w, room_h = SIDE_FIG_FRAC * SLIDE_W, (foot_top - 3 if foot else SLIDE_H - FIG_MARGIN) - top
         if side_text.get("fig_w"):   # pt cap on the figure's width: a short figure at the same scale as its
             room_w = min(room_w, float(side_text["fig_w"]))   # taller siblings (same pixel width), 2026-12-02
+    if below_text:   # bullets under the figure: their height comes off the figure's room
+        b_pt, b_gap = float(below_text.get("pt", 20)), float(below_text.get("gap", SIDE_PARA_GAP))
+        b_items = ["• " + t for t in below_text["bullets"]]
+        b_ind = bullet_indent_pt(b_pt)
+        b_w = SLIDE_W - 2 * FIG_MARGIN
+        b_n = [wrapped_lines(SUBSCRIPT_RE.sub(lambda m: m.group()[:max(1, round(0.6 * len(m.group())))], t), b_pt,
+                             b_w - b_ind) for t in below_text["bullets"]]
+        b_h = sum(b_n) * 1.22 * b_pt + b_gap * (len(b_items) - 1) + 7.2
+        room_h -= b_h + SIDE_PARA_GAP
     w = min(room_w, room_h * ratio)
     h = w / ratio
     pic = PictureSpec(str(png), FIG_MARGIN if side_text else (SLIDE_W - w) / 2, top + (room_h - h) / 2, w, h)
@@ -432,6 +446,14 @@ def figure_slide(title, png, title_pt=TITLE_PT, labels_at=None, note="", label_t
         boxes.append(TextboxSpec("\r".join(side_lines), x, pic.top_pt, SLIDE_W - FIG_MARGIN - x,
                                  h, CAP_PT, bold=False, align="left", anchor="bottom",   # ends at the figure's bottom
                                  color_rgb=GREY_BGR, font_name=FONT))
+    if below_text:
+        text = "\r".join(b_items)
+        b_top = pic.top_pt + h + SIDE_PARA_GAP
+        boxes.append(TextboxSpec(text, FIG_MARGIN, b_top, b_w, b_h, b_pt, bold=False, align="left", anchor="top",
+                                 font_name=FONT, hanging_indent_pt=b_ind, space_after_pt=b_gap,
+                                 subscripts=subscript_ranges(text), line_spacing_pt=1.22 * b_pt))
+        print(f"  '{title}': below layout, figure {w:.1f} x {h:.1f} pt, bullets {b_pt:g} pt, "
+              f"{', '.join(str(n) for n in b_n)} lines, {SLIDE_H - FIG_MARGIN - b_top - b_h:.0f} pt left under them")
     if side_text:   # CAT / FMC, then bullets (first regular unless all_regular, the rest bold), p texts, footer
         # labels: false drops CAT / FMC; the column starts SIDE_GAP right of the picture (or of the p texts)
         from PIL import ImageFont
@@ -1783,6 +1805,7 @@ def config_plan(cfg, version="movie", pairs=False):
                                                   note_beside=bool(f.get("note_beside", False)),
                                                   fit_grow=bool(f.get("fit_grow", False)),
                                                   side_text=f.get("side"), footer=f.get("footer"),
+                                                  below_text=f.get("below"),
                                                   takeaway=f.get("takeaway", ""),
                                                   takeaway_pt=float(layout.get("takeaway_pt", TAKEAWAY_PT)))))
         else:   # a text slide among the metric slides (e.g. the definitions slide)

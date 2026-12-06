@@ -92,7 +92,9 @@
       "Bash(taskkill /F /PID 104572)",
       "Bash(taskkill //F //PID 104572)",
       "Bash(taskkill //F //PID 111368 //PID 66428)",
-      "Bash(taskkill //F //PID 120672)"
+      "Bash(taskkill //F //PID 120672)",
+      "Bash(python examples_and_configs/batch_insert_images.py:*)",
+      "Bash(python examples_and_configs/fig6_metrics/rebuild_fig6_deck.py:*)"
     ]
   }
 }

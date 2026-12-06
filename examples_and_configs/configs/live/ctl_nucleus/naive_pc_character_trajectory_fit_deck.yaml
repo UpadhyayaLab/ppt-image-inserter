@@ -1,0 +1,99 @@
+# Naive CTL PC character deck, trajectory-fit version: a copy of naive_pc_character_deck.yaml with the
+# pc_character_six_<mmdd>.png panels (FF 2026-12-05, relayed by Nucleus Cellpose segmentation setup: "go ahead and put
+# into a new ppt. do not change old"). Same template, title slide and slide titles as the old deck.
+# FF 2026-12-05 (relayed by Nucleus Cellpose segmentation setup): "we should make a PPT with these PCA plots. you need to
+# mention that Periph. DNA is using 0.5 µm thresh in PPT though".
+# Panels: chromatin-analysis cross-experiment naive compilation, pca_loadings/pc_character/.
+# Slide titles: the naive PCA trajectory deck's "<date>, <mark> experiment" strings (approved there 2026-11-24).
+
+# Template: examples_and_configs/ctl_nucleus/make_naive_pca_trajectory_template.py --one-box (the naive PCA trajectory
+# template's look, slide 2 = one picture box filling the slide under the title band). remove_template_slide drops slide
+# 2 after the build.
+presentation: "K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/naive_pc_character/naive_pc_character_template.pptx"
+output_path: "K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/naive_pc_character/naive_pc_character_trajectory_fit.pptx"
+template_slide: 1
+preserve_slides: [0, 1]
+remove_template_slide: true
+title_slide_text: "Naive CTLs: PC correlations with single features, 7 experiments"
+# FF 2026-12-05 ("actually A"): largest whole size at which the title takes 2 lines, measured in PowerPoint (56 pt wraps to 3).
+title_slide_size: 55
+base_dir: "K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/cross_experiment_naive/nucleus_morphology_naive_0129_0219_0318_0422_0708_0729_1211/pca_loadings/pc_character"
+auto_position: true
+add_label: false
+title_size: 32
+approved_text: "naive_pc_character_trajectory_fit_approved_text.yaml"
+
+# FF 2026-12-05 (relayed by Nucleus Cellpose segmentation setup): "PC signa are atbitrary not needed. move text to right.
+# plots go left pls. notes/explanation in one bullet section on right in larger text". Plot on the left, as large as
+# fits under the title (title letters end at 0.58 in; box 0.8-7.35 in, the panel's own aspect 1102 x 897), and one
+# bulleted side_text box in the column to its right (batch_insert_images.add_side_text: 0.2 in right of the plot, to
+# the slide margins). FF 2026-12-05: "also: it should use actual equation": the Periph. DNA bullet is a typeset
+# PowerPoint equation with a stacked fraction (equation wording relayed by Histone mark data agent presentation).
+# A math object cannot wrap, so the size is set by its width: side_text_size 25 is the largest whole size at which the
+# fraction fits the column, measured in PowerPoint (right edge 13.17 in, box edge 13.18 in; 26 pt reaches 13.35 in);
+# the text then ends at 3.78 in. PowerPoint puts "Periph. DNA =" on the line above the fraction.
+# FF 2026-12-05 (relayed by Nucleus Cellpose segmentation setup): "rather than mean Hoechst say Hoechst MFI".
+# FF 2026-12-05 (relayed): "somehow equation is not appearing in google slides...for pca corr": the PowerPoint math
+# object is replaced by a plain-text fraction (fraction: instead of equation:), numerator underlined as the bar,
+# same wording and size.
+# FF 2026-12-05 (relayed by chromatin-analysis-b4): Periph. DNA is now the 1 μm rim on the widest z-slice
+# (hoechst_broadest_slice_peripheral_enrichment_1um): "ok go on all. standing go", "keep 3d. but with the 2d 1 μm
+# measure!"; "we need to specify in ppts that it is on widest slice not 3d". Header line + fraction is the director's
+# suggested layout (fits at 25 pt, measured 3.01 / 3.52 / 3.97 in vs 4.47 in), pending FF's look.
+images:
+  - images: [pc_character_six_0129.png]
+    title: "2024-01-29, H3K27me3 experiment"
+    positions: [{left: 0.15, top: 0.8, width: 8.05, height: 6.55}]
+    side_text:
+      - "On the widest z-slice:"
+      - fraction: {lhs: "Periph. DNA", num: "Hoechst MFI, outer 1 μm", den: "Hoechst MFI, whole nucleus"}
+      - "Pearson r over all cells in each experiment's trajectory PCA (1.5 kPa, 12 kPa, glass; ~1 and ~2 days)"
+    side_text_size: 25
+  - images: [pc_character_six_0219.png]
+    title: "2024-02-19, H3K27me3 experiment"
+    positions: [{left: 0.15, top: 0.8, width: 8.05, height: 6.55}]
+    side_text:
+      - "On the widest z-slice:"
+      - fraction: {lhs: "Periph. DNA", num: "Hoechst MFI, outer 1 μm", den: "Hoechst MFI, whole nucleus"}
+      - "Pearson r over all cells in each experiment's trajectory PCA (1.5 kPa, 12 kPa, glass; ~1 and ~2 days)"
+    side_text_size: 25
+  - images: [pc_character_six_0318.png]
+    title: "2024-03-18, H3K27me3 experiment"
+    positions: [{left: 0.15, top: 0.8, width: 8.05, height: 6.55}]
+    side_text:
+      - "On the widest z-slice:"
+      - fraction: {lhs: "Periph. DNA", num: "Hoechst MFI, outer 1 μm", den: "Hoechst MFI, whole nucleus"}
+      - "Pearson r over all cells in each experiment's trajectory PCA (1.5 kPa, 12 kPa, glass; ~1 and ~2 days)"
+    side_text_size: 25
+  - images: [pc_character_six_0422.png]
+    title: "2024-04-22, H3K9me3 experiment"
+    positions: [{left: 0.15, top: 0.8, width: 8.05, height: 6.55}]
+    side_text:
+      - "On the widest z-slice:"
+      - fraction: {lhs: "Periph. DNA", num: "Hoechst MFI, outer 1 μm", den: "Hoechst MFI, whole nucleus"}
+      - "Pearson r over all cells in each experiment's trajectory PCA (1.5 kPa, 12 kPa, glass; ~1 and ~2 days)"
+    side_text_size: 25
+  - images: [pc_character_six_0708.png]
+    title: "2024-07-08, H3K27ac experiment"
+    positions: [{left: 0.15, top: 0.8, width: 8.05, height: 6.55}]
+    side_text:
+      - "On the widest z-slice:"
+      - fraction: {lhs: "Periph. DNA", num: "Hoechst MFI, outer 1 μm", den: "Hoechst MFI, whole nucleus"}
+      - "Pearson r over all cells in each experiment's trajectory PCA (1.5 kPa, 12 kPa, glass; ~1 and ~2 days)"
+    side_text_size: 25
+  - images: [pc_character_six_0729.png]
+    title: "2024-07-29, H3K27ac experiment"
+    positions: [{left: 0.15, top: 0.8, width: 8.05, height: 6.55}]
+    side_text:
+      - "On the widest z-slice:"
+      - fraction: {lhs: "Periph. DNA", num: "Hoechst MFI, outer 1 μm", den: "Hoechst MFI, whole nucleus"}
+      - "Pearson r over all cells in each experiment's trajectory PCA (1.5 kPa, 12 kPa, glass; ~1 and ~2 days)"
+    side_text_size: 25
+  - images: [pc_character_six_1211.png]
+    title: "2024-12-11, H3K9me3 experiment"
+    positions: [{left: 0.15, top: 0.8, width: 8.05, height: 6.55}]
+    side_text:
+      - "On the widest z-slice:"
+      - fraction: {lhs: "Periph. DNA", num: "Hoechst MFI, outer 1 μm", den: "Hoechst MFI, whole nucleus"}
+      - "Pearson r over all cells in each experiment's trajectory PCA (1.5 kPa, 12 kPa, glass; ~1 and ~2 days)"
+    side_text_size: 25

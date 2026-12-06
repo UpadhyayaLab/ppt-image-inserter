@@ -1,0 +1,23 @@
+# Approved slide text for the naive PC character deck (naive_pc_character_deck.yaml), checked by
+# ppt_image_inserter.approved_text. Add a line ONLY with its source: FF's approval (date and his words).
+exact:
+  - text: "Naive CTLs: PC correlations with single features, 7 experiments"
+    source: "FF 2026-12-05 (relayed by Nucleus Cellpose segmentation setup): 'actualy \"A \"Naive CTLs: PC correlations with single features, 7 experiments\"\"'"
+  - text: "Periph. DNA: Hoechst in outer 0.5 μm ÷ whole nucleus"
+    source: "FF 2026-12-05 (relayed by Nucleus Cellpose segmentation setup): 'you need to mention that Periph. DNA is using 0.5 µm thresh in PPT though'; chose B, the formula: 'it should make a formula'"
+  - text: "2024-01-29, H3K27me3 experiment"
+    source: "FF 2026-11-24 (naive PCA trajectory deck): '2024-01-29, H3K27me3 experiment and such'"
+  - text: "2024-02-19, H3K27me3 experiment"
+    source: "FF 2026-11-24 (naive PCA trajectory deck): '2024-01-29, H3K27me3 experiment and such'"
+  - text: "2024-03-18, H3K27me3 experiment"
+    source: "FF 2026-11-24 (naive PCA trajectory deck): '2024-01-29, H3K27me3 experiment and such'"
+  - text: "2024-04-22, H3K9me3 experiment"
+    source: "FF 2026-11-24 (naive PCA trajectory deck): '2024-01-29, H3K27me3 experiment and such'"
+  - text: "2024-07-08, H3K27ac experiment"
+    source: "FF 2026-11-24 (naive PCA trajectory deck): '2024-01-29, H3K27me3 experiment and such'"
+  - text: "2024-07-29, H3K27ac experiment"
+    source: "FF 2026-11-24 (naive PCA trajectory deck): '2024-01-29, H3K27me3 experiment and such'"
+  - text: "2024-12-11, H3K9me3 experiment"
+    source: "FF 2026-11-24 (naive PCA trajectory deck): '2024-01-29, H3K27me3 experiment and such'"
+title_prefixes: []
+title_labels: []

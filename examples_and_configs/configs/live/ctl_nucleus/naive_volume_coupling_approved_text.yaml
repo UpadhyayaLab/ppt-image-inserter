@@ -1,0 +1,24 @@
+# Approved slide text for the naive volume-coupling deck (naive_volume_coupling_deck.yaml), checked by
+# ppt_image_inserter.approved_text. Add a line ONLY with its source: FF's approval (date and his words).
+exact:
+  - text: "2024-01-29, H3K27me3 experiment"
+    source: "FF 2026-11-24 (naive PCA trajectory deck): '2024-01-29, H3K27me3 experiment and such'"
+  - text: "2024-02-19, H3K27me3 experiment"
+    source: "FF 2026-11-24 (naive PCA trajectory deck): '2024-01-29, H3K27me3 experiment and such'"
+  - text: "2024-03-18, H3K27me3 experiment"
+    source: "FF 2026-11-24 (naive PCA trajectory deck): '2024-01-29, H3K27me3 experiment and such'"
+  - text: "2024-04-22, H3K9me3 experiment"
+    source: "FF 2026-11-24 (naive PCA trajectory deck): '2024-01-29, H3K27me3 experiment and such'"
+  - text: "2024-07-08, H3K27ac experiment"
+    source: "FF 2026-11-24 (naive PCA trajectory deck): '2024-01-29, H3K27me3 experiment and such'"
+  - text: "2024-07-29, H3K27ac experiment"
+    source: "FF 2026-11-24 (naive PCA trajectory deck): '2024-01-29, H3K27me3 experiment and such'"
+  - text: "2024-12-11, H3K9me3 experiment"
+    source: "FF 2026-11-24 (naive PCA trajectory deck): '2024-01-29, H3K27me3 experiment and such'"
+# NOT approved yet. Shown to FF 2026-12-05 as the built deck (his reply to the proposed titles: "shwme artifact"),
+# pending his look; wording from chromatin-analysis-3a's panel labels. Move into `exact` only after his OK:
+#   "Naive CTLs: Periph. DNA (widest slice) and DNA Exc. Kurtosis (3D) vs nuclear volume, 7 experiments"
+#   "Spearman ρ with nuclear volume"
+#   "Raw vs volume-adjusted Cliff's δ"
+title_prefixes: []
+title_labels: []

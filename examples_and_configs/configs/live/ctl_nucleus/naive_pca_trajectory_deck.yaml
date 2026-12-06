@@ -22,20 +22,63 @@ title_size: 32
 approved_text: "naive_pca_trajectory_approved_text.yaml"
 # FF 2026-11-24 (relayed): "do big points on pca plots represent medians? that should be stated in each slide if so";
 # "it should be in upper right hand of each slide. just a brief note". Every experiment slide, not the title slide.
-corner_note: "Large markers: condition medians"
+# FF 2026-12-05 "yes" (relayed by Feature bank master list): second line "PCA fit on 1 and 2 days; Glass 6 h projected"
+# under the corner note on slides 2-9, same size ("\n" starts the second line).
+corner_note: "Large markers: condition medians\nPCA fit on 1 and 2 days; Glass 6 h projected"
+# FF 2026-12-05 (relayed by Feature bank master list): "top right text should come at bottom in italics and be a bit
+# larger"; "ok. move top right text to bottom on slides 309 too" (slides 3-9). The note sits at the slide bottom, bold
+# italic, 18 pt (was 16 pt); text_clear moves the panels up into the band above it.
+corner_note_position: bottom
+corner_note_italic: true
+corner_note_size: 18
 
 images:
+  # Slide 2: the pooled PCA (FF 2026-12-05: "ca we add row pca pooled medians circles pc1 pc2 to first slide?"; "i meant
+  # a new slide"; title and box "it's ok"). Rendered by chromatin-analysis dev/run_pca_pooled.m.
+  # FF 2026-12-05: "experiment medians only and 3d version should be together on first slide": 2D left, 3D right,
+  # in the template's two boxes like the experiment slides.
+  - images: ["K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/cross_experiment_naive/nucleus_morphology_naive_0129_0219_0318_0422_0708_0729_1211/pca_pooled/row_pca_pooled_medians_circles_pc1_pc2.png",
+             "K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/cross_experiment_naive/nucleus_morphology_naive_0129_0219_0318_0422_0708_0729_1211/pca_pooled/row_pca_pooled_medians_circles_3d.png"]
+    title: "All 7 experiments together: Glass 6 h, 1 and 2 days"   # FF 2026-12-05: title should say "together" rather than "pooled"; Glass 6 h: "Add it"
+    # FF 2026-12-05 (relayed by Feature bank master list): "say that point is median"; text shown to FF, "ok".
+    corner_note: "Each point is the median of one experiment's cells. PCA fit on 1 and 2 days; Glass 6 h projected."   # was "One point per experiment" + FF 2026-12-05: replaces the deck note here ("large markers statetment is just wrong now")
+    # FF 2026-12-05: "slide 2. movefigures up.": the template's two boxes (top 1.2, height 6.1), top moved to 1.1 (clear
+    # of the corner note's letters, which end at 0.99 in) and height cut to 4.9, so the panels sit under the title and
+    # 6.0-7.35 in stays free for the takeaway text. Each image is centered in its box (aspect kept).
+    # FF 2026-12-05 "move plots up" (relayed by Feature bank master list): the corner note is gone from the top, so
+    # the boxes start at 0.75 in, just under the title (letters end about 0.6 in); text_clear keeps them off the text.
+    positions: [{left: 0.15, top: 0.75, width: 6.45, height: 4.9}, {left: 6.73, top: 0.75, width: 6.45, height: 4.9}]
+    # FF 2026-12-05 takeaway ("ok", relayed by Feature bank master list). A one-item list so the line is anchored to
+    # the slide bottom and wraps upward into the free band instead of running off the slide.
+    # FF 2026-12-05 (relayed by Feature bank master list): "we shoudl say \"distributions\" not medians"; text "ok".
+    bottom_text: ["Across PC1 and PC2 (though not PC3), the gel distributions tended to be much more similar at 2 days than at 1 day: a convergence across the first two PCs, but not the third."]
+    # FF 2026-12-05: "thetext at the bottom of slide 2 should be much larger": largest whole size whose wrapped text
+    # stays in the band below the panels (6.0 in + 4 pt gap to the slide bottom margin), measured in PowerPoint:
+    # 26 pt = 2 lines at 6.48-7.35 in; 27 pt wraps to 3 lines and reaches the panels.
+    bottom_text_size: 26
   - images: [row_pca_trajA_0129.png, row_pca_traj3dA_0129_v1.png]
+    # FF 2026-12-05 "move plots up" with the note moved to the bottom (relayed by Feature bank master list): every
+    # experiment slide gets the same two boxes, 0.75 in (just under the title) to 6.55 in (above the 2-line 18 pt note,
+    # which starts at 6.6 in); each image is centered in its box, aspect kept, and text_clear keeps it off the text.
+    positions: &exp_boxes [{left: 0.15, top: 0.75, width: 6.45, height: 5.8}, {left: 6.73, top: 0.75, width: 6.45, height: 5.8}]
     title: "2024-01-29, H3K27me3 experiment"
   - images: [row_pca_trajA_0219.png, row_pca_traj3dA_0219_v1.png]
+    positions: *exp_boxes
     title: "2024-02-19, H3K27me3 experiment"
+    corner_note: "Large markers: condition medians\nPCA fit on 1 and 2 days"   # no Glass 6 h here; FF 2026-12-05 "yes"
   - images: [row_pca_trajA_0318.png, row_pca_traj3dA_0318_v1.png]
+    positions: *exp_boxes
     title: "2024-03-18, H3K27me3 experiment"
   - images: [row_pca_trajA_0422.png, row_pca_traj3dA_0422_v1.png]
+    positions: *exp_boxes
     title: "2024-04-22, H3K9me3 experiment"
   - images: [row_pca_trajA_0708.png, row_pca_traj3dA_0708_v1.png]
+    positions: *exp_boxes
     title: "2024-07-08, H3K27ac experiment"
   - images: [row_pca_trajA_0729.png, row_pca_traj3dA_0729_v1.png]
+    positions: *exp_boxes
     title: "2024-07-29, H3K27ac experiment"
   - images: [row_pca_trajA_1211.png, row_pca_traj3dA_1211_v1.png]
+    positions: *exp_boxes
     title: "2024-12-11, H3K9me3 experiment"
+    corner_note: "Large markers: condition medians\nPCA fit on 1 and 2 days"   # no Glass 6 h here; FF 2026-12-05 "yes"
