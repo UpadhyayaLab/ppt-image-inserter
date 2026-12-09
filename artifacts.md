@@ -4,6 +4,9 @@ One page per subject; republish to the same URL instead of minting new ones.
 
 | URL | Holds | Was | Source |
 |---|---|---|---|
+| https://claude.ai/artifact/JSjAxSbuTMvg6omYafkYZj | (update 2026-12-08) gzb_example_cell_candidates.pptx, 15 slides (md5 36ab853d): montage titles end "(slide X of Y)" per stiffness, Y = 7 for 1.5 kPa and 7 for 6 kPa (FF via director); figure-reviewer PASS | same URL (was 56479b3f) | `examples_and_configs/ctl_mechanosensing/build_gzb_example_cells_deck.py` |
+| https://claude.ai/artifact/JSjAxSbuTMvg6omYafkYZj | (update 2026-12-08) gzb_example_cell_candidates.pptx, 15 slides (md5 56479b3f): black background, white text (FF "we should use balck bg!"), labels unchanged with a 0.08 in gap above the pictures, scale 3.040 in per 1000 px; figure-reviewer recheck PASS | same URL (was fee3472c) | `examples_and_configs/ctl_mechanosensing/build_gzb_example_cells_deck.py` |
+| https://claude.ai/artifact/JSjAxSbuTMvg6omYafkYZj | gzb_example_cell_candidates.pptx (actin_foci_ctl_mechanosensing paper), 15 slides (md5 fee3472c), 20240620 example cell candidates 1.5 / 6 kPa, figure-reviewer PASS (2026-12-08) | "WA2_ROI1 raw crop timecourse f1-361 (every 10)" (artifact pool, Desktop-login section) | `examples_and_configs/ctl_mechanosensing/build_gzb_example_cells_deck.py`; director "Figure 5 supplement description" |
 | https://claude.ai/artifact/GqAERBGzBMHfWuCeAJqFkG | TGT_EMCCD_Dec5_d5_2026.pptx, 69 slides (md5 ff39f35f), s2 text below | 4e6e72c3 | director 2026-12-06 |
 | https://claude.ai/artifact/1xfogA3TD8J5fPvsYgiC4g | TGT_EMCCD_summary_condensed_Dec5_d5_2026.pptx, 6 slides (md5 23a788b3), s3 text below | 83d265e1 | director 2026-12-06 |
 | https://claude.ai/artifact/TcNr99Q5e3HaHSPLYWsKc8 | TGT_EMCCD_summary_full_Dec5_d5_2026.pptx, 54 slides (md5 0a2bd3a9), per-well slides text below | 0c675001 | director 2026-12-06 (FF: "Yes, on top") |

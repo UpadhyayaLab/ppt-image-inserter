@@ -9,10 +9,16 @@ calls build(); the methods slides they share are in pipeline_text.py. One slide 
             bullets (FF's model: K:/FF/PPT/Actin_foci_granules_PPT/20260124_Actin Foci, Granules.pptx, slides 10
             and 37): group name bold, no bullet; its steps as bullets indented under it; sources bottom right
      "copy"  {"source": deck path, "slide": 1-based number}: that slide of another deck, copied unchanged (FF's
-            own slides; its text is approved as copied and left out of the lint)}
+            own slides; its text is approved as copied and left out of the lint)
+     "pair"  "figures": [path] or [path, path] instead of "figure": one or two images side by side, each in a
+            half-width box (a lone image centered), each with "labels": [[line, ...], ...] centered under it
+            (LABEL_PT); the image boxes start below the title ("figure_top", default TITLE_BOTTOM)
+     "grid"  "figures": [path, ...] with "positions": [box, ...] (inches; each image fills its box, so a box with
+            the image's aspect places it exactly) and "labels": [(text, box), ...] at "label_pt", one line each
+     "text"  no figure: title and bullets; "bullet_h" sets the band's height}
     Optional "bullet_gap_pt": space after each bullet instead of add_bullets' 16 pt.
     Optional on "top": "bullet_pt" (bullet size, or one size per bullet; default 28), "bullet_h" (band height, default BULLET_H) and
-    "figure_top" (top of the figure box, default the band's default bottom); a taller band may reach over white
+    "figure_top" (top of the figure box, default the band's default bottom; without bullets, default TITLE_BOTTOM); a taller band may reach over white
     space at the top of the figure. Optional "figure_bottom" (bottom of the figure box, default FIG_BOTTOM; lower for
     a slide with a one-line footnote, FOOT_ONE_LINE_TOP).
 Sizes (director "Figure 5 supplement description" 2026-12-05, after FF: "text way larger", "some text can be in
@@ -35,6 +41,7 @@ from PIL import Image, ImageFont
 from pptx import Presentation
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.oxml.ns import qn
+from pptx.dml.color import RGBColor
 from pptx.util import Inches, Pt
 
 REPO = Path(__file__).resolve().parents[2]
@@ -72,6 +79,7 @@ PIPE_STEP_INDENT = 0.375                  # as FF's model slides (342900 EMU)
 SOURCE_W = SLIDE_W - 2 * MARGIN           # right-aligned, so a one-line source list can run across
 
 
+LABEL_PT, PAIR_GAP = 24, 0.3              # "pair" slides: label size under each image; gap between the two boxes
 PIPE_MAX_LINES = 14                       # most lines a pipeline slide takes (director 2026-12-05)
 FOOT_MAX_LINES = 2                        # footnote band: two 18 pt lines
 FONTS = {(False, False): "calibri.ttf", (True, False): "calibrib.ttf", (False, True): "calibrii.ttf"}
@@ -108,9 +116,71 @@ def figure_box(spec):
         w, h = Image.open(spec["figure"]).size
         width = SLIDE_W - 2 * MARGIN
         return {"left": MARGIN, "top": TITLE_BOTTOM, "width": width, "height": width * h / w}
-    top = spec.get("figure_top", BULLET_TOP + BULLET_H) if spec.get("bullets") else TITLE_BOTTOM
+    top = spec.get("figure_top", BULLET_TOP + BULLET_H if spec.get("bullets") else TITLE_BOTTOM)
     bottom = spec.get("figure_bottom", FIG_BOTTOM)   # lower for a slide with a one-line footnote or none
     return {"left": MARGIN, "top": top, "width": SLIDE_W - 2 * MARGIN, "height": bottom - top}
+
+
+def title_bottom(title):
+    """Bottom of the 32 pt title box's text (inches): TITLE_BOTTOM for a one-line title, lower when it wraps or has
+    a line break ("\v")."""
+    lines = sum(text_lines(part, 11.0 - 0.2, TITLE_PT, bold=True) for part in title.split(""))   # 11 in box, 0.1 in insets
+    return max(TITLE_BOTTOM, 0.1 + lines * TITLE_PT * 1.2 / 72 + 0.05)
+
+
+def label_height(spec):
+    n = max((len(lines) for lines in spec.get("labels", [])), default=0)
+    return n * LABEL_PT * 1.2 / 72 + 0.15 if n else 0
+
+
+def pair_boxes(spec):
+    """The boxes of a "pair" slide's images: half the slide width each (a lone image centered), from figure_top down
+    to the footnote band minus room for the labels."""
+    top = spec.get("figure_top", TITLE_BOTTOM)
+    bottom = spec.get("figure_bottom", FIG_BOTTOM) - label_height(spec)
+    w = (SLIDE_W - 2 * MARGIN - PAIR_GAP) / 2
+    lefts = [MARGIN, MARGIN + w + PAIR_GAP] if len(spec["figures"]) == 2 else [(SLIDE_W - w) / 2]
+    return [{"left": x, "top": top, "width": w, "height": bottom - top} for x in lefts]
+
+
+def fitted(path, box):
+    """Where batch_insert_images puts an image in its box (aspect kept, centered): (left, top, width, height)."""
+    w, h = Image.open(path).size
+    width = min(box["width"], box["height"] * w / h)
+    height = width * h / w
+    return (box["left"] + (box["width"] - width) / 2, box["top"] + (box["height"] - height) / 2, width, height)
+
+
+def add_labels(slide, spec):
+    """Each image's label lines, centered right under the image (LABEL_PT, plain)."""
+    for path, box, lines in zip(spec["figures"], pair_boxes(spec), spec.get("labels", [])):
+        if not lines:
+            continue
+        left, top, width, height = fitted(path, box)
+        tb = slide.shapes.add_textbox(Inches(box["left"]), Inches(top + height + 0.05), Inches(box["width"]),
+                                      Inches(label_height(spec)))
+        tf = tb.text_frame
+        tf.word_wrap = True
+        for i, line in enumerate(lines):
+            p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
+            p.alignment = PP_ALIGN.CENTER
+            r = p.add_run()
+            r.text = line
+            r.font.size = Pt(LABEL_PT)
+
+
+def add_grid_labels(slide, labels, size_pt):
+    """One plain line per (text, box), left-aligned, no insets, bottom-anchored in its box."""
+    for text, box in labels:
+        tb = slide.shapes.add_textbox(Inches(box["left"]), Inches(box["top"]), Inches(box["width"]),
+                                      Inches(box["height"]))
+        tf = tb.text_frame
+        tf.word_wrap = False
+        tf.vertical_anchor = MSO_ANCHOR.BOTTOM
+        tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+        r = tf.paragraphs[0].add_run()
+        r.text = text
+        r.font.size = Pt(size_pt)
 
 
 def add_footnote(slide, text):
@@ -232,18 +302,22 @@ def set_subtitle(prs, text):
     subs[0].text = text
 
 
-def build(slides, title_slide_text, subtitle, out_pptx, approved_sources, export=True):
+def build(slides, title_slide_text, subtitle, out_pptx, approved_sources, export=True, black=False):
     """Build the deck. approved_sources: [(lines, source)] written to the approved-text file. title_slide_text None:
-    no title slide (the template's is dropped)."""
+    no title slide (the template's is dropped). black: black background and white text on every slide."""
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # slide text has μ and ±
     stem = Path(out_pptx).stem
     config_path = CONFIG_DIR / f"{stem}_deck.yaml"
     approved_path = CONFIG_DIR / f"{stem}_approved_text.yaml"
 
-    entries = [{"images": [str(s["figure"]).replace("\\", "/")], "positions": [figure_box(s)], "title": s["title"]}
-               for s in slides if s["layout"] not in ("pipeline", "copy")]
+    entries = [{"images": [str(f).replace("\\", "/") for f in s["figures"]],
+                "positions": pair_boxes(s) if s["layout"] == "pair" else s["positions"], "title": s["title"]}
+               if s["layout"] in ("pair", "grid") else
+               {"images": [str(s["figure"]).replace("\\", "/")], "positions": [figure_box(s)], "title": s["title"]}
+               for s in slides if s["layout"] not in ("pipeline", "copy", "text")]
     config = {
         "presentation": TEMPLATE, "output_path": str(out_pptx).replace("\\", "/"),
+        "backup_dir": str(Path(out_pptx).parent / "backups").replace("\\", "/"),   # beside the deck, not the template
         "template_slide": 1, "preserve_slides": [0, 1], "remove_template_slide": True,
         "title_slide_text": title_slide_text, "base_dir": str(Path(out_pptx).parent).replace("\\", "/"),
         "auto_position": True, "add_label": False, "title_size": TITLE_PT,
@@ -270,7 +344,7 @@ def build(slides, title_slide_text, subtitle, out_pptx, approved_sources, export
     if title_slide_text:
         set_subtitle(prs, subtitle)
     for k, s in enumerate(slides, start=1):   # slide 0 is the title slide; text slides go in at their place
-        if s["layout"] == "pipeline":
+        if s["layout"] in ("pipeline", "text"):
             add_text_slide(prs, k, s["title"])
         elif s["layout"] == "copy":
             src = Presentation(s["source"])   # read only, never saved
@@ -283,6 +357,10 @@ def build(slides, title_slide_text, subtitle, out_pptx, approved_sources, export
         slide = prs.slides[k]
         if s["layout"] == "pipeline":
             add_pipeline(slide, s["groups"], s.get("sources", []))
+        if s["layout"] == "pair":
+            add_labels(slide, s)
+        if s["layout"] == "grid":
+            add_grid_labels(slide, s["labels"], s["label_pt"])
         items = [(b, 0) for b in s.get("bullets", [])]
         if items and s["layout"] == "below":
             box = figure_box(s)
@@ -304,6 +382,15 @@ def build(slides, title_slide_text, subtitle, out_pptx, approved_sources, export
         first = prs.slides._sldIdLst[0]
         prs.part.drop_rel(first.rId)
         prs.slides._sldIdLst.remove(first)
+    if black:
+        for slide in prs.slides:
+            slide.background.fill.solid()
+            slide.background.fill.fore_color.rgb = RGBColor(0, 0, 0)
+            for shape in slide.shapes:
+                if shape.has_text_frame:
+                    for para in shape.text_frame.paragraphs:
+                        for run in para.runs:
+                            run.font.color.rgb = RGBColor(255, 255, 255)
     prs.save(out_pptx)
     for k, s in enumerate(slides, start=2):
         if s["layout"] == "pipeline" and pipeline_lines(s["groups"]) > PIPE_MAX_LINES:
