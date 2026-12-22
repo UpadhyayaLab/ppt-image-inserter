@@ -1,0 +1,203 @@
+# Naive CTL histone-mark findings deck ("our ppt"), step 1: title, methods, then one slide per plot (mark level in
+# dense / sparse DNA, H3K27me3, H3K9me3, H3K27ac). FF 2026-12-09 (relayed by Nuclear mechanosensation PCA analysis):
+# "these should be the first two slides of our ppt besides title - methods etc. this is super critical"; "we should
+# first show this concretely for h3k27me3 then the same metrics for h3k9me3"; "yes" to the H3K9me3 and H3K27ac plots.
+# Plot-slide sentences: final wording from the PPT session 2026-12-09 (FF: "each slide should make sense on its own";
+# "also do not cite specific numbers in this manner"), for FF's approval. Format: the 12-05 naive Hoechst decks (plot left, bulleted side text right).
+# Template: examples_and_configs/ctl_nucleus/make_naive_histone_findings_template.py (slide 2 = picture template,
+# slide 3 = violin template, slide 5 = wide violin box, slide 6 = two δ boxes; all dropped after the build). The six plots fill the same box, so they sit at the same size and position.
+# Captions: metric definition from the PPT session 2026-12-09 (FF: "explain exact metric ... it needs to be on slide";
+# wording from chromatin-analysis dna_region_level.py lines 69-79), for FF's approval.
+# \u00a0 (non-breaking space) and \u2011 (non-breaking hyphen, dates) keep values with units and dates
+# on one line (FF 2026-12-09: no value and unit split across lines).
+presentation: "K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/naive_histone_mark_findings/naive_histone_mark_findings_template.pptx"
+output_path: "K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/naive_histone_mark_findings/naive_histone_mark_findings.pptx"
+template_slide: 2
+preserve_slides: [0, 1, 2, 3, 5, 6]   # templates: 2 dot plot, 3 violin, 5 wide violin, 6 two δ plots
+remove_template_slide: true
+title_slide_text: "Histone marks and DNA density in naive CTL nuclei"
+title_slide_size: 55
+base_dir: "K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/cross_experiment_naive"
+auto_position: true
+add_label: false
+title_size: 32
+approved_text: "naive_histone_findings_approved_text.yaml"
+approved_text_normalize: true   # no-break spaces / non-breaking hyphens match the plain approved text
+
+# Kurtosis and peripheral enrichment (FF 2026-12-10 via the director, after the sample page: "layout is good. build
+# for all marks and periph enrichment"): per mark, after its sparse violins, 8 slides in the approved sample's layout
+# (naive_histone_kurtosis_sample.yaml): Cliff's δ (mark left, DNA right: the files selected-5 slides 22 and 18 hold,
+# all 7 experiments), then violins: all conditions, across stiffness, across timepoint. Titles as in the selected-5
+# deck with the feature name changed; caption wording from the sample, for FF's approval.
+images:
+# Violin slides (FF 2026-12-10 via PPT session: "Yes, build all", in the format of the approved sample
+# naive_histone_violin_sample.yaml): one after each dot-plot slide, figure as rendered, same title, caption 24 pt =
+# the dot-plot metric sentence + "Each point is one nucleus." (director's wording 2026-12-10, for FF's approval).
+  - path: nucleus_morphology_naive_0129_0219_0318/mark_noint/values/values_h3k27me3_level_in_dense_dna_3d.png
+    title: "H3K27me3 level in dense DNA"
+    caption: "Metric, per nucleus: H3K27me3 MFI in the 5% of the nucleus with the brightest Hoechst signal, divided by the H3K27me3 MFI of the whole nucleus (3D). Each point is the median over the nuclei of one condition in one experiment."
+    caption_gap: -0.3   # over the PNG's blank bottom margin (axis title ink ends ~0.4 in above its edge)
+    side_text_gap: -0.5   # start over the PNG's blank right margin (widest legend ends 9.41 in, text starts 9.65 in)
+    side_text:
+      - {text: "H3K27me3 in the 5% of the nucleus with the densest DNA is below the nuclear average in every condition.", bold: true}
+  - path: nucleus_morphology_naive_0129_0219_0318/mark_noint/violin_marks/grid_mark_3d_dna_dense_reg_rel_level.png
+    template_slide: 3
+    title: "H3K27me3 level in dense DNA"
+    caption: "Metric, per nucleus: H3K27me3 MFI in the 5% of the nucleus with the brightest Hoechst signal, divided by the H3K27me3 MFI of the whole nucleus (3D). Each point is one nucleus."
+    caption_size: 24
+  - path: nucleus_morphology_naive_0129_0219_0318/mark_noint/values/values_h3k27me3_level_in_sparse_dna_3d.png
+    title: "H3K27me3 level in sparse DNA"
+    caption: "Metric, per nucleus: H3K27me3 MFI in the 5% of the nucleus with the dimmest Hoechst signal, divided by the H3K27me3 MFI of the whole nucleus (3D). Each point is the median over the nuclei of one condition in one experiment."
+    caption_gap: -0.3   # over the PNG's blank bottom margin (axis title ink ends ~0.4 in above its edge)
+    side_text_gap: -0.5   # start over the PNG's blank right margin (widest legend ends 9.41 in, text starts 9.65 in)
+    side_text:
+      - {text: "H3K27me3 in the 5% of the nucleus with the sparsest DNA is below the nuclear average in every condition.", bold: true}
+  - path: nucleus_morphology_naive_0129_0219_0318/mark_noint/violin_marks/grid_mark_3d_dna_sparse_reg_rel_level.png
+    template_slide: 3
+    title: "H3K27me3 level in sparse DNA"
+    caption: "Metric, per nucleus: H3K27me3 MFI in the 5% of the nucleus with the dimmest Hoechst signal, divided by the H3K27me3 MFI of the whole nucleus (3D). Each point is one nucleus."
+    caption_size: 24
+  - images:
+      - nucleus_morphology_naive_0129_0219_0318/mark_noint/delta/delta_B2_h3k27me3_intensity_excess_kurtosis_3d.png
+      - K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/cross_experiment_naive/nucleus_morphology_naive_0129_0219_0318_0422_0708_0729_1211/pc5_fixed/delta/delta_B2_dna_intensity_excess_kurtosis.png
+    template_slide: 6
+    title: "H3K27me3 intensity excess kurtosis: Cliff’s δ"
+    caption: "Left: H3K27me3, experiments 2024\u201101\u201129, 2024\u201102\u201119 and 2024\u201103\u201118. Right: DNA (Hoechst), all 7 experiments."
+    caption_size: 24
+  - path: nucleus_morphology_naive_0129_0219_0318/mark_noint/violin_marks/grid_chan_kurtosis_mark_3d_int.png
+    template_slide: 5
+    title: "H3K27me3 intensity excess kurtosis violins: all conditions"
+  - path: nucleus_morphology_naive_0129_0219_0318/mark_noint/violin_marks/grid_chan_kurtosis_mark_3d_int_stiffness.png
+    template_slide: 5
+    title: "H3K27me3 intensity excess kurtosis violins: comparisons across stiffness"
+  - path: nucleus_morphology_naive_0129_0219_0318/mark_noint/violin_marks/grid_chan_kurtosis_mark_3d_int_timepoint.png
+    template_slide: 5
+    title: "H3K27me3 intensity excess kurtosis violins: comparisons across timepoint"
+  - images:
+      - nucleus_morphology_naive_0129_0219_0318/mark_noint/delta/delta_B2_h3k27me3_broadest_slice_peripheral_enrichment_1um_h3k27me3_broadest_slice_peripheral_enrichment_1um_h3k27me3_broadest_slice_peripheral_enrichment_1um.png
+      - K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/cross_experiment_naive/nucleus_morphology_naive_0129_0219_0318_0422_0708_0729_1211/bank70_fixed/delta/delta_B2_hoechst_broadest_slice_peripheral_enrichment_1um.png
+    template_slide: 6
+    title: "Peripheral H3K27me3 enrichment (1 μm, widest slice): Cliff’s δ"
+    caption: "Left: H3K27me3, experiments 2024\u201101\u201129, 2024\u201102\u201119 and 2024\u201103\u201118. Right: DNA (Hoechst), all 7 experiments."
+    caption_size: 24
+  - path: nucleus_morphology_naive_0129_0219_0318/mark_noint/violin_marks/grid_mark_broadest_slice_peripheral_enrichment_1um.png
+    template_slide: 5
+    title: "Peripheral H3K27me3 enrichment (1 μm, widest slice) violins: all conditions"
+  - path: nucleus_morphology_naive_0129_0219_0318/mark_noint/violin_marks/grid_mark_broadest_slice_peripheral_enrichment_1um_stiffness.png
+    template_slide: 5
+    title: "Peripheral H3K27me3 enrichment (1 μm, widest slice) violins: comparisons across stiffness"
+  - path: nucleus_morphology_naive_0129_0219_0318/mark_noint/violin_marks/grid_mark_broadest_slice_peripheral_enrichment_1um_timepoint.png
+    template_slide: 5
+    title: "Peripheral H3K27me3 enrichment (1 μm, widest slice) violins: comparisons across timepoint"
+  - path: nucleus_morphology_naive_0422_1211/mark_noint/values/values_h3k9me3_level_in_dense_dna_3d.png
+    title: "H3K9me3 level in dense DNA"
+    caption: "Metric, per nucleus: H3K9me3 MFI in the 5% of the nucleus with the brightest Hoechst signal, divided by the H3K9me3 MFI of the whole nucleus (3D). Each point is the median over the nuclei of one condition in one experiment."
+    caption_gap: -0.3   # over the PNG's blank bottom margin (axis title ink ends ~0.4 in above its edge)
+    side_text_gap: -0.5   # start over the PNG's blank right margin (widest legend ends 9.41 in, text starts 9.65 in)
+    side_text:
+      - {text: "At about 1 and 2\u00a0days, H3K9me3 in the 5% of the nucleus with the densest DNA is above the nuclear average in every condition. At glass 6\u00a0h it is close to the nuclear average; in cells that were not activated it is below.", bold: true}
+  - path: nucleus_morphology_naive_0422_1211/mark_noint/violin_marks/grid_mark_3d_dna_dense_reg_rel_level.png
+    template_slide: 3
+    title: "H3K9me3 level in dense DNA"
+    caption: "Metric, per nucleus: H3K9me3 MFI in the 5% of the nucleus with the brightest Hoechst signal, divided by the H3K9me3 MFI of the whole nucleus (3D). Each point is one nucleus."
+    caption_size: 24
+  - path: nucleus_morphology_naive_0422_1211/mark_noint/values/values_h3k9me3_level_in_sparse_dna_3d.png
+    title: "H3K9me3 level in sparse DNA"
+    caption: "Metric, per nucleus: H3K9me3 MFI in the 5% of the nucleus with the dimmest Hoechst signal, divided by the H3K9me3 MFI of the whole nucleus (3D). Each point is the median over the nuclei of one condition in one experiment."
+    caption_gap: -0.3   # over the PNG's blank bottom margin (axis title ink ends ~0.4 in above its edge)
+    side_text_gap: -0.5   # start over the PNG's blank right margin (widest legend ends 9.41 in, text starts 9.65 in)
+    side_text:
+      - {text: "At about 1 and 2\u00a0days, H3K9me3 in the 5% of the nucleus with the sparsest DNA is below the nuclear average in every condition. At glass 6\u00a0h it is close to the nuclear average; in cells that were not activated it is above.", bold: true}
+  - path: nucleus_morphology_naive_0422_1211/mark_noint/violin_marks/grid_mark_3d_dna_sparse_reg_rel_level.png
+    template_slide: 3
+    title: "H3K9me3 level in sparse DNA"
+    caption: "Metric, per nucleus: H3K9me3 MFI in the 5% of the nucleus with the dimmest Hoechst signal, divided by the H3K9me3 MFI of the whole nucleus (3D). Each point is one nucleus."
+    caption_size: 24
+  - images:
+      - nucleus_morphology_naive_0422_1211/mark_noint/delta/delta_B2_h3k9me3_intensity_excess_kurtosis_3d.png
+      - K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/cross_experiment_naive/nucleus_morphology_naive_0129_0219_0318_0422_0708_0729_1211/pc5_fixed/delta/delta_B2_dna_intensity_excess_kurtosis.png
+    template_slide: 6
+    title: "H3K9me3 intensity excess kurtosis: Cliff’s δ"
+    caption: "Left: H3K9me3, experiments 2024\u201104\u201122 and 2024\u201112\u201111. Right: DNA (Hoechst), all 7 experiments."
+    caption_size: 24
+  - path: nucleus_morphology_naive_0422_1211/mark_noint/violin_marks/grid_chan_kurtosis_mark_3d_int.png
+    template_slide: 5
+    title: "H3K9me3 intensity excess kurtosis violins: all conditions"
+  - path: nucleus_morphology_naive_0422_1211/mark_noint/violin_marks/grid_chan_kurtosis_mark_3d_int_stiffness.png
+    template_slide: 5
+    title: "H3K9me3 intensity excess kurtosis violins: comparisons across stiffness"
+  - path: nucleus_morphology_naive_0422_1211/mark_noint/violin_marks/grid_chan_kurtosis_mark_3d_int_timepoint.png
+    template_slide: 5
+    title: "H3K9me3 intensity excess kurtosis violins: comparisons across timepoint"
+  - images:
+      - nucleus_morphology_naive_0422_1211/mark_noint/delta/delta_B2_h3k9me3_broadest_slice_peripheral_enrichment_1um_h3k9me3_broadest_slice_peripheral_enrichment_1um.png
+      - K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/cross_experiment_naive/nucleus_morphology_naive_0129_0219_0318_0422_0708_0729_1211/bank70_fixed/delta/delta_B2_hoechst_broadest_slice_peripheral_enrichment_1um.png
+    template_slide: 6
+    title: "Peripheral H3K9me3 enrichment (1 μm, widest slice): Cliff’s δ"
+    caption: "Left: H3K9me3, experiments 2024\u201104\u201122 and 2024\u201112\u201111. Right: DNA (Hoechst), all 7 experiments."
+    caption_size: 24
+  - path: nucleus_morphology_naive_0422_1211/mark_noint/violin_marks/grid_mark_broadest_slice_peripheral_enrichment_1um.png
+    template_slide: 5
+    title: "Peripheral H3K9me3 enrichment (1 μm, widest slice) violins: all conditions"
+  - path: nucleus_morphology_naive_0422_1211/mark_noint/violin_marks/grid_mark_broadest_slice_peripheral_enrichment_1um_stiffness.png
+    template_slide: 5
+    title: "Peripheral H3K9me3 enrichment (1 μm, widest slice) violins: comparisons across stiffness"
+  - path: nucleus_morphology_naive_0422_1211/mark_noint/violin_marks/grid_mark_broadest_slice_peripheral_enrichment_1um_timepoint.png
+    template_slide: 5
+    title: "Peripheral H3K9me3 enrichment (1 μm, widest slice) violins: comparisons across timepoint"
+  - path: nucleus_morphology_naive_0708_0729/mark_noint/values/values_h3k27ac_level_in_dense_dna_3d.png
+    title: "H3K27ac level in dense DNA"
+    caption: "Metric, per nucleus: H3K27ac MFI in the 5% of the nucleus with the brightest Hoechst signal, divided by the H3K27ac MFI of the whole nucleus (3D). Each point is the median over the nuclei of one condition in one experiment."
+    caption_gap: -0.3   # over the PNG's blank bottom margin (axis title ink ends ~0.4 in above its edge)
+    side_text_gap: -0.5   # start over the PNG's blank right margin (widest legend ends 9.41 in, text starts 9.65 in)
+    side_text:
+      - {text: "H3K27ac in the 5% of the nucleus with the densest DNA is below the nuclear average in every condition, activated or not.", bold: true}
+  - path: nucleus_morphology_naive_0708_0729/mark_noint/violin_marks/grid_mark_3d_dna_dense_reg_rel_level.png
+    template_slide: 3
+    title: "H3K27ac level in dense DNA"
+    caption: "Metric, per nucleus: H3K27ac MFI in the 5% of the nucleus with the brightest Hoechst signal, divided by the H3K27ac MFI of the whole nucleus (3D). Each point is one nucleus."
+    caption_size: 24
+  - path: nucleus_morphology_naive_0708_0729/mark_noint/values/values_h3k27ac_level_in_sparse_dna_3d.png
+    title: "H3K27ac level in sparse DNA"
+    caption: "Metric, per nucleus: H3K27ac MFI in the 5% of the nucleus with the dimmest Hoechst signal, divided by the H3K27ac MFI of the whole nucleus (3D). Each point is the median over the nuclei of one condition in one experiment."
+    caption_gap: -0.3   # over the PNG's blank bottom margin (axis title ink ends ~0.4 in above its edge)
+    side_text_gap: -0.5   # start over the PNG's blank right margin (widest legend ends 9.41 in, text starts 9.65 in)
+    side_text:
+      - {text: "H3K27ac in the 5% of the nucleus with the sparsest DNA is below the nuclear average in every condition.", bold: true}
+  - path: nucleus_morphology_naive_0708_0729/mark_noint/violin_marks/grid_mark_3d_dna_sparse_reg_rel_level.png
+    template_slide: 3
+    title: "H3K27ac level in sparse DNA"
+    caption: "Metric, per nucleus: H3K27ac MFI in the 5% of the nucleus with the dimmest Hoechst signal, divided by the H3K27ac MFI of the whole nucleus (3D). Each point is one nucleus."
+    caption_size: 24
+  - images:
+      - nucleus_morphology_naive_0708_0729/mark_noint/delta/delta_B2_h3k27ac_intensity_excess_kurtosis_3d.png
+      - K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/cross_experiment_naive/nucleus_morphology_naive_0129_0219_0318_0422_0708_0729_1211/pc5_fixed/delta/delta_B2_dna_intensity_excess_kurtosis.png
+    template_slide: 6
+    title: "H3K27ac intensity excess kurtosis: Cliff’s δ"
+    caption: "Left: H3K27ac, experiments 2024\u201107\u201108 and 2024\u201107\u201129. Right: DNA (Hoechst), all 7 experiments."
+    caption_size: 24
+  - path: nucleus_morphology_naive_0708_0729/mark_noint/violin_marks/grid_chan_kurtosis_mark_3d_int.png
+    template_slide: 5
+    title: "H3K27ac intensity excess kurtosis violins: all conditions"
+  - path: nucleus_morphology_naive_0708_0729/mark_noint/violin_marks/grid_chan_kurtosis_mark_3d_int_stiffness.png
+    template_slide: 5
+    title: "H3K27ac intensity excess kurtosis violins: comparisons across stiffness"
+  - path: nucleus_morphology_naive_0708_0729/mark_noint/violin_marks/grid_chan_kurtosis_mark_3d_int_timepoint.png
+    template_slide: 5
+    title: "H3K27ac intensity excess kurtosis violins: comparisons across timepoint"
+  - images:
+      - nucleus_morphology_naive_0708_0729/mark_noint/delta/delta_B2_h3k27ac_broadest_slice_peripheral_enrichment_1um_h3k27ac_broadest_slice_peripheral_enrichment_1um.png
+      - K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/cross_experiment_naive/nucleus_morphology_naive_0129_0219_0318_0422_0708_0729_1211/bank70_fixed/delta/delta_B2_hoechst_broadest_slice_peripheral_enrichment_1um.png
+    template_slide: 6
+    title: "Peripheral H3K27ac enrichment (1 μm, widest slice): Cliff’s δ"
+    caption: "Left: H3K27ac, experiments 2024\u201107\u201108 and 2024\u201107\u201129. Right: DNA (Hoechst), all 7 experiments."
+    caption_size: 24
+  - path: nucleus_morphology_naive_0708_0729/mark_noint/violin_marks/grid_mark_broadest_slice_peripheral_enrichment_1um.png
+    template_slide: 5
+    title: "Peripheral H3K27ac enrichment (1 μm, widest slice) violins: all conditions"
+  - path: nucleus_morphology_naive_0708_0729/mark_noint/violin_marks/grid_mark_broadest_slice_peripheral_enrichment_1um_stiffness.png
+    template_slide: 5
+    title: "Peripheral H3K27ac enrichment (1 μm, widest slice) violins: comparisons across stiffness"
+  - path: nucleus_morphology_naive_0708_0729/mark_noint/violin_marks/grid_mark_broadest_slice_peripheral_enrichment_1um_timepoint.png
+    template_slide: 5
+    title: "Peripheral H3K27ac enrichment (1 μm, widest slice) violins: comparisons across timepoint"

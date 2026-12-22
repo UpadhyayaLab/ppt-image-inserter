@@ -1,0 +1,40 @@
+# H3K9me3 intensity kurtosis (3D) sample deck, experiments 2024-04-22 and 2024-12-11 (FF 2026-12-10 via the director
+# "Nuclear mechanosensation PCA analysis": "show me both"; "I also want cliff's like we had in earlier ppt"; "I also want
+# to see things laid out like in naive_7expt_selected_5_features_20261205"). Slides as in that deck's slides 22-25
+# (Cliff's δ, then violins: all conditions, across stiffness, across timepoint), titles with the feature name changed.
+# The median dot-plot slide goes first once implementer B delivers its figure (template_slide: 2, findings format).
+# No Hoechst δ for 0422 + 1211 exists on disk: the δ slide shows the mark δ beside the 7-experiment Hoechst δ that
+# selected-5 slide 22 holds (pc5_fixed, 2026-12-05; md5 checked), and the caption says so (director 2026-12-10: "say in
+# the slide text that the Hoechst plot shows all 7 experiments"; caption wording by this session, for FF's approval).
+# Both δ plots at the slide-22 scale (6.4 in wide), so slide 22's "how to read" bullets have no room and are left out.
+# Figures used as rendered. Template: make_naive_histone_findings_template.py (slide 5 = wide violin box, copied from the
+# selected-5 template; slide 6 = two δ boxes). The findings deck is not touched.
+presentation: "K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/naive_histone_mark_findings/naive_histone_mark_findings_template.pptx"
+output_path: "K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/naive_histone_kurtosis_sample/naive_histone_kurtosis_sample.pptx"
+template_slide: 5
+preserve_slides: [5, 6]
+remove_template_slide: true
+base_dir: "K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/cross_experiment_naive/nucleus_morphology_naive_0422_1211/mark_noint"
+auto_position: true
+add_label: false
+title_size: 32
+approved_text: "naive_histone_kurtosis_sample_approved_text.yaml"
+approved_text_normalize: true
+
+images:
+  - images:
+      - delta/delta_B2_h3k9me3_intensity_excess_kurtosis_3d.png
+      - K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/cross_experiment_naive/nucleus_morphology_naive_0129_0219_0318_0422_0708_0729_1211/pc5_fixed/delta/delta_B2_dna_intensity_excess_kurtosis.png
+    template_slide: 6
+    title: "H3K9me3 intensity excess kurtosis: Cliff’s δ"
+    caption: "Left: H3K9me3, experiments 2024\u201104\u201122 and 2024\u201112\u201111. Right: DNA (Hoechst), all 7 experiments."
+    caption_size: 24
+  - path: violin_marks/grid_chan_kurtosis_mark_3d_int.png
+    title: "H3K9me3 intensity excess kurtosis violins: all conditions"
+    template_slide: 5
+  - path: violin_marks/grid_chan_kurtosis_mark_3d_int_stiffness.png
+    title: "H3K9me3 intensity excess kurtosis violins: comparisons across stiffness"
+    template_slide: 5
+  - path: violin_marks/grid_chan_kurtosis_mark_3d_int_timepoint.png
+    title: "H3K9me3 intensity excess kurtosis violins: comparisons across timepoint"
+    template_slide: 5

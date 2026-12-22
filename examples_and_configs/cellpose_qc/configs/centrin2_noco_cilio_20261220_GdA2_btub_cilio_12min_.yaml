@@ -1,0 +1,35 @@
+deck_title: "Cellpose QC: GdA2_btub_cilio_12min_ (Jurkat cilio 20261220)"
+output_pptx: "K:/FF/PPT/PPT_autogeneration/Fixed Jurkats, Miscellaneous/Centrin2_cilio_20261220/Cellpose_qc/GdA2_btub_cilio_12min_/centrin2_noco_cilio_20261220_GdA2_btub_cilio_12min_.pptx"
+cache_dir:   "K:/FF/PPT/PPT_autogeneration/Fixed Jurkats, Miscellaneous/Centrin2_cilio_20261220/Cellpose_qc/cache/centrin2_noco_cilio_20261220_GdA2_btub_cilio_12min_"
+
+raw_dir:    "L:/FF/Nucleus_centrosome/ciliobrevin_fixed/12202026_cilioTreatmentJurkats_/GdA2_btub_cilio_12min_"
+mask_dir:   "L:/FF/Nucleus_centrosome/ciliobrevin_fixed/12202026_cilioTreatmentJurkats_/GdA2_btub_cilio_12min_/cellpose_masks"
+
+raw_pattern:  "{fov}.tif"
+mask_pattern: "cellpose_mask_{fov}.tif"
+
+# C1 actin, C2 bTub, C3 nucleus (FF 12/21) (0-based here)
+actin_channel:   0
+hoechst_channel: 2
+
+pixel_size_um: 0.065
+scalebar_um:   5
+
+actin_low_pct:    1.0
+actin_high_pct:   99.5
+
+hoechst_low_pct:  2.0
+hoechst_high_pct: 99.5
+hoechst_min_lo:   120
+hoechst_color:    [255, 0, 0]
+
+grid_rows: 3
+grid_cols: 3
+
+image_format: "jpg"
+jpeg_quality: 90
+
+concurrent_fovs: 3
+
+fov_ids: auto
+fov_id_filter: '^\d+$'

@@ -6,52 +6,66 @@
 # and legends) waits for FF.
 exact:
 - text: Cell counts per QC filter
-  source: &s1029 settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
 - text: Deepest invagination volume
-  source: *s1029
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
 - text: 'Deepest invag: frac of convex hull volume'
-  source: *s1029
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
 - text: DNA levels near deepest invagination
-  source: *s1029
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
 - text: Density vs hull-boundary distance
-  source: *s1029
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
 - text: Per-cell correlation vs hull distance
-  source: *s1029
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
 - text: Density vs min curvature
-  source: *s1029
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
 - text: Nuclear aspect ratio
-  source: *s1029
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
 - text: Nuclear solidity
-  source: *s1029
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
 - text: Nuclear volume
-  source: *s1029
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
 - text: Nuclear surface area
-  source: *s1029
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
 - text: Synapse Area
-  source: *s1029
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
 - text: Actin MFI at synapse
-  source: *s1029
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
 - text: Actin inner/outer synapse ratio
-  source: *s1029
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
 - text: Density vs mean curvature
-  source: *s1029
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
 - text: Enrichment in deep invaginations (hull distance > 0.5 μm)
-  source: *s1029
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
 - text: Enrichment in deep invaginations (hull distance > 1.0 μm)
-  source: *s1029
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
 - text: Enrichment on concave surface (min curv < 0)
-  source: *s1029
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
 - text: Enrichment on strongly concave surface (min curv < −0.25)
-  source: *s1029
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
 - text: Enrichment on concave surface (mean curv < 0)
-  source: *s1029
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
 - text: Per-cell correlation vs min curvature
-  source: *s1029
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
 - text: Per-cell correlation vs mean curvature
-  source: *s1029
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
 - text: Density vs surface orientation
-  source: *s1029
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
 - text: H3K27me3 MFI
-  source: *s1029
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
 - text: H3K27me3 levels near deepest invagination
-  source: *s1029
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: H3K27me3 and H3K27ac merged, broadest slice
+  source: FF 2026-12-15 "ok" (merge-slide titles and bottom lines, relayed verbatim by the director session "Cellpose processing for Jurkat CD3+ data")
+- text: H3K27me3, H3K27ac and merge, broadest slice 1/2
+  source: FF 2026-12-15 "ok" (merge-slide titles and bottom lines, relayed verbatim by the director session "Cellpose processing for Jurkat CD3+ data")
+- text: H3K27me3, H3K27ac and merge, broadest slice 2/2
+  source: FF 2026-12-15 "ok" (merge-slide titles and bottom lines, relayed verbatim by the director session "Cellpose processing for Jurkat CD3+ data")
+- text: H3K27me3, H3K27ac, DNA and merge, broadest slice 1/2
+  source: FF 2026-12-15 "ok" (merge-slide titles and bottom lines, relayed verbatim by the director session "Cellpose processing for Jurkat CD3+ data")
+- text: H3K27me3, H3K27ac, DNA and merge, broadest slice 2/2
+  source: FF 2026-12-15 "ok" (merge-slide titles and bottom lines, relayed verbatim by the director session "Cellpose processing for Jurkat CD3+ data")
+- text: Per-cell contrast. Bars = 5 μm.
+  source: FF 2026-12-15 "ok" (merge-slide titles and bottom lines, relayed verbatim by the director session "Cellpose processing for Jurkat CD3+ data")
+- text: Contrast fixed per mark across the well. Bars = 5 μm.
+  source: FF 2026-12-15 "ok" (merge-slide titles and bottom lines, relayed verbatim by the director session "Cellpose processing for Jurkat CD3+ data")

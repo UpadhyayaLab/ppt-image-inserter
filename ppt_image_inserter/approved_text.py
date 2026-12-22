@@ -51,15 +51,26 @@ def load_approved(path) -> Dict[str, Set[str]]:
 from .equation import frame_text  # noqa: E402
 
 
-def deck_strings(prs) -> List[Tuple[str, str]]:
+LAYOUT_CHARS = {" ": " ", "‑": "-"}
+
+
+def deck_strings(prs, normalize: bool = False) -> List[Tuple[str, str]]:
     """(where, line) for every non-empty line of text on every slide (paragraphs and line breaks split). Lines that
-    are only digits (slide numbers) are skipped."""
+    are only digits (slide numbers) are skipped.
+
+    normalize (config approved_text_normalize, default off): characters used only to control line wrapping count as
+    their plain form, so a line still matches its approved text: a no-break space as a space, a non-breaking hyphen
+    as "-"."""
     out = []
     for n, slide in enumerate(prs.slides, 1):
         for shape in slide.shapes:
             if not shape.has_text_frame:
                 continue
-            for line in re.split(r"[\n\v]", frame_text(shape.text_frame)):   # math objects included
+            text = frame_text(shape.text_frame)   # math objects included
+            if normalize:
+                for ch, plain in LAYOUT_CHARS.items():
+                    text = text.replace(ch, plain)
+            for line in re.split(r"[\n\v]", text):
                 line = line.strip()
                 if line and not line.isdigit():
                     out.append((f"slide {n}", line))

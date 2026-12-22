@@ -1,0 +1,17 @@
+# Approved slide text for the B2 H3 Fig 6 before/after deck (B2_H3_fig6_before_after_06102026.yaml).
+# Add a line ONLY with its source. The four slide titles go in after FF answers on the director's proposed titles.
+exact:
+- text: n = 18
+  source: 'director "Histone marks analysis with Cellpose" 2026-12-16: "n = 18" as a short label; 18 = B2_unaligned and B2_aligned survivors in the compile''s cell_counts_waterfall.csv'
+- text: H3
+  source: 'director "Histone marks analysis with Cellpose" 2026-12-16: "each with H3 left and DNA right"'
+- text: DNA
+  source: 'director "Histone marks analysis with Cellpose" 2026-12-16: "each with H3 left and DNA right"'
+- text: 'B2 H3: invagination / periphery ratio (0.25 μm)'
+  source: 'FF 2026-12-16 via director "Histone marks analysis with Cellpose": the four titles as the director sent them ("Yes, build")'
+- text: 'B2 H3: density vs distance into the invagination'
+  source: 'FF 2026-12-16 via director "Histone marks analysis with Cellpose": the four titles as the director sent them ("Yes, build")'
+- text: 'B2 H3: correlation with hull distance'
+  source: 'FF 2026-12-16 via director "Histone marks analysis with Cellpose": the four titles as the director sent them ("Yes, build")'
+- text: 'B2 H3: density vs min curvature'
+  source: 'FF 2026-12-16 via director "Histone marks analysis with Cellpose": the four titles as the director sent them ("Yes, build")'

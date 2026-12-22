@@ -1,0 +1,87 @@
+# Approved slide text for the 12/14/2026 eGFP-Centrin2 noco/cilio montage decks, one per marker
+# (examples_and_configs/build_h3k27me3_10292026_montage_decks.py). Lines not listed here are reported on every
+# build. Add a line ONLY with its source: FF's approval (date and his words), a code-checked definitions entry, or
+# "settled before <date>, not re-checked". Never wording an agent wrote itself.
+# Marker display name: "Nup153" for the nup153 wells (FF 2026-12-18: "Nup153"); pipeline names stay NPC / NPC_*.
+# Control wells: "CD3 DMSO" (FF 2026-12-18: "CD3 DMSO is good").
+exact:
+- text: 'Side view: actin (yellow), centrin + Nup153 (magenta)'
+  source: 'FF 2026-12-18: "ok onside view legend" (centrin + <marker> (magenta), every marker); legend part only, the " · bar = 5 μm · PRELIMINARY" tail is still open'
+- text: 'Top view, broadest nuclear slice: Nup153 (red), DNA (cyan)'
+  source: shown to FF 2026-12-18, no objection (not approved in FF words); legend part only, tail still open
+- text: 'Side view: actin (yellow), centrin + H3K27me3 (magenta)'
+  source: 'FF 2026-12-18: "ok onside view legend" (centrin + <marker> (magenta), every marker); legend part only, the " · bar = 5 μm · PRELIMINARY" tail is still open'
+- text: 'Top view, broadest nuclear slice: H3K27me3 (red), DNA (cyan)'
+  source: shown to FF 2026-12-18, no objection (not approved in FF words); legend part only, tail still open
+- text: 'Side view: actin (yellow), centrin + NFAT (magenta)'
+  source: 'FF 2026-12-18: "ok onside view legend" (centrin + <marker> (magenta), every marker); legend part only, the " · bar = 5 μm · PRELIMINARY" tail is still open'
+- text: 'Top view, broadest nuclear slice: NFAT (red), DNA (cyan)'
+  source: shown to FF 2026-12-18, no objection (not approved in FF words); legend part only, tail still open
+- text: 'Side view: actin (yellow), centrin + H3K9me3 (magenta)'
+  source: 'FF 2026-12-18: "ok onside view legend" (centrin + <marker> (magenta), every marker); legend part only, the " · bar = 5 μm · PRELIMINARY" tail is still open'
+- text: 'Top view, broadest nuclear slice: H3K9me3 (red), DNA (cyan)'
+  source: shown to FF 2026-12-18, no objection (not approved in FF words); legend part only, tail still open
+- text: 'Side view: actin (yellow), centrin + H3K27ac (magenta)'
+  source: 'FF 2026-12-18: "ok onside view legend" (centrin + <marker> (magenta), every marker); legend part only, the " · bar = 5 μm · PRELIMINARY" tail is still open'
+- text: 'Top view, broadest nuclear slice: H3K27ac (red), DNA (cyan)'
+  source: shown to FF 2026-12-18, no objection (not approved in FF words); legend part only, tail still open
+- text: Effects of Noco, Nup153, December 14, 2026
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: 'Side view: actin (yellow), centrin + Nup153 (magenta), bar = 5 μm'
+  source: 'FF 2026-12-18, "yes" to "may I have the ''·'' replaced with commas and the PRELIMINARY part dropped on decks that have passed figure-reviewer"; legend: FF 2026-12-18 "ok onside view legend"'
+- text: 'Side view: actin (yellow), centrin + Nup153 (magenta), bar = 5 μm, PRELIMINARY: no figure review yet'
+  source: 'FF 2026-12-18, "yes" to "may the decks use October''s wording with only marker and date swapped"; FF 2026-12-18, "yes" to "may I have the ''·'' replaced with commas and the PRELIMINARY part dropped
+    on decks that have passed figure-reviewer"; legend: FF 2026-12-18 "ok onside view legend"'
+- text: 'Top view, broadest nuclear slice: Nup153 (red), DNA (cyan), bar = 5 μm'
+  source: 'FF 2026-12-18, "yes" to "may I have the ''·'' replaced with commas and the PRELIMINARY part dropped on decks that have passed figure-reviewer"; legend: shown to FF 2026-12-18, no objection'
+- text: 'Top view, broadest nuclear slice: Nup153 (red), DNA (cyan), bar = 5 μm, PRELIMINARY: no figure review yet'
+  source: 'FF 2026-12-18, "yes" to "may the decks use October''s wording with only marker and date swapped"; FF 2026-12-18, "yes" to "may I have the ''·'' replaced with commas and the PRELIMINARY part dropped
+    on decks that have passed figure-reviewer"; legend: shown to FF 2026-12-18, no objection'
+- text: Effects of Noco, H3K27me3, December 14, 2026
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: 'Side view: actin (yellow), centrin + H3K27me3 (magenta), bar = 5 μm'
+  source: 'FF 2026-12-18, "yes" to "may I have the ''·'' replaced with commas and the PRELIMINARY part dropped on decks that have passed figure-reviewer"; legend: FF 2026-12-18 "ok onside view legend"'
+- text: 'Side view: actin (yellow), centrin + H3K27me3 (magenta), bar = 5 μm, PRELIMINARY: no figure review yet'
+  source: 'FF 2026-12-18, "yes" to "may the decks use October''s wording with only marker and date swapped"; FF 2026-12-18, "yes" to "may I have the ''·'' replaced with commas and the PRELIMINARY part dropped
+    on decks that have passed figure-reviewer"; legend: FF 2026-12-18 "ok onside view legend"'
+- text: 'Top view, broadest nuclear slice: H3K27me3 (red), DNA (cyan), bar = 5 μm'
+  source: 'FF 2026-12-18, "yes" to "may I have the ''·'' replaced with commas and the PRELIMINARY part dropped on decks that have passed figure-reviewer"; legend: shown to FF 2026-12-18, no objection'
+- text: 'Top view, broadest nuclear slice: H3K27me3 (red), DNA (cyan), bar = 5 μm, PRELIMINARY: no figure review yet'
+  source: 'FF 2026-12-18, "yes" to "may the decks use October''s wording with only marker and date swapped"; FF 2026-12-18, "yes" to "may I have the ''·'' replaced with commas and the PRELIMINARY part dropped
+    on decks that have passed figure-reviewer"; legend: shown to FF 2026-12-18, no objection'
+- text: Effects of Noco, NFAT, December 14, 2026
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: 'Side view: actin (yellow), centrin + NFAT (magenta), bar = 5 μm'
+  source: 'FF 2026-12-18, "yes" to "may I have the ''·'' replaced with commas and the PRELIMINARY part dropped on decks that have passed figure-reviewer"; legend: FF 2026-12-18 "ok onside view legend"'
+- text: 'Side view: actin (yellow), centrin + NFAT (magenta), bar = 5 μm, PRELIMINARY: no figure review yet'
+  source: 'FF 2026-12-18, "yes" to "may the decks use October''s wording with only marker and date swapped"; FF 2026-12-18, "yes" to "may I have the ''·'' replaced with commas and the PRELIMINARY part dropped
+    on decks that have passed figure-reviewer"; legend: FF 2026-12-18 "ok onside view legend"'
+- text: 'Top view, broadest nuclear slice: NFAT (red), DNA (cyan), bar = 5 μm'
+  source: 'FF 2026-12-18, "yes" to "may I have the ''·'' replaced with commas and the PRELIMINARY part dropped on decks that have passed figure-reviewer"; legend: shown to FF 2026-12-18, no objection'
+- text: 'Top view, broadest nuclear slice: NFAT (red), DNA (cyan), bar = 5 μm, PRELIMINARY: no figure review yet'
+  source: 'FF 2026-12-18, "yes" to "may the decks use October''s wording with only marker and date swapped"; FF 2026-12-18, "yes" to "may I have the ''·'' replaced with commas and the PRELIMINARY part dropped
+    on decks that have passed figure-reviewer"; legend: shown to FF 2026-12-18, no objection'
+- text: Effects of Noco, H3K9me3, December 14, 2026
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: 'Side view: actin (yellow), centrin + H3K9me3 (magenta), bar = 5 μm'
+  source: 'FF 2026-12-18, "yes" to "may I have the ''·'' replaced with commas and the PRELIMINARY part dropped on decks that have passed figure-reviewer"; legend: FF 2026-12-18 "ok onside view legend"'
+- text: 'Side view: actin (yellow), centrin + H3K9me3 (magenta), bar = 5 μm, PRELIMINARY: no figure review yet'
+  source: 'FF 2026-12-18, "yes" to "may the decks use October''s wording with only marker and date swapped"; FF 2026-12-18, "yes" to "may I have the ''·'' replaced with commas and the PRELIMINARY part dropped
+    on decks that have passed figure-reviewer"; legend: FF 2026-12-18 "ok onside view legend"'
+- text: 'Top view, broadest nuclear slice: H3K9me3 (red), DNA (cyan), bar = 5 μm'
+  source: 'FF 2026-12-18, "yes" to "may I have the ''·'' replaced with commas and the PRELIMINARY part dropped on decks that have passed figure-reviewer"; legend: shown to FF 2026-12-18, no objection'
+- text: 'Top view, broadest nuclear slice: H3K9me3 (red), DNA (cyan), bar = 5 μm, PRELIMINARY: no figure review yet'
+  source: 'FF 2026-12-18, "yes" to "may the decks use October''s wording with only marker and date swapped"; FF 2026-12-18, "yes" to "may I have the ''·'' replaced with commas and the PRELIMINARY part dropped
+    on decks that have passed figure-reviewer"; legend: shown to FF 2026-12-18, no objection'
+- text: Effects of Noco, H3K27ac, December 14, 2026
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: 'Side view: actin (yellow), centrin + H3K27ac (magenta), bar = 5 μm'
+  source: 'FF 2026-12-18, "yes" to "may I have the ''·'' replaced with commas and the PRELIMINARY part dropped on decks that have passed figure-reviewer"; legend: FF 2026-12-18 "ok onside view legend"'
+- text: 'Side view: actin (yellow), centrin + H3K27ac (magenta), bar = 5 μm, PRELIMINARY: no figure review yet'
+  source: 'FF 2026-12-18, "yes" to "may the decks use October''s wording with only marker and date swapped"; FF 2026-12-18, "yes" to "may I have the ''·'' replaced with commas and the PRELIMINARY part dropped
+    on decks that have passed figure-reviewer"; legend: FF 2026-12-18 "ok onside view legend"'
+- text: 'Top view, broadest nuclear slice: H3K27ac (red), DNA (cyan), bar = 5 μm'
+  source: 'FF 2026-12-18, "yes" to "may I have the ''·'' replaced with commas and the PRELIMINARY part dropped on decks that have passed figure-reviewer"; legend: shown to FF 2026-12-18, no objection'
+- text: 'Top view, broadest nuclear slice: H3K27ac (red), DNA (cyan), bar = 5 μm, PRELIMINARY: no figure review yet'
+  source: 'FF 2026-12-18, "yes" to "may the decks use October''s wording with only marker and date swapped"; FF 2026-12-18, "yes" to "may I have the ''·'' replaced with commas and the PRELIMINARY part dropped
+    on decks that have passed figure-reviewer"; legend: shown to FF 2026-12-18, no objection'

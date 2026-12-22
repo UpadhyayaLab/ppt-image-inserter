@@ -1,0 +1,160 @@
+# Approved slide text for one deck (ppt_image_inserter.approved_text). The build fails on any slide line not
+# listed here. Add a line ONLY with its source: FF's approval (date and his words), a code-checked definitions entry,
+# or "settled before <date>, not re-checked" (seeded from a finished deck). Never wording an agent wrote itself.
+exact:
+- text: H3K27me3
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: '2024-01-29'
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: '2024-02-19'
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: '2024-03-18'
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: DNA  H3K27me3  Merge
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: Naive CTLs, 2024-01-29, broadest slice
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: PLL 2hr
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: 'Left to right: DNA, H3K27me3, merge. Bars = 5 μm.'
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: Glass 6hr
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: 1.5 kPa 27hr
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: 12 kPa 27hr
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: Glass 27hr
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: 1.5 kPa 51hr
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: 12 kPa 51hr
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: Glass 51hr
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: Naive CTLs, 2024-02-19, broadest slice
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: 1.5 kPa 25hr
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: 12 kPa 25hr
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: Glass 25hr
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: 1.5 kPa 49hr
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: 12 kPa 49hr
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: Glass 49hr
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: Naive CTLs, 2024-03-18, broadest slice
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: 1.5 kPa 24hr
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: 12 kPa 24hr
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: Glass 24hr
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: 1.5 kPa 48hr
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: 12 kPa 48hr
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: Glass 48hr
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: H3K9me3
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: '2024-04-22'
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: '2024-12-11'
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: DNA  H3K9me3  Merge
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: Naive CTLs, 2024-04-22, broadest slice
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: 'Left to right: DNA, H3K9me3, merge. Bars = 5 μm.'
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: Glass 50hr
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: Naive CTLs, 2024-12-11, broadest slice
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: PLL 4hr
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: 1.5 kPa 4hr
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: 12 kPa 4hr
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: Glass 4hr
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: H3K27ac
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: '2024-07-08'
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: '2024-07-29'
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: DNA  H3K27ac  Merge
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: Naive CTLs, 2024-07-08, broadest slice
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: 'Left to right: DNA, H3K27ac, merge. Bars = 5 μm.'
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: 1.5 kPa 50hr
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: 12 kPa 50hr
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: Naive CTLs, 2024-07-29, broadest slice
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: 1.5 kPa 52hr
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer
+- text: 12 kPa 52hr
+  source: FF 2026-12-09, shown the five patterns (title, legend, footer, condition labels, divider text) via 'Nuclear mechanosensation PCA analysis', answered 'remove part on kept nuclei'; the director
+    reads the other four patterns as approved by that answer

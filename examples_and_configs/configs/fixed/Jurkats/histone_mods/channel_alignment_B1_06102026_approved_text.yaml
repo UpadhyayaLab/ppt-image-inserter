@@ -1,0 +1,113 @@
+# Approved slide text for the B1 06/10/2026 channel-alignment deck (channel_alignment_B1_06102026.yaml).
+# Add a line ONLY with its source. Titles: FF's approved A1 patterns with well and mark swapped in.
+exact:
+- text: 'B1: offsets of each mark to Hoechst, per FOV'
+  source: 'FF 2026-12-15 via director "Histone marks analysis with Cellpose": "patterns fine one profile per slide" (patterns with well and mark swapped in, director 2026-12-15)'
+- text: +x right, +y down, +z up the stack; x, y at the field center.
+  source: 'director "Histone marks analysis with Cellpose" 2026-12-15: alignment implementer''s table-note wording plus the earlier FF-approved "median over the FOV''s nuclei" phrase; same footer pattern
+    as A1 for this well'
+- text: 'H3K27ac: field shift plus one magnification m = +0.398% pooled over wells A1, B1 and B2; z from the 3D fit.'
+  source: 'director "Histone marks analysis with Cellpose" 2026-12-15: alignment implementer''s table-note wording plus the earlier FF-approved "median over the FOV''s nuclei" phrase; same footer pattern
+    as A1 for this well'
+- text: 'SE: SD of the field''s kept offsets about the model / sqrt(n). xy after: median over the FOV''s nuclei.'
+  source: 'director "Histone marks analysis with Cellpose" 2026-12-15: alignment implementer''s table-note wording plus the earlier FF-approved "median over the FOV''s nuclei" phrase; same footer pattern
+    as A1 for this well'
+- text: 'B1 cell 0: xy, xz and yz at the slices of maximal area'
+  source: 'director "Histone marks analysis with Cellpose" 2026-12-16: FF approved the 2-slide grid ("looks good"), title "A1 cell 0: xy at the slice of maximal area" in FF''s words; side-view and single-mark
+    titles in the director''s wording from FF''s ("FF has seen them"); labels as in the approved cell 0 sample'
+- text: 'B1 cell 1: xy, xz and yz at the slices of maximal area'
+  source: 'director "Histone marks analysis with Cellpose" 2026-12-16: FF approved the 2-slide grid ("looks good"), title "A1 cell 0: xy at the slice of maximal area" in FF''s words; side-view and single-mark
+    titles in the director''s wording from FF''s ("FF has seen them"); labels as in the approved cell 0 sample'
+- text: 'B1 cell 2: xy, xz and yz at the slices of maximal area'
+  source: 'director "Histone marks analysis with Cellpose" 2026-12-16: FF approved the 2-slide grid ("looks good"), title "A1 cell 0: xy at the slice of maximal area" in FF''s words; side-view and single-mark
+    titles in the director''s wording from FF''s ("FF has seen them"); labels as in the approved cell 0 sample'
+- text: 'B1 cell 3: xy, xz and yz at the slices of maximal area'
+  source: 'director "Histone marks analysis with Cellpose" 2026-12-16: FF approved the 2-slide grid ("looks good"), title "A1 cell 0: xy at the slice of maximal area" in FF''s words; side-view and single-mark
+    titles in the director''s wording from FF''s ("FF has seen them"); labels as in the approved cell 0 sample'
+- text: 'B1 cell 4: xy, xz and yz at the slices of maximal area'
+  source: 'director "Histone marks analysis with Cellpose" 2026-12-16: FF approved the 2-slide grid ("looks good"), title "A1 cell 0: xy at the slice of maximal area" in FF''s words; side-view and single-mark
+    titles in the director''s wording from FF''s ("FF has seen them"); labels as in the approved cell 0 sample'
+- text: 'B1 cell 5: xy, xz and yz at the slices of maximal area'
+  source: 'director "Histone marks analysis with Cellpose" 2026-12-16: FF approved the 2-slide grid ("looks good"), title "A1 cell 0: xy at the slice of maximal area" in FF''s words; side-view and single-mark
+    titles in the director''s wording from FF''s ("FF has seen them"); labels as in the approved cell 0 sample'
+- text: 'B1 cell 6: xy, xz and yz at the slices of maximal area'
+  source: 'director "Histone marks analysis with Cellpose" 2026-12-16: FF approved the 2-slide grid ("looks good"), title "A1 cell 0: xy at the slice of maximal area" in FF''s words; side-view and single-mark
+    titles in the director''s wording from FF''s ("FF has seen them"); labels as in the approved cell 0 sample'
+- text: 'B1 cell 7: xy, xz and yz at the slices of maximal area'
+  source: 'director "Histone marks analysis with Cellpose" 2026-12-16: FF approved the 2-slide grid ("looks good"), title "A1 cell 0: xy at the slice of maximal area" in FF''s words; side-view and single-mark
+    titles in the director''s wording from FF''s ("FF has seen them"); labels as in the approved cell 0 sample'
+- text: 'B1 cell 8: xy, xz and yz at the slices of maximal area'
+  source: 'director "Histone marks analysis with Cellpose" 2026-12-16: FF approved the 2-slide grid ("looks good"), title "A1 cell 0: xy at the slice of maximal area" in FF''s words; side-view and single-mark
+    titles in the director''s wording from FF''s ("FF has seen them"); labels as in the approved cell 0 sample'
+- text: 'B1 cell 9: xy, xz and yz at the slices of maximal area'
+  source: 'director "Histone marks analysis with Cellpose" 2026-12-16: FF approved the 2-slide grid ("looks good"), title "A1 cell 0: xy at the slice of maximal area" in FF''s words; side-view and single-mark
+    titles in the director''s wording from FF''s ("FF has seen them"); labels as in the approved cell 0 sample'
+- text: 'B1 cell 10: xy, xz and yz at the slices of maximal area'
+  source: 'director "Histone marks analysis with Cellpose" 2026-12-16: FF approved the 2-slide grid ("looks good"), title "A1 cell 0: xy at the slice of maximal area" in FF''s words; side-view and single-mark
+    titles in the director''s wording from FF''s ("FF has seen them"); labels as in the approved cell 0 sample'
+- text: 'B1 cell 11: xy, xz and yz at the slices of maximal area'
+  source: 'director "Histone marks analysis with Cellpose" 2026-12-16: FF approved the 2-slide grid ("looks good"), title "A1 cell 0: xy at the slice of maximal area" in FF''s words; side-view and single-mark
+    titles in the director''s wording from FF''s ("FF has seen them"); labels as in the approved cell 0 sample'
+- text: 'B1 cell 12: xy, xz and yz at the slices of maximal area'
+  source: 'director "Histone marks analysis with Cellpose" 2026-12-16: FF approved the 2-slide grid ("looks good"), title "A1 cell 0: xy at the slice of maximal area" in FF''s words; side-view and single-mark
+    titles in the director''s wording from FF''s ("FF has seen them"); labels as in the approved cell 0 sample'
+- text: 'B1 cell 13: xy, xz and yz at the slices of maximal area'
+  source: 'director "Histone marks analysis with Cellpose" 2026-12-16: FF approved the 2-slide grid ("looks good"), title "A1 cell 0: xy at the slice of maximal area" in FF''s words; side-view and single-mark
+    titles in the director''s wording from FF''s ("FF has seen them"); labels as in the approved cell 0 sample'
+- text: Before
+  source: 'director "Histone marks analysis with Cellpose" 2026-12-16: FF approved the 2-slide grid ("looks good"), title "A1 cell 0: xy at the slice of maximal area" in FF''s words; side-view and single-mark
+    titles in the director''s wording from FF''s ("FF has seen them"); labels as in the approved cell 0 sample'
+- text: After
+  source: 'director "Histone marks analysis with Cellpose" 2026-12-16: FF approved the 2-slide grid ("looks good"), title "A1 cell 0: xy at the slice of maximal area" in FF''s words; side-view and single-mark
+    titles in the director''s wording from FF''s ("FF has seen them"); labels as in the approved cell 0 sample'
+- text: 5 μm
+  source: 'director "Histone marks analysis with Cellpose" 2026-12-16: FF approved the 2-slide grid ("looks good"), title "A1 cell 0: xy at the slice of maximal area" in FF''s words; side-view and single-mark
+    titles in the director''s wording from FF''s ("FF has seen them"); labels as in the approved cell 0 sample'
+- text: H3K27ac / Hoechst
+  source: 'director "Histone marks analysis with Cellpose" 2026-12-16: FF approved the 2-slide grid ("looks good"), title "A1 cell 0: xy at the slice of maximal area" in FF''s words; side-view and single-mark
+    titles in the director''s wording from FF''s ("FF has seen them"); labels as in the approved cell 0 sample'
+- text: xy
+  source: 'director "Histone marks analysis with Cellpose" 2026-12-16: FF approved the 2-slide grid ("looks good"), title "A1 cell 0: xy at the slice of maximal area" in FF''s words; side-view and single-mark
+    titles in the director''s wording from FF''s ("FF has seen them"); labels as in the approved cell 0 sample'
+- text: xz
+  source: 'director "Histone marks analysis with Cellpose" 2026-12-16: FF approved the 2-slide grid ("looks good"), title "A1 cell 0: xy at the slice of maximal area" in FF''s words; side-view and single-mark
+    titles in the director''s wording from FF''s ("FF has seen them"); labels as in the approved cell 0 sample'
+- text: yz
+  source: 'director "Histone marks analysis with Cellpose" 2026-12-16: FF approved the 2-slide grid ("looks good"), title "A1 cell 0: xy at the slice of maximal area" in FF''s words; side-view and single-mark
+    titles in the director''s wording from FF''s ("FF has seen them"); labels as in the approved cell 0 sample'
+title_prefixes:
+- text: B1 FOV 1 cell 0, H3K27ac vs Hoechst
+  source: 'FF 2026-12-15 via director "Histone marks analysis with Cellpose": "patterns fine one profile per slide" (patterns with well and mark swapped in, director 2026-12-15)'
+- text: B1 FOV 1 cell 1, H3K27ac vs Hoechst
+  source: 'FF 2026-12-15 via director "Histone marks analysis with Cellpose": "patterns fine one profile per slide" (patterns with well and mark swapped in, director 2026-12-15)'
+- text: B1 FOV 2 cell 2, H3K27ac vs Hoechst
+  source: 'FF 2026-12-15 via director "Histone marks analysis with Cellpose": "patterns fine one profile per slide" (patterns with well and mark swapped in, director 2026-12-15)'
+- text: B1 FOV 2 cell 3, H3K27ac vs Hoechst
+  source: 'FF 2026-12-15 via director "Histone marks analysis with Cellpose": "patterns fine one profile per slide" (patterns with well and mark swapped in, director 2026-12-15)'
+- text: B1 FOV 2 cell 4, H3K27ac vs Hoechst
+  source: 'FF 2026-12-15 via director "Histone marks analysis with Cellpose": "patterns fine one profile per slide" (patterns with well and mark swapped in, director 2026-12-15)'
+- text: B1 FOV 2 cell 5, H3K27ac vs Hoechst
+  source: 'FF 2026-12-15 via director "Histone marks analysis with Cellpose": "patterns fine one profile per slide" (patterns with well and mark swapped in, director 2026-12-15)'
+- text: B1 FOV 2 cell 6, H3K27ac vs Hoechst
+  source: 'FF 2026-12-15 via director "Histone marks analysis with Cellpose": "patterns fine one profile per slide" (patterns with well and mark swapped in, director 2026-12-15)'
+- text: B1 FOV 3 cell 7, H3K27ac vs Hoechst
+  source: 'FF 2026-12-15 via director "Histone marks analysis with Cellpose": "patterns fine one profile per slide" (patterns with well and mark swapped in, director 2026-12-15)'
+- text: B1 FOV 3 cell 8, H3K27ac vs Hoechst
+  source: 'FF 2026-12-15 via director "Histone marks analysis with Cellpose": "patterns fine one profile per slide" (patterns with well and mark swapped in, director 2026-12-15)'
+- text: B1 FOV 3 cell 9, H3K27ac vs Hoechst
+  source: 'FF 2026-12-15 via director "Histone marks analysis with Cellpose": "patterns fine one profile per slide" (patterns with well and mark swapped in, director 2026-12-15)'
+- text: B1 FOV 4 cell 10, H3K27ac vs Hoechst
+  source: 'FF 2026-12-15 via director "Histone marks analysis with Cellpose": "patterns fine one profile per slide" (patterns with well and mark swapped in, director 2026-12-15)'
+- text: B1 FOV 4 cell 11, H3K27ac vs Hoechst
+  source: 'FF 2026-12-15 via director "Histone marks analysis with Cellpose": "patterns fine one profile per slide" (patterns with well and mark swapped in, director 2026-12-15)'
+- text: B1 FOV 4 cell 12, H3K27ac vs Hoechst
+  source: 'FF 2026-12-15 via director "Histone marks analysis with Cellpose": "patterns fine one profile per slide" (patterns with well and mark swapped in, director 2026-12-15)'
+- text: B1 FOV 4 cell 13, H3K27ac vs Hoechst
+  source: 'FF 2026-12-15 via director "Histone marks analysis with Cellpose": "patterns fine one profile per slide" (patterns with well and mark swapped in, director 2026-12-15)'
+title_labels:
+- text: xy before and after
+  source: 'FF 2026-12-15 via director "Histone marks analysis with Cellpose": "patterns fine one profile per slide" (patterns with well and mark swapped in, director 2026-12-15)'
+- text: xz before and after
+  source: 'director "Histone marks analysis with Cellpose" 2026-12-15: "Split xz and yz onto separate slides"; the approved "xz and yz before and after" with one view name removed (FF told by the director)'
+- text: yz before and after
+  source: 'director "Histone marks analysis with Cellpose" 2026-12-15: "Split xz and yz onto separate slides"; the approved "xz and yz before and after" with one view name removed (FF told by the director)'

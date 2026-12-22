@@ -1,0 +1,46 @@
+# FF's decision page: how the 12/14/2026 montage sheets sit on the slide, and their cell numbers
+# (decision_page/README.md). Option slides: today's Nup153 montage deck (Now), its --one-scale example deck
+# (build_h3k27me3_10292026_montage_decks.py), and the relabeled GaA1 slides kept 2026-12-19
+# (deck_png_20261219/option_relabeled_sheets_Nup153_GaA1, measurements.txt).
+# Wording: the director's OK 2026-12-19 ("EGFP-Centrin2 Jurkat nocodazole montage slides"), two decisions; not FF's.
+title: "Montage sheet placement"
+heading: "Montage sheet placement, December 14, 2026 decks"
+lead: "Two choices for the montage sheets decks. Each column shows the full slides; Now is the Nup153 deck as built."
+all_heading: "All slides"
+all_lead: "Nup153 montage sheets deck as built, 21 slides."
+collection: decisions
+slide_collection: slides
+applied: Centrin2_noco_cilio_20261214_placement_decision_applied.yaml
+db_export: "L:/FF/Nucleus_centrosome/12142026_egfpCentrin2jurkats_nocoAndCilio_aCD3_7and12min_p561LP45_abAndCentrin488LP45_h405LP40_/deck_png_20261219/decision_page_sheet_placement/db_export"
+page_data: "L:/FF/Nucleus_centrosome/12142026_egfpCentrin2jurkats_nocoAndCilio_aCD3_7and12min_p561LP45_abAndCentrin488LP45_h405LP40_/deck_png_20261219/decision_page_sheet_placement/page/page_data.json"
+first_build: true
+png_width: 1100
+items:
+  - code: "place"
+    title: "How montage sheets sit on the slide"
+    source: "director 2026-12-19"
+    about:
+      - "Now each sheet is fit to the slide on its own, as in October's decks; a sheet with fewer rows is shown larger."
+      - "Slides 7 and 17: CD3 Noco 10 μM 7 min, cells 34–42, the 2-row sheet."
+      - "One scale per view also changes slides 9, 11, 12–16, 18, 19 and 21: every sheet of a view is placed at that view's smallest scale."
+    keep_label: "As October places sheets"
+    options:
+      - choice: "onescale"
+        button: "One scale per view"
+        label: "One scale per view"
+  - code: "numbers"
+    title: "Cell numbers on montage sheets"
+    source: "director 2026-12-19"
+    about:
+      - "Cell numbers inside the tiles are too small to read (pipeline montage rendering)."
+      - "Slides 4 and 14: CD3 DMSO 7 min, cells 32–44."
+    keep_label: "Pipeline sheets as they are"
+    options:
+      - choice: "relabeled"
+        button: "Relabeled sheets as built"
+        label: "Relabeled sheets as built"
+      - choice: "nogrow"
+        button: "Numbers drawn without growing the sheet"
+        label: "Numbers drawn without growing the sheet"
+        request: "Montage rendering"
+        not_rendered: "Not rendered."

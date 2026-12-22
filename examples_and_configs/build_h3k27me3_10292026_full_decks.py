@@ -10,7 +10,7 @@ rebuild a source deck, then rerun this. Per-cell mesh rows and side views stay i
 decks, as on 10/26. The source decks are not changed.
 
 Usage (base miniforge python):
-    python examples_and_configs/build_h3k27me3_10292026_full_decks.py [noco|cilio|all] [--with-results]
+    python examples_and_configs/build_h3k27me3_10292026_full_decks.py [noco|cilio|all|<12/14 marker>|dec14] [--with-results]
 """
 
 import io
@@ -23,7 +23,7 @@ from pptx.enum.shapes import MSO_SHAPE_TYPE
 from pptx.util import Inches
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_h3k27me3_10292026_compare_decks import EXPS, OUT_ROOT, m  # noqa: E402
+from build_h3k27me3_10292026_compare_decks import OUT_ROOT, m, set_names, settings  # noqa: E402
 from build_h3k27me3_10292026_mesh_decks import OUT as MESH_OUT  # noqa: E402
 
 RESULTS = {"noco": f"{OUT_ROOT}/Noco/H3K27me3_20261029/Effects of Noco, H3K27me3, 10292026.pptx",
@@ -33,6 +33,7 @@ OUT = {"noco": f"{OUT_ROOT}/Noco/H3K27me3_20261029/Noco, Jurkats, H3K27me3, 2026
 MONTAGES = {"noco": f"{OUT_ROOT}/Noco/H3K27me3_20261029/Noco, Jurkats, H3K27me3, montages, 20261029.pptx",
             "cilio": f"{OUT_ROOT}/CilioD/H3K27me3_20261029/CilioD, Jurkats, H3K27me3, montages, 20261029.pptx"}
 TITLE_SLIDES = 1                         # slides kept ahead of the montages: both results decks have one
+# 12/14 markers: paths from settings(name)["outs"]; no mesh section (Blender renders come later, FF 2026-12-18).
 ROWS_MARK = "mesh views"                 # per-cell mesh slides, left out
 
 
@@ -66,23 +67,40 @@ def montage_order(compare, meshes) -> list:
     return compare + [s for s in meshes if ROWS_MARK not in title_of(s)]
 
 
-def build(name: str, with_results: bool) -> int:
-    out = Path((OUT if with_results else MONTAGES)[name])
+def paths(name: str) -> tuple:
+    """(results deck, review deck, montages-only deck, mesh deck or None) of a set."""
+    if name in OUT:
+        return RESULTS[name], OUT[name], MONTAGES[name], MESH_OUT[name]
+    outs = settings(name)["outs"]
+    return outs["results"], outs["review"], outs["montages"], None
+
+
+def build(name: str, with_results: bool, side_views: bool = False) -> int:
+    """side_views (12/14 only): the review deck is the compare deck then the side-view deck, no results
+    (montage session 2026-12-19: results, actin QC and thick lines held), saved under the review name."""
+    results, review, montages, mesh = paths(name)
+    out = Path(review if with_results or side_views else montages)
     lock = out.parent / f"~${out.name}"
     if lock.exists():
         print(f"[full {name}] {out.name} is open in PowerPoint: not built")
         return 0
     if with_results:
-        prs = Presentation(RESULTS[name])
+        prs = Presentation(results)
     else:
         prs = Presentation()
         prs.slide_width, prs.slide_height = Inches(m.SLIDE_W), Inches(m.SLIDE_H)
     n_results = len(prs.slides)
-    compare = list(Presentation(EXPS[name]["out"]).slides)
-    if Path(MESH_OUT[name]).exists():
-        meshes = list(Presentation(MESH_OUT[name]).slides)
+    compare = list(Presentation(settings(name)["out"]).slides)
+    if side_views:
+        meshes = list(Presentation(settings(name)["outs"]["side_views"]).slides)
+        print(f"[full {name}] side-view section: {len(meshes)} slides")
+    elif mesh is None:
+        print(f"[full {name}] no mesh section")
+        meshes = []
+    elif Path(mesh).exists():
+        meshes = list(Presentation(mesh).slides)
     else:                       # CilioD renders land last; rerun then
-        print(f"[full {name}] no mesh deck yet: {MESH_OUT[name]}")
+        print(f"[full {name}] no mesh deck yet: {mesh}")
         meshes = []
     added = montage_order(compare, meshes)
     for slide in added:
@@ -100,11 +118,18 @@ def build(name: str, with_results: bool) -> int:
     prs.save(str(out))
     print(f"[{name}] {len(prs.slides)} slides: {k} title, {len(added)} montage and mesh, "
           f"{n_results - k} results -> {out}")
+    if with_results and name not in OUT:     # 12/14: slide 1 notes cleared, title checked (FF: "clear speaker notes")
+        import build_h3k27me3_10292026_montage_decks as mont
+        import make_dec14_results_configs as gen
+        mont.finish_title_slide(str(out), gen.title_of(name))
     return len(prs.slides)
 
 
 if __name__ == "__main__":
-    args = [a for a in sys.argv[1:] if a != "--with-results"]
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
     which = args[0] if args else "all"
-    names = list(OUT) if which == "all" else [which]
-    sys.exit(0 if all(build(n, "--with-results" in sys.argv) for n in names) else 1)
+    names = list(OUT) if which == "all" else set_names(which)
+    side = "--with-side-views" in sys.argv
+    if side and ("--with-results" in sys.argv or any(n in OUT for n in names)):
+        sys.exit("--with-side-views is for 12/14 markers, without --with-results")
+    sys.exit(0 if all(build(n, "--with-results" in sys.argv, side) for n in names) else 1)

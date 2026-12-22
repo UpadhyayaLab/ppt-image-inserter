@@ -14,8 +14,10 @@ calls build(); the methods slides they share are in pipeline_text.py. One slide 
             half-width box (a lone image centered), each with "labels": [[line, ...], ...] centered under it
             (LABEL_PT); the image boxes start below the title ("figure_top", default TITLE_BOTTOM)
      "grid"  "figures": [path, ...] with "positions": [box, ...] (inches; each image fills its box, so a box with
-            the image's aspect places it exactly) and "labels": [(text, box), ...] at "label_pt", one line each
-     "text"  no figure: title and bullets; "bullet_h" sets the band's height}
+            the image's aspect places it exactly) and "labels": [(text, box), ...] at "label_pt", one line each     "text"  no figure: title and bullets; "bullet_h" sets the band's height
+     "table" no figure: "table": [header row, row, ...] (strings) in "table_box" (inches, optional "col_widths") at
+            "table_pt"; bullets from "bullet_top" (lint and the approved-text check do not read table cells)}
+    "footnote" may be one line or a list of lines (one paragraph each).
     Optional "bullet_gap_pt": space after each bullet instead of add_bullets' 16 pt.
     Optional on "top": "bullet_pt" (bullet size, or one size per bullet; default 28), "bullet_h" (band height, default BULLET_H) and
     "figure_top" (top of the figure box, default the band's default bottom; without bullets, default TITLE_BOTTOM); a taller band may reach over white
@@ -106,7 +108,9 @@ def pipeline_lines(groups):
 
 
 def footnote_lines(text):
-    return text_lines(text, SLIDE_W - 2 * MARGIN - 0.2, FOOT_PT, italic=True)
+    """Estimated line count of a footnote (one line or a list of lines)."""
+    return sum(text_lines(t, SLIDE_W - 2 * MARGIN - 0.2, FOOT_PT, italic=True)
+               for t in ([text] if isinstance(text, str) else text))
 
 
 def figure_box(spec):
@@ -170,7 +174,7 @@ def add_labels(slide, spec):
 
 
 def add_grid_labels(slide, labels, size_pt):
-    """One plain line per (text, box), left-aligned, no insets, bottom-anchored in its box."""
+    """One plain line per (text, box), left-aligned (centered if box["center"]), no insets, bottom-anchored."""
     for text, box in labels:
         tb = slide.shapes.add_textbox(Inches(box["left"]), Inches(box["top"]), Inches(box["width"]),
                                       Inches(box["height"]))
@@ -178,22 +182,49 @@ def add_grid_labels(slide, labels, size_pt):
         tf.word_wrap = False
         tf.vertical_anchor = MSO_ANCHOR.BOTTOM
         tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+        if box.get("center"):
+            tf.paragraphs[0].alignment = PP_ALIGN.CENTER
         r = tf.paragraphs[0].add_run()
         r.text = text
         r.font.size = Pt(size_pt)
+        if box.get("bold"):
+            r.font.bold = True
+        if box.get("rotate"):     # degrees clockwise about the box center; 270 reads bottom to top
+            tb.rotation = box["rotate"]
 
 
 def add_footnote(slide, text):
-    """One italic 18 pt paragraph, no bullet, bottom-anchored in the band above the slide's bottom margin."""
+    """Italic 18 pt, no bullet, bottom-anchored in the band above the slide's bottom margin; text is one line or a
+    list of lines (one paragraph each)."""
     tb = slide.shapes.add_textbox(Inches(MARGIN), Inches(FOOT_TOP), Inches(SLIDE_W - 2 * MARGIN), Inches(FOOT_H))
     tf = tb.text_frame
     tf.word_wrap = True
     tf.vertical_anchor = MSO_ANCHOR.BOTTOM
-    p = tf.paragraphs[0]
-    p.alignment = PP_ALIGN.LEFT
-    r = p.add_run()
-    r.text = text
-    r.font.size, r.font.italic = Pt(FOOT_PT), True
+    for i, line in enumerate([text] if isinstance(text, str) else text):
+        p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
+        p.alignment = PP_ALIGN.LEFT
+        r = p.add_run()
+        r.text = line
+        r.font.size, r.font.italic = Pt(FOOT_PT), True
+
+
+def add_table(slide, rows, box, size_pt):
+    """A plain table: rows[0] is the header (bold), every cell size_pt, centered, the first column left-aligned."""
+    shape = slide.shapes.add_table(len(rows), len(rows[0]), Inches(box["left"]), Inches(box["top"]),
+                                   Inches(box["width"]), Inches(box["height"]))
+    table = shape.table
+    for col, w in zip(table.columns, box.get("col_widths", [])):
+        col.width = Inches(w)
+    for i, row in enumerate(rows):
+        for j, text in enumerate(row):
+            cell = table.cell(i, j)
+            cell.vertical_anchor = MSO_ANCHOR.MIDDLE
+            p = cell.text_frame.paragraphs[0]
+            p.alignment = PP_ALIGN.LEFT if j == 0 else PP_ALIGN.CENTER
+            r = p.add_run()
+            r.text = text
+            r.font.size, r.font.bold = Pt(size_pt), i == 0
+    return shape
 
 
 def source_box_height(sources):
@@ -314,7 +345,7 @@ def build(slides, title_slide_text, subtitle, out_pptx, approved_sources, export
                 "positions": pair_boxes(s) if s["layout"] == "pair" else s["positions"], "title": s["title"]}
                if s["layout"] in ("pair", "grid") else
                {"images": [str(s["figure"]).replace("\\", "/")], "positions": [figure_box(s)], "title": s["title"]}
-               for s in slides if s["layout"] not in ("pipeline", "copy", "text")]
+               for s in slides if s["layout"] not in ("pipeline", "copy", "text", "table")]
     config = {
         "presentation": TEMPLATE, "output_path": str(out_pptx).replace("\\", "/"),
         "backup_dir": str(Path(out_pptx).parent / "backups").replace("\\", "/"),   # beside the deck, not the template
@@ -344,7 +375,7 @@ def build(slides, title_slide_text, subtitle, out_pptx, approved_sources, export
     if title_slide_text:
         set_subtitle(prs, subtitle)
     for k, s in enumerate(slides, start=1):   # slide 0 is the title slide; text slides go in at their place
-        if s["layout"] in ("pipeline", "text"):
+        if s["layout"] in ("pipeline", "text", "table"):
             add_text_slide(prs, k, s["title"])
         elif s["layout"] == "copy":
             src = Presentation(s["source"])   # read only, never saved
@@ -361,6 +392,8 @@ def build(slides, title_slide_text, subtitle, out_pptx, approved_sources, export
             add_labels(slide, s)
         if s["layout"] == "grid":
             add_grid_labels(slide, s["labels"], s["label_pt"])
+        if s["layout"] == "table":
+            add_table(slide, s["table"], s["table_box"], s["table_pt"])
         items = [(b, 0) for b in s.get("bullets", [])]
         if items and s["layout"] == "below":
             box = figure_box(s)
@@ -369,8 +402,8 @@ def build(slides, title_slide_text, subtitle, out_pptx, approved_sources, export
         elif items:
             sizes = s.get("bullet_pt", BULLET_PT)
             sizes = sizes if isinstance(sizes, list) else [sizes] * len(items)
-            tb = add_bullets(slide, items, 0.5, BULLET_TOP, SLIDE_W - 0.5 - MARGIN, s.get("bullet_h", BULLET_H),
-                             size=sizes[0])
+            tb = add_bullets(slide, items, 0.5, s.get("bullet_top", BULLET_TOP), SLIDE_W - 0.5 - MARGIN,
+                             s.get("bullet_h", BULLET_H), size=sizes[0])
             for para, size in zip(tb.text_frame.paragraphs, sizes):
                 para.runs[0].font.size = Pt(size)
         if items and s.get("bullet_gap_pt") is not None:   # space after each bullet (add_bullets: 16 pt)

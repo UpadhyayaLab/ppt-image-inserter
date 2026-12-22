@@ -1,0 +1,24 @@
+# One sample violin slide for the naive CTL histone-mark findings (FF 2026-12-10, relayed by "PPT: nuclear
+# mechanosensation PCA analysis": "pls also add violins. let's discuss what to show..."; "all experiments. show me one
+# sample slide"). H3K27me3 level in dense DNA, the three H3K27me3 experiments side by side (not pooled), figure used
+# as rendered. Same title and "Metric, per nucleus" footer as the findings deck's slide, without the median sentence
+# (the violins show the nuclei); "Each point is one nucleus." is the director's wording 2026-12-10, for FF's approval. Built from the findings template's picture slide only; the findings deck is untouched.
+# The figure spans the slide width (0.15 in margins) under the title ink (ends 0.47 in); height = width x 573/1710.
+presentation: "K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/naive_histone_mark_findings/naive_histone_mark_findings_template.pptx"
+output_path: "K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/naive_histone_violin_sample/naive_histone_violin_sample.pptx"
+template_slide: 2
+preserve_slides: [2]
+remove_template_slide: true
+base_dir: "K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/cross_experiment_naive"
+auto_position: false
+position: {left: 0.15, top: 0.55, width: 13.03, height: 4.366}
+add_label: false
+title_size: 32
+approved_text: "naive_histone_violin_sample_approved_text.yaml"
+approved_text_normalize: true
+
+images:
+  - path: nucleus_morphology_naive_0129_0219_0318/mark_noint/violin_marks/grid_mark_3d_dna_dense_reg_rel_level.png
+    title: "H3K27me3 level in dense DNA"
+    caption: "Metric, per nucleus: H3K27me3 MFI in the 5% of the nucleus with the brightest Hoechst signal, divided by the H3K27me3 MFI of the whole nucleus (3D). Each point is one nucleus."
+    caption_size: 24   # FF 2026-12-10: "text at bottom is too small" (18 pt was not a visible change)

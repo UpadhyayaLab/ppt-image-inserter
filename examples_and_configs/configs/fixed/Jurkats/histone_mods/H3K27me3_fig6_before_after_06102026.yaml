@@ -1,0 +1,62 @@
+# H3K27me3 Fig 6 metrics before vs after the channel alignment, wells A1 and A2 (FF 2026-12-16:
+# "they need to be put into a ppt then"; profiles "Re-render per well"; "leave out dates"), via director
+# "Histone marks analysis with Cellpose". Existing MATLAB panels only: per-well E PNGs, one-well profile PNGs
+# (tests/fig6_metrics_before_after/profiles_one_well_H3K27me3), two-well violins with separate violins per well.
+# n from the compile's cell_counts_waterfall.csv.
+# Build: python examples_and_configs/insert_channel_misalignment_slides.py --config <this file> --export <EXP>/tests/deck_png_H3K27me3_fig6_before_after_20261216
+kind: image_deck
+output: K:/FF/PPT/PPT_autogeneration/Jurkat_H3K27_channel_alignment/Jurkat_H3K27me3_summary_metrics_before_after.pptx
+approved_text: H3K27me3_fig6_before_after_06102026_approved_text.yaml
+title_size: 32
+n_check:
+  csv: L:/FF/Nucleus_H3K27me3/06102026_jurkatsCD3plus_onPLL_testingAntibodiesH3K27me3H3K27ac_/results_compilation/Jurkats_H3K27_AbTest_H3K27me3_before_after_20261215/cell_counts_waterfall.csv
+slides:
+  - title: "A1 H3K27me3: invagination / periphery ratio (0.25 μm)"
+    labels: [H3K27me3, DNA]
+    note: "n = 10"
+    n_wells: [A1]
+    images:
+      - L:/FF/Nucleus_H3K27me3/06102026_jurkatsCD3plus_onPLL_testingAntibodiesH3K27me3H3K27ac_/results_compilation/Jurkats_H3K27_AbTest_H3K27me3_before_after_20261215/individual_plots/A1_before_after/H3K27me3_deepest_region_periph_ratio_025um.png
+      - L:/FF/Nucleus_H3K27me3/06102026_jurkatsCD3plus_onPLL_testingAntibodiesH3K27me3H3K27ac_/results_compilation/Jurkats_H3K27_AbTest_H3K27me3_before_after_20261215/individual_plots/A1_before_after/deepest_region_periph_ratio_025um.png
+  - title: "A2 H3K27me3: invagination / periphery ratio (0.25 μm)"
+    labels: [H3K27me3, DNA]
+    note: "n = 12"
+    n_wells: [A2]
+    images:
+      - L:/FF/Nucleus_H3K27me3/06102026_jurkatsCD3plus_onPLL_testingAntibodiesH3K27me3H3K27ac_/results_compilation/Jurkats_H3K27_AbTest_H3K27me3_before_after_20261215/individual_plots/A2_before_after/H3K27me3_deepest_region_periph_ratio_025um.png
+      - L:/FF/Nucleus_H3K27me3/06102026_jurkatsCD3plus_onPLL_testingAntibodiesH3K27me3H3K27ac_/results_compilation/Jurkats_H3K27_AbTest_H3K27me3_before_after_20261215/individual_plots/A2_before_after/deepest_region_periph_ratio_025um.png
+  - title: "A1 H3K27me3: density vs distance into the invagination"
+    note: "n = 10"
+    n_wells: [A1]
+    images:
+      - L:/FF/Nucleus_H3K27me3/06102026_jurkatsCD3plus_onPLL_testingAntibodiesH3K27me3H3K27ac_/tests/fig6_metrics_before_after/profiles_one_well_H3K27me3/H3K27me3_x_DNA_geomdens_hulldist_inperinuc025_CHANPANEL_line_A1.png
+  - title: "A2 H3K27me3: density vs distance into the invagination"
+    note: "n = 12"
+    n_wells: [A2]
+    images:
+      - L:/FF/Nucleus_H3K27me3/06102026_jurkatsCD3plus_onPLL_testingAntibodiesH3K27me3H3K27ac_/tests/fig6_metrics_before_after/profiles_one_well_H3K27me3/H3K27me3_x_DNA_geomdens_hulldist_inperinuc025_CHANPANEL_line_A2.png
+  - title: "H3K27me3: density vs distance into the invagination"
+    note: "A1 n = 10, A2 n = 12"
+    n_wells: [A1, A2]
+    images:
+      - L:/FF/Nucleus_H3K27me3/06102026_jurkatsCD3plus_onPLL_testingAntibodiesH3K27me3H3K27ac_/results_compilation/Jurkats_H3K27_AbTest_H3K27me3_before_after_20261215/geom_density/enrichment/H3K27me3_x_DNA_hulldist_gt0.5um_CHANPANEL.png
+  - title: "H3K27me3: correlation with hull distance"
+    note: "A1 n = 10, A2 n = 12"
+    n_wells: [A1, A2]
+    images:
+      - L:/FF/Nucleus_H3K27me3/06102026_jurkatsCD3plus_onPLL_testingAntibodiesH3K27me3H3K27ac_/results_compilation/Jurkats_H3K27_AbTest_H3K27me3_before_after_20261215/geom_density/enrichment/H3K27me3_x_DNA_corr_hulldist_CHANPANEL.png
+  - title: "A1 H3K27me3: density vs min curvature"
+    note: "n = 10"
+    n_wells: [A1]
+    images:
+      - L:/FF/Nucleus_H3K27me3/06102026_jurkatsCD3plus_onPLL_testingAntibodiesH3K27me3H3K27ac_/tests/fig6_metrics_before_after/profiles_one_well_H3K27me3/H3K27me3_x_DNA_geomdens_mincurv_inperinuc025_CHANPANEL_line_A1.png
+  - title: "A2 H3K27me3: density vs min curvature"
+    note: "n = 12"
+    n_wells: [A2]
+    images:
+      - L:/FF/Nucleus_H3K27me3/06102026_jurkatsCD3plus_onPLL_testingAntibodiesH3K27me3H3K27ac_/tests/fig6_metrics_before_after/profiles_one_well_H3K27me3/H3K27me3_x_DNA_geomdens_mincurv_inperinuc025_CHANPANEL_line_A2.png
+  - title: "H3K27me3: density vs min curvature"
+    note: "A1 n = 10, A2 n = 12"
+    n_wells: [A1, A2]
+    images:
+      - L:/FF/Nucleus_H3K27me3/06102026_jurkatsCD3plus_onPLL_testingAntibodiesH3K27me3H3K27ac_/results_compilation/Jurkats_H3K27_AbTest_H3K27me3_before_after_20261215/geom_density/enrichment/H3K27me3_x_DNA_mincurv_lt0_CHANPANEL.png

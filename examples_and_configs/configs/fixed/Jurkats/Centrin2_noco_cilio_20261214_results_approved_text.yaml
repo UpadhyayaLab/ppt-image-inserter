@@ -1,0 +1,332 @@
+# Approved slide text for one deck (ppt_image_inserter.approved_text). The build fails on any slide line not
+# listed here. Add a line ONLY with its source: FF's approval (date and his words), a code-checked definitions entry,
+# or "settled before <date>, not re-checked" (seeded from a finished deck). Never wording an agent wrote itself.
+exact:
+- text: Effects of Noco, H3K27me3, October 29, 2026
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: H3K27me3 at deepest invagination near centrosome
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Deepest region restricted to the Cent.-Prox. Reg.
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: DNA at deepest invagination near centrosome
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: H3K27me3 / DNA in Cent.-Prox. Reg.
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Invag. Depth in Cent.-Prox. Reg.
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: H3K27me3 and DNA vs distance from the Region Nadir
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Means ± SEM per bin; no test on this plot
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: H3K27me3 and DNA vs Centrosome Projection distance
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: H3K27me3 and DNA around the Region Nadir, 10% region
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: 1 = the cell's surface average
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: H3K27me3 and DNA around the Region Nadir, 25% region
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: H3K27me3 and DNA around the Region Nadir, 50% region
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: H3K27me3 and DNA around the Centrosome Projection, 10% region, vs Invag. Depth
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Across cells; Spearman, unadjusted
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: H3K27me3 / DNA around the Region Nadir, 10% region
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Cell counts per QC filter
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Centrosome-synapse distance
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Fraction polarized (< 2 μm)
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Nucleus-centrosome closest distance
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Nucleus-centrosome closest distance, signed
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Below 0 = centrosome inside the nucleus mask
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Centrosome more than 1 μm outside the nuclear hull
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Invagination depth near centrosome
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Centrosomal Invagination Index (global)
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Region Orientation (near centrosome)
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: 'Mean Hull Surf. Dist.: Near / Away'
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Min curvature near vs away from centrosome
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Mean curvature near vs away from centrosome
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Depth near centrosome vs centrosome-synapse distance
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Depth over the whole nucleus vs centrosome-synapse distance
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Partial cells left out
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Depth near centrosome vs nuclear height
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Depth near centrosome vs cell spread area
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Deepest invagination volume
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: 'Deepest invag: frac of convex hull volume'
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: H3K27me3 MFI
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: H3K27me3 levels near deepest invagination
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: DNA levels near deepest invagination
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Density vs hull-boundary distance
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Per-cell correlation vs hull distance
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Within 0.25 μm of the nuclear surface · Partial cells left out
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Density vs min curvature
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Nuclear aspect ratio
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Nuclear solidity
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Nuclear volume
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Nuclear surface area
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Synapse Area
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Actin MFI at synapse
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Actin inner/outer synapse ratio
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Density vs mean curvature
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Enrichment in deep invaginations (hull distance > 0.5 μm)
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Enrichment in deep invaginations (hull distance > 1.0 μm)
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Enrichment on concave surface (min curv < 0)
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Enrichment on strongly concave surface (min curv < −0.25)
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Enrichment on concave surface (mean curv < 0)
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Per-cell correlation vs min curvature
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Per-cell correlation vs mean curvature
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Hull distance near vs away from centrosome
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: H3K27me3 · Within 0.25 μm of the nuclear surface · Proximal = near centrosome
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: DNA · Within 0.25 μm of the nuclear surface · Proximal = near centrosome
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Near centrosome / whole surface
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Near / away from centrosome
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Signal vs surface distance from centrosome
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Within 0.25 μm of the nuclear surface
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Density vs surface orientation
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Statistics tables
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: 'Placeholder: layout not decided yet'
+  source: settled before 2026-11-19 on "Effects of Noco, H3K27me3, 10292026.pptx", not re-checked
+- text: Effects of Noco, Nup153, December 14, 2026
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Effects of Noco, H3K27me3, December 14, 2026
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Effects of Noco, NFAT, December 14, 2026
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Effects of Noco, H3K9me3, December 14, 2026
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Effects of Noco, H3K27ac, December 14, 2026
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Nup153 at deepest invagination near centrosome
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: NFAT at deepest invagination near centrosome
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K9me3 at deepest invagination near centrosome
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K27ac at deepest invagination near centrosome
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Nup153 / DNA in Cent.-Prox. Reg.
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: NFAT / DNA in Cent.-Prox. Reg.
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K9me3 / DNA in Cent.-Prox. Reg.
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K27ac / DNA in Cent.-Prox. Reg.
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Nup153 and DNA vs distance from the Region Nadir
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: NFAT and DNA vs distance from the Region Nadir
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K9me3 and DNA vs distance from the Region Nadir
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K27ac and DNA vs distance from the Region Nadir
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Nup153 and DNA vs Centrosome Projection distance
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: NFAT and DNA vs Centrosome Projection distance
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K9me3 and DNA vs Centrosome Projection distance
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K27ac and DNA vs Centrosome Projection distance
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Nup153 and DNA around the Region Nadir, 10% region
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: NFAT and DNA around the Region Nadir, 10% region
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K9me3 and DNA around the Region Nadir, 10% region
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K27ac and DNA around the Region Nadir, 10% region
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Nup153 and DNA around the Region Nadir, 25% region
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: NFAT and DNA around the Region Nadir, 25% region
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K9me3 and DNA around the Region Nadir, 25% region
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K27ac and DNA around the Region Nadir, 25% region
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Nup153 and DNA around the Region Nadir, 50% region
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: NFAT and DNA around the Region Nadir, 50% region
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K9me3 and DNA around the Region Nadir, 50% region
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K27ac and DNA around the Region Nadir, 50% region
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Nup153 and DNA around the Centrosome Projection, 10% region, vs Invag. Depth
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: NFAT and DNA around the Centrosome Projection, 10% region, vs Invag. Depth
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K9me3 and DNA around the Centrosome Projection, 10% region, vs Invag. Depth
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K27ac and DNA around the Centrosome Projection, 10% region, vs Invag. Depth
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Nup153 / DNA around the Region Nadir, 10% region
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: NFAT / DNA around the Region Nadir, 10% region
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K9me3 / DNA around the Region Nadir, 10% region
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K27ac / DNA around the Region Nadir, 10% region
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Nup153 MFI
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: NFAT MFI
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K9me3 MFI
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K27ac MFI
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Nup153 levels near deepest invagination
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: NFAT levels near deepest invagination
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K9me3 levels near deepest invagination
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K27ac levels near deepest invagination
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Within 0.25 μm of the nuclear surface, Partial cells left out
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"; "·" as commas (FF 2026-12-18)
+- text: Nup153, Within 0.25 μm of the nuclear surface, Proximal = near centrosome
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"; "·" as commas (FF 2026-12-18)
+- text: H3K27me3, Within 0.25 μm of the nuclear surface, Proximal = near centrosome
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"; "·" as commas (FF 2026-12-18)
+- text: NFAT, Within 0.25 μm of the nuclear surface, Proximal = near centrosome
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"; "·" as commas (FF 2026-12-18)
+- text: H3K9me3, Within 0.25 μm of the nuclear surface, Proximal = near centrosome
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"; "·" as commas (FF 2026-12-18)
+- text: H3K27ac, Within 0.25 μm of the nuclear surface, Proximal = near centrosome
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"; "·" as commas (FF 2026-12-18)
+- text: DNA, Within 0.25 μm of the nuclear surface, Proximal = near centrosome
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"; "·" as commas (FF 2026-12-18)
+- text: CD3 DMSO 12 min
+  source: '12/14 compilation config W labels (data owner: ''Incoming instructions''), order and labels checked by script at build; October''s ''<n> μM'' spacing, route confirmed by the montage director
+    2026-12-18; control label FF 2026-12-18 ''CD3 DMSO is good'''
+- text: CD3 DMSO 7 min
+  source: '12/14 compilation config W labels (data owner: ''Incoming instructions''), order and labels checked by script at build; October''s ''<n> μM'' spacing, route confirmed by the montage director
+    2026-12-18; control label FF 2026-12-18 ''CD3 DMSO is good'''
+- text: CD3 Noco 10 μM 12 min
+  source: '12/14 compilation config W labels (data owner: ''Incoming instructions''), order and labels checked by script at build; October''s ''<n> μM'' spacing, route confirmed by the montage director
+    2026-12-18; control label FF 2026-12-18 ''CD3 DMSO is good'''
+- text: CD3 Noco 10 μM 7 min
+  source: '12/14 compilation config W labels (data owner: ''Incoming instructions''), order and labels checked by script at build; October''s ''<n> μM'' spacing, route confirmed by the montage director
+    2026-12-18; control label FF 2026-12-18 ''CD3 DMSO is good'''
+- text: CD3 Noco 5 μM 12 min
+  source: '12/14 compilation config W labels (data owner: ''Incoming instructions''), order and labels checked by script at build; October''s ''<n> μM'' spacing, route confirmed by the montage director
+    2026-12-18; control label FF 2026-12-18 ''CD3 DMSO is good'''
+- text: CD3 Noco 5 μM 7 min
+  source: '12/14 compilation config W labels (data owner: ''Incoming instructions''), order and labels checked by script at build; October''s ''<n> μM'' spacing, route confirmed by the montage director
+    2026-12-18; control label FF 2026-12-18 ''CD3 DMSO is good'''
+- text: Invag. Depth
+  source: 'FF 2026-12-20, "fine." (the seven deepest-invagination seed titles, marker swapped), via the montage session'
+- text: Nup153 and DNA vs distance from the Deepest Invag.
+  source: 'FF 2026-12-20, "fine." (the seven deepest-invagination seed titles, marker swapped), via the montage session'
+- text: Nup153 and DNA around the Deepest Invag., 10% region
+  source: 'FF 2026-12-20, "fine." (the seven deepest-invagination seed titles, marker swapped), via the montage session'
+- text: Nup153 and DNA around the Deepest Invag., 25% region
+  source: 'FF 2026-12-20, "fine." (the seven deepest-invagination seed titles, marker swapped), via the montage session'
+- text: Nup153 and DNA around the Deepest Invag., 50% region
+  source: 'FF 2026-12-20, "fine." (the seven deepest-invagination seed titles, marker swapped), via the montage session'
+- text: Nup153 and DNA around the Deepest Invag., 10% region, vs Invag. Depth
+  source: 'FF 2026-12-20, "fine." (the seven deepest-invagination seed titles, marker swapped), via the montage session'
+- text: Nup153 / DNA around the Deepest Invag., 10% region
+  source: 'FF 2026-12-20, "fine." (the seven deepest-invagination seed titles, marker swapped), via the montage session'
+- text: NFAT and DNA vs distance from the Deepest Invag.
+  source: 'FF 2026-12-20, "fine." (the seven deepest-invagination seed titles, marker swapped), via the montage session'
+- text: NFAT and DNA around the Deepest Invag., 10% region
+  source: 'FF 2026-12-20, "fine." (the seven deepest-invagination seed titles, marker swapped), via the montage session'
+- text: NFAT and DNA around the Deepest Invag., 25% region
+  source: 'FF 2026-12-20, "fine." (the seven deepest-invagination seed titles, marker swapped), via the montage session'
+- text: NFAT and DNA around the Deepest Invag., 50% region
+  source: 'FF 2026-12-20, "fine." (the seven deepest-invagination seed titles, marker swapped), via the montage session'
+- text: NFAT and DNA around the Deepest Invag., 10% region, vs Invag. Depth
+  source: 'FF 2026-12-20, "fine." (the seven deepest-invagination seed titles, marker swapped), via the montage session'
+- text: NFAT / DNA around the Deepest Invag., 10% region
+  source: 'FF 2026-12-20, "fine." (the seven deepest-invagination seed titles, marker swapped), via the montage session'
+- text: H3K9me3 and DNA vs distance from the Deepest Invag.
+  source: 'FF 2026-12-20, "fine." (the seven deepest-invagination seed titles, marker swapped), via the montage session'
+- text: H3K9me3 and DNA around the Deepest Invag., 10% region
+  source: 'FF 2026-12-20, "fine." (the seven deepest-invagination seed titles, marker swapped), via the montage session'
+- text: H3K9me3 and DNA around the Deepest Invag., 25% region
+  source: 'FF 2026-12-20, "fine." (the seven deepest-invagination seed titles, marker swapped), via the montage session'
+- text: H3K9me3 and DNA around the Deepest Invag., 50% region
+  source: 'FF 2026-12-20, "fine." (the seven deepest-invagination seed titles, marker swapped), via the montage session'
+- text: H3K9me3 and DNA around the Deepest Invag., 10% region, vs Invag. Depth
+  source: 'FF 2026-12-20, "fine." (the seven deepest-invagination seed titles, marker swapped), via the montage session'
+- text: H3K9me3 / DNA around the Deepest Invag., 10% region
+  source: 'FF 2026-12-20, "fine." (the seven deepest-invagination seed titles, marker swapped), via the montage session'
+- text: H3K27ac and DNA vs distance from the Deepest Invag.
+  source: 'FF 2026-12-20, "fine." (the seven deepest-invagination seed titles, marker swapped), via the montage session'
+- text: H3K27ac and DNA around the Deepest Invag., 10% region
+  source: 'FF 2026-12-20, "fine." (the seven deepest-invagination seed titles, marker swapped), via the montage session'
+- text: H3K27ac and DNA around the Deepest Invag., 25% region
+  source: 'FF 2026-12-20, "fine." (the seven deepest-invagination seed titles, marker swapped), via the montage session'
+- text: H3K27ac and DNA around the Deepest Invag., 50% region
+  source: 'FF 2026-12-20, "fine." (the seven deepest-invagination seed titles, marker swapped), via the montage session'
+- text: H3K27ac and DNA around the Deepest Invag., 10% region, vs Invag. Depth
+  source: 'FF 2026-12-20, "fine." (the seven deepest-invagination seed titles, marker swapped), via the montage session'
+- text: H3K27ac / DNA around the Deepest Invag., 10% region
+  source: 'FF 2026-12-20, "fine." (the seven deepest-invagination seed titles, marker swapped), via the montage session'
+- text: H3K27me3 and DNA vs distance from the Deepest Invag.
+  source: 'FF 2026-12-20, "fine." (the seven deepest-invagination seed titles, marker swapped), via the montage session'
+- text: H3K27me3 and DNA around the Deepest Invag., 10% region
+  source: 'FF 2026-12-20, "fine." (the seven deepest-invagination seed titles, marker swapped), via the montage session'
+- text: H3K27me3 and DNA around the Deepest Invag., 25% region
+  source: 'FF 2026-12-20, "fine." (the seven deepest-invagination seed titles, marker swapped), via the montage session'
+- text: H3K27me3 and DNA around the Deepest Invag., 50% region
+  source: 'FF 2026-12-20, "fine." (the seven deepest-invagination seed titles, marker swapped), via the montage session'
+- text: H3K27me3 and DNA around the Deepest Invag., 10% region, vs Invag. Depth
+  source: 'FF 2026-12-20, "fine." (the seven deepest-invagination seed titles, marker swapped), via the montage session'
+- text: H3K27me3 / DNA around the Deepest Invag., 10% region
+  source: 'FF 2026-12-20, "fine." (the seven deepest-invagination seed titles, marker swapped), via the montage session'

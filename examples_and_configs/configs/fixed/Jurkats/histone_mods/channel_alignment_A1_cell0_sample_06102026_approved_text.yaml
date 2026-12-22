@@ -1,0 +1,23 @@
+# Approved slide text for the A1 cell 0 two-slide sample (channel_alignment_A1_cell0_sample_06102026.yaml).
+# Add a line ONLY with its source.
+exact:
+- text: 'A1 cell 0: xy'
+  source: 'director "Histone marks analysis with Cellpose" 2026-12-16, relaying FF ("these are way too many slides", "you have way too much text", "the 8 slides you have for cell 0 in first ppt should be compressed to 2 slides"): layout with these exact titles, row and column labels'
+- text: 'A1 cell 0: xz and yz'
+  source: 'director "Histone marks analysis with Cellpose" 2026-12-16, relaying FF ("these are way too many slides", "you have way too much text", "the 8 slides you have for cell 0 in first ppt should be compressed to 2 slides"): layout with these exact titles, row and column labels'
+- text: 'Before'
+  source: 'director "Histone marks analysis with Cellpose" 2026-12-16, relaying FF ("these are way too many slides", "you have way too much text", "the 8 slides you have for cell 0 in first ppt should be compressed to 2 slides"): layout with these exact titles, row and column labels'
+- text: 'After'
+  source: 'director "Histone marks analysis with Cellpose" 2026-12-16, relaying FF ("these are way too many slides", "you have way too much text", "the 8 slides you have for cell 0 in first ppt should be compressed to 2 slides"): layout with these exact titles, row and column labels'
+- text: 'H3K27me3 / Hoechst'
+  source: 'director "Histone marks analysis with Cellpose" 2026-12-16, relaying FF ("these are way too many slides", "you have way too much text", "the 8 slides you have for cell 0 in first ppt should be compressed to 2 slides"): layout with these exact titles, row and column labels'
+- text: 'H3K27ac / Hoechst'
+  source: 'director "Histone marks analysis with Cellpose" 2026-12-16, relaying FF ("these are way too many slides", "you have way too much text", "the 8 slides you have for cell 0 in first ppt should be compressed to 2 slides"): layout with these exact titles, row and column labels'
+- text: 'H3K27me3 / H3K27ac'
+  source: 'director "Histone marks analysis with Cellpose" 2026-12-16, relaying FF ("these are way too many slides", "you have way too much text", "the 8 slides you have for cell 0 in first ppt should be compressed to 2 slides"): layout with these exact titles, row and column labels'
+- text: 'xz'
+  source: 'director "Histone marks analysis with Cellpose" 2026-12-16, relaying FF ("these are way too many slides", "you have way too much text", "the 8 slides you have for cell 0 in first ppt should be compressed to 2 slides"): layout with these exact titles, row and column labels'
+- text: 'yz'
+  source: 'director "Histone marks analysis with Cellpose" 2026-12-16, relaying FF ("these are way too many slides", "you have way too much text", "the 8 slides you have for cell 0 in first ppt should be compressed to 2 slides"): layout with these exact titles, row and column labels'
+- text: '5 μm'
+  source: 'director "Histone marks analysis with Cellpose" 2026-12-16, relaying FF ("these are way too many slides", "you have way too much text", "the 8 slides you have for cell 0 in first ppt should be compressed to 2 slides"): layout with these exact titles, row and column labels'

@@ -1,0 +1,120 @@
+# Naive CTL histone marks arranged by metric (FF 2026-12-11, relayed by Nuclear mechanosensation PCA analysis:
+# "I would like to arrange by metric rather than mark show one metric than results for all 3 marks. raw data at
+# beginning...ad just do kurtsis and periph enrichment for now"). Title, the 3 rep-image slides (added after the build
+# by add_rep_images_to_findings_deck.py --at 2), then kurtosis for H3K27me3, H3K9me3, H3K27ac, then peripheral
+# enrichment for the same marks. Every entry is copied unchanged from naive_histone_findings_deck.yaml (same template,
+# figures, titles and captions); only the order and the title slide differ.
+# Rebuild sequence (repo root):
+#   python examples_and_configs/batch_insert_images.py examples_and_configs/configs/live/ctl_nucleus/naive_histone_mark_by_metric_deck.yaml
+#   python examples_and_configs/ctl_nucleus/add_rep_images_to_findings_deck.py --deck K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/naive_histone_mark_by_metric/naive_histone_mark_by_metric.pptx --at 2
+#   python examples_and_configs/export_deck_slides.py <deck> <deck folder>/slide_png 2000
+presentation: "K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/naive_histone_mark_findings/naive_histone_mark_findings_template.pptx"
+output_path: "K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/naive_histone_mark_by_metric/naive_histone_mark_by_metric.pptx"
+template_slide: 5
+preserve_slides: [0, 5, 6]   # title; templates 5 wide violin, 6 two δ plots (dropped after the build)
+remove_template_slide: true
+title_slide_text: "Naive CTLs: histone mark kurtosis and peripheral enrichment"
+title_slide_size: 32
+base_dir: "K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/cross_experiment_naive"
+auto_position: true
+add_label: false
+title_size: 32
+approved_text: "naive_histone_findings_approved_text.yaml"   # same slide text as the findings deck
+approved_text_normalize: true
+images:
+  - images:
+      - nucleus_morphology_naive_0129_0219_0318/mark_noint/delta/delta_B2_h3k27me3_intensity_excess_kurtosis_3d.png
+      - K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/cross_experiment_naive/nucleus_morphology_naive_0129_0219_0318_0422_0708_0729_1211/pc5_fixed/delta/delta_B2_dna_intensity_excess_kurtosis.png
+    template_slide: 6
+    title: "H3K27me3 intensity excess kurtosis: Cliff’s δ"
+    caption: "Left: H3K27me3, experiments 2024\u201101\u201129, 2024\u201102\u201119 and 2024\u201103\u201118. Right: DNA (Hoechst), all 7 experiments."
+    caption_size: 24
+  - path: nucleus_morphology_naive_0129_0219_0318/mark_noint/violin_marks/grid_chan_kurtosis_mark_3d_int.png
+    template_slide: 5
+    title: "H3K27me3 intensity excess kurtosis violins: all conditions"
+  - path: nucleus_morphology_naive_0129_0219_0318/mark_noint/violin_marks/grid_chan_kurtosis_mark_3d_int_stiffness.png
+    template_slide: 5
+    title: "H3K27me3 intensity excess kurtosis violins: comparisons across stiffness"
+  - path: nucleus_morphology_naive_0129_0219_0318/mark_noint/violin_marks/grid_chan_kurtosis_mark_3d_int_timepoint.png
+    template_slide: 5
+    title: "H3K27me3 intensity excess kurtosis violins: comparisons across timepoint"
+  - images:
+      - nucleus_morphology_naive_0422_1211/mark_noint/delta/delta_B2_h3k9me3_intensity_excess_kurtosis_3d.png
+      - K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/cross_experiment_naive/nucleus_morphology_naive_0129_0219_0318_0422_0708_0729_1211/pc5_fixed/delta/delta_B2_dna_intensity_excess_kurtosis.png
+    template_slide: 6
+    title: "H3K9me3 intensity excess kurtosis: Cliff’s δ"
+    caption: "Left: H3K9me3, experiments 2024\u201104\u201122 and 2024\u201112\u201111. Right: DNA (Hoechst), all 7 experiments."
+    caption_size: 24
+  - path: nucleus_morphology_naive_0422_1211/mark_noint/violin_marks/grid_chan_kurtosis_mark_3d_int.png
+    template_slide: 5
+    title: "H3K9me3 intensity excess kurtosis violins: all conditions"
+  - path: nucleus_morphology_naive_0422_1211/mark_noint/violin_marks/grid_chan_kurtosis_mark_3d_int_stiffness.png
+    template_slide: 5
+    title: "H3K9me3 intensity excess kurtosis violins: comparisons across stiffness"
+  - path: nucleus_morphology_naive_0422_1211/mark_noint/violin_marks/grid_chan_kurtosis_mark_3d_int_timepoint.png
+    template_slide: 5
+    title: "H3K9me3 intensity excess kurtosis violins: comparisons across timepoint"
+  - images:
+      - nucleus_morphology_naive_0708_0729/mark_noint/delta/delta_B2_h3k27ac_intensity_excess_kurtosis_3d.png
+      - K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/cross_experiment_naive/nucleus_morphology_naive_0129_0219_0318_0422_0708_0729_1211/pc5_fixed/delta/delta_B2_dna_intensity_excess_kurtosis.png
+    template_slide: 6
+    title: "H3K27ac intensity excess kurtosis: Cliff’s δ"
+    caption: "Left: H3K27ac, experiments 2024\u201107\u201108 and 2024\u201107\u201129. Right: DNA (Hoechst), all 7 experiments."
+    caption_size: 24
+  - path: nucleus_morphology_naive_0708_0729/mark_noint/violin_marks/grid_chan_kurtosis_mark_3d_int.png
+    template_slide: 5
+    title: "H3K27ac intensity excess kurtosis violins: all conditions"
+  - path: nucleus_morphology_naive_0708_0729/mark_noint/violin_marks/grid_chan_kurtosis_mark_3d_int_stiffness.png
+    template_slide: 5
+    title: "H3K27ac intensity excess kurtosis violins: comparisons across stiffness"
+  - path: nucleus_morphology_naive_0708_0729/mark_noint/violin_marks/grid_chan_kurtosis_mark_3d_int_timepoint.png
+    template_slide: 5
+    title: "H3K27ac intensity excess kurtosis violins: comparisons across timepoint"
+  - images:
+      - nucleus_morphology_naive_0129_0219_0318/mark_noint/delta/delta_B2_h3k27me3_broadest_slice_peripheral_enrichment_1um_h3k27me3_broadest_slice_peripheral_enrichment_1um_h3k27me3_broadest_slice_peripheral_enrichment_1um.png
+      - K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/cross_experiment_naive/nucleus_morphology_naive_0129_0219_0318_0422_0708_0729_1211/bank70_fixed/delta/delta_B2_hoechst_broadest_slice_peripheral_enrichment_1um.png
+    template_slide: 6
+    title: "Peripheral H3K27me3 enrichment (1 μm, widest slice): Cliff’s δ"
+    caption: "Left: H3K27me3, experiments 2024\u201101\u201129, 2024\u201102\u201119 and 2024\u201103\u201118. Right: DNA (Hoechst), all 7 experiments."
+    caption_size: 24
+  - path: nucleus_morphology_naive_0129_0219_0318/mark_noint/violin_marks/grid_mark_broadest_slice_peripheral_enrichment_1um.png
+    template_slide: 5
+    title: "Peripheral H3K27me3 enrichment (1 μm, widest slice) violins: all conditions"
+  - path: nucleus_morphology_naive_0129_0219_0318/mark_noint/violin_marks/grid_mark_broadest_slice_peripheral_enrichment_1um_stiffness.png
+    template_slide: 5
+    title: "Peripheral H3K27me3 enrichment (1 μm, widest slice) violins: comparisons across stiffness"
+  - path: nucleus_morphology_naive_0129_0219_0318/mark_noint/violin_marks/grid_mark_broadest_slice_peripheral_enrichment_1um_timepoint.png
+    template_slide: 5
+    title: "Peripheral H3K27me3 enrichment (1 μm, widest slice) violins: comparisons across timepoint"
+  - images:
+      - nucleus_morphology_naive_0422_1211/mark_noint/delta/delta_B2_h3k9me3_broadest_slice_peripheral_enrichment_1um_h3k9me3_broadest_slice_peripheral_enrichment_1um.png
+      - K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/cross_experiment_naive/nucleus_morphology_naive_0129_0219_0318_0422_0708_0729_1211/bank70_fixed/delta/delta_B2_hoechst_broadest_slice_peripheral_enrichment_1um.png
+    template_slide: 6
+    title: "Peripheral H3K9me3 enrichment (1 μm, widest slice): Cliff’s δ"
+    caption: "Left: H3K9me3, experiments 2024\u201104\u201122 and 2024\u201112\u201111. Right: DNA (Hoechst), all 7 experiments."
+    caption_size: 24
+  - path: nucleus_morphology_naive_0422_1211/mark_noint/violin_marks/grid_mark_broadest_slice_peripheral_enrichment_1um.png
+    template_slide: 5
+    title: "Peripheral H3K9me3 enrichment (1 μm, widest slice) violins: all conditions"
+  - path: nucleus_morphology_naive_0422_1211/mark_noint/violin_marks/grid_mark_broadest_slice_peripheral_enrichment_1um_stiffness.png
+    template_slide: 5
+    title: "Peripheral H3K9me3 enrichment (1 μm, widest slice) violins: comparisons across stiffness"
+  - path: nucleus_morphology_naive_0422_1211/mark_noint/violin_marks/grid_mark_broadest_slice_peripheral_enrichment_1um_timepoint.png
+    template_slide: 5
+    title: "Peripheral H3K9me3 enrichment (1 μm, widest slice) violins: comparisons across timepoint"
+  - images:
+      - nucleus_morphology_naive_0708_0729/mark_noint/delta/delta_B2_h3k27ac_broadest_slice_peripheral_enrichment_1um_h3k27ac_broadest_slice_peripheral_enrichment_1um.png
+      - K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/cross_experiment_naive/nucleus_morphology_naive_0129_0219_0318_0422_0708_0729_1211/bank70_fixed/delta/delta_B2_hoechst_broadest_slice_peripheral_enrichment_1um.png
+    template_slide: 6
+    title: "Peripheral H3K27ac enrichment (1 μm, widest slice): Cliff’s δ"
+    caption: "Left: H3K27ac, experiments 2024\u201107\u201108 and 2024\u201107\u201129. Right: DNA (Hoechst), all 7 experiments."
+    caption_size: 24
+  - path: nucleus_morphology_naive_0708_0729/mark_noint/violin_marks/grid_mark_broadest_slice_peripheral_enrichment_1um.png
+    template_slide: 5
+    title: "Peripheral H3K27ac enrichment (1 μm, widest slice) violins: all conditions"
+  - path: nucleus_morphology_naive_0708_0729/mark_noint/violin_marks/grid_mark_broadest_slice_peripheral_enrichment_1um_stiffness.png
+    template_slide: 5
+    title: "Peripheral H3K27ac enrichment (1 μm, widest slice) violins: comparisons across stiffness"
+  - path: nucleus_morphology_naive_0708_0729/mark_noint/violin_marks/grid_mark_broadest_slice_peripheral_enrichment_1um_timepoint.png
+    template_slide: 5
+    title: "Peripheral H3K27ac enrichment (1 μm, widest slice) violins: comparisons across timepoint"

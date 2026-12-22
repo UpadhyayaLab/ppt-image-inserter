@@ -14,12 +14,14 @@ centrosome profiles, and the statistics-table placeholder. "Partial cells left o
 mesh review marked Partial cells here (no partial_exclusions_applied.csv in the compiles).
 Each slide's subtitle names the comparison with the compile's own condition labels.
 
-Montage deck: the build_h3k27me3_10292026_montage_decks.py format (one slide per pipeline montage chunk), the
-H3K27me3 + H3K27ac well (A1) first, then every A1 merge option (FF had not picked colors, contrast or panels; one
-section per panel layout), then the single-mark wells, then side views. Every montage carries a readable cell number
-above each tile (MONTAGE_ROOT, the 2026-11-21 re-montage; the run's own montages are unchanged).
+Montage deck (FF 2026-12-15, redone in the 10/29 Noco montage format): montage_deck() below, built with
+insert_noco_10262026_montage_slides.build_packed_deck as build_h3k27me3_10292026_compare_decks.py does. Top views
+per mark (the wells stained for it side by side, one scale), the side view (4 wells 2 x 2), then every A1
+H3K27me3 + H3K27ac option FF has not ruled out (merge only, 3 panels, 4 panels with DNA; tiles from MONTAGE_ROOT,
+render_abtest_merges.m). Kept cells only, black slides, channel names in their colors, tiles as large as the scale
+allows (best cells-per-row per view). Lint and approved-text check on every build.
 
-Both decks: the generated config is written next to the reusable configs and run through batch_insert_images.py
+Results deck: the generated config is written next to the reusable configs and run through batch_insert_images.py
 (title_size 32, lint and approved-text check on every build).
 
 Usage (base miniforge python, from PowerShell):
@@ -101,13 +103,14 @@ MONTAGE_ROOT = f"{EXP}/montage_render_20261121"
 # A1 H3K27me3 + H3K27ac merge options (decision page https://claude.ai/artifact/LBwr6KzxdzLpj26bocwDp6 had no answer at
 # render time, so every option is in the deck, one section per panel layout). Wording from that page's buttons.
 MERGE_COLORS = [("mg", "magenta / green", "H3K27me3 magenta, H3K27ac green"),
-                ("gm", "green / magenta", "H3K27me3 green, H3K27ac magenta"),
-                ("rc", "red / cyan", "H3K27me3 red, H3K27ac cyan")]
+                ("gm", "green / magenta", "H3K27me3 green, H3K27ac magenta")]
+# FF 2026-12-15: "cyan H3K27ac is a poor choice" (red / cyan dropped); "magenta/green with DNA gray" (the layout with
+# DNA: magenta / green only, DNA gray; tiles mergednagray_mg_<c>, render_abtest_merges.m dna_gray)
 MERGE_CONTRAST = [("cell", "per cell", "Contrast per cell"),
                   ("fixed", "fixed per mark", "Contrast fixed per mark across the well")]
 MERGE_LAYOUTS = [("merge", "Merge only", None),
                  ("three", "3 panels", "Panels: H3K27me3, H3K27ac, merge"),
-                 ("four", "4 panels with DNA", "Panels: H3K27me3, H3K27ac, DNA, merge with DNA blue")]
+                 ("four", "4 panels with DNA", "Panels: H3K27me3, H3K27ac, DNA, merge with DNA gray")]
 def merge_plan(colors=None, contrast=None, layouts=None):
     """(well, family, title stem, legend) per merge option, in slide order: layout, then colors, then contrast.
     colors / contrast / layouts: FF's picks (keys as above); None = every option."""
@@ -116,7 +119,7 @@ def merge_plan(colors=None, contrast=None, layouts=None):
         if layouts and lay not in layouts:
             continue
         for ck, c_txt, c_key in MERGE_COLORS:
-            if colors and ck not in colors:
+            if (colors and ck not in colors) or (lay == "four" and ck != "mg"):
                 continue
             for k, k_txt, k_key in MERGE_CONTRAST:
                 if contrast and k not in contrast:
@@ -127,18 +130,13 @@ def merge_plan(colors=None, contrast=None, layouts=None):
 
 
 MERGES = merge_plan()
-MONTAGES = [  # (well, family, legend), in slide order; "MERGES" marks where the merge sections go
-    ("A1", "H3K27me3_nuc_bz", TOP.format(m="H3K27me3")),
-    ("A1", "H3K27ac_nuc_bz", TOP.format(m="H3K27ac")),
-    ("MERGES", None, None),
-    ("A2", "H3K27me3_nuc_bz", TOP.format(m="H3K27me3")),
-    ("B1", "H3K27ac_nuc_bz", TOP.format(m="H3K27ac")),
-    ("B2", "H3_nuc_bz", TOP.format(m="H3")),
-    ("A1", "actin_nuc_xz_nolines", "Side view: actin (orange), DNA (cyan)"),
-    ("A2", "actin_nuc_xz_nolines", "Side view: actin (orange), DNA (cyan)"),
-    ("B1", "actin_nuc_xz_nolines", "Side view: actin (orange), DNA (cyan)"),
-    ("B2", "actin_nuc_xz_nolines", "Side view: actin (orange), DNA (cyan)"),
-]
+# A1 merge-slide titles and bottom lines, FF 2026-12-15 ("ok", relayed by the director session "Cellpose processing
+# for Jurkat CD3+ data"): what the slide shows; the colors are in the channel names, the contrast in the bottom line.
+MERGE_TITLES = {"merge": "H3K27me3 and H3K27ac merged, broadest slice",
+                "three": "H3K27me3, H3K27ac and merge, broadest slice",
+                "four": "H3K27me3, H3K27ac, DNA and merge, broadest slice"}
+MERGE_FOOT = {"cell": "Per-cell contrast. Bars = 5 μm.",
+              "fixed": "Contrast fixed per mark across the well. Bars = 5 μm."}
 
 COMMON = {
     "presentation": TEMPLATE,
@@ -180,70 +178,210 @@ def results_images(date: str):
     return images, missing
 
 
-def chunks(montage_dir):
-    """Montage chunk paths sorted by first cell id, or [] when the folder is missing."""
-    try:
-        names = os.listdir(long_path(montage_dir))
-    except OSError:
-        return []
-    found = []
-    for n in names:
-        m = re.fullmatch(r"montage_cells_(\d+)_(\d+)\.png", n)
-        if m:
-            found.append((int(m.group(1)), int(m.group(2)), Path(montage_dir) / n))
-    return sorted(found)
+# Montage deck in the 10/29 Noco format (FF 2026-12-15: "check what we did for noco ppt from 10/29 expt. follow
+# that guide ... maintain physical scale montages. try to make them as large as possible under that constaint. black
+# bgs. channel names in colored text"): insert_noco_10262026_montage_slides.build_packed_deck as
+# build_h3k27me3_10292026_compare_decks.py calls it. Black slides, the wells 2 x 2 in fixed places, 12 kept cells
+# per well per slide cut to their content, one physical scale per view (the largest that fits its fullest block),
+# a 5 μm bar under each tile, channel names in their colors upper left. A1's two-mark slides fill the slide.
+MONTAGE_OUT = f"{OUT_DIR}/H3K27 antibody test, montages, 06102026.pptx"
+MERGE_RGB = {"mg": ((0xFF, 0x00, 0xFF), (0x00, 0xFF, 0x00)),     # (H3K27me3, H3K27ac), render_abtest_merges.m
+             "gm": ((0x00, 0xFF, 0x00), (0xFF, 0x00, 0xFF))}
+TOP_ID_BOX = (60, 50)   # px blanked bottom right: the run's top views burn the cell id there (10/29 XY_ID_BOX)
+BLOB_LEVEL = 15         # top-view crop follows the nucleus, not stray specks (10/29 XY_BLOB_LEVEL)
+XZ_MIN_BLOB = 40        # side-view crop ignores specks under this many px (10/29)
+STRIP_GAP = 14          # px of black between one cell's panels (10/29 SAMPLE_GAP)
+PER_PAGE = 12           # at most this many cells per well per slide (10/29: 3 rows of 4)
+# Title box centered on the slide (FF 2026-12-15: "titles should be centered"), clear of the channel names on the left
+# and as far from the right edge: slide width - 2 x (margin + channel-name box) (insert_noco_... SLIDE_W, MARGIN, CHAN_W)
+TITLE_W = 13.333 - 2 * (0.10 + 3.30)
+STRIP_PER_PAGE = 6      # A1 panel strips: 3 rows of 2
 
 
-def montage_images():
-    """One slide per montage chunk, every chunk of one view (top / side) at ONE displayed scale: the pipeline
-    renders all chunks at one px/μm (5 μm bar = 105 px in every chunk, checked 2026-11-21 with
-    check_scalebar_pixel_widths.py), so each picture is sized source px / the view's px/in, the px/in that fits the
-    view's largest chunk in the box. Without this a 2-cell chunk fills the box and its nuclei look 3x larger."""
+def kept_cells(date: str) -> dict:
+    """{well folder: cell ids the compiles kept}: local_cell_idx of each compile's cell_tracing.csv."""
+    import csv
+    kept = {}
+    for _, stem, _, _ in COMPILES:
+        path = Path(f"{EXP}/results_compilation/{stem}_{date}/cell_tracing.csv")
+        with open(long_path(path), encoding="utf-8-sig", newline="") as fh:
+            for r in csv.DictReader(fh):
+                kept.setdefault(r["replicate_folder"], set()).add(int(float(r["local_cell_idx"])))
+    return kept
+
+
+def content_box(a, level: int = BLOB_LEVEL):
+    """(x0, y0, x1, y1) of the largest blob above level, + 4 px (the 10/29 xy_tile crop)."""
+    import numpy as np
+    from scipy import ndimage
+    lab, n = ndimage.label(a.max(axis=-1) > level)
+    if not n:
+        return 0, 0, a.shape[1], a.shape[0]
+    ys, xs = np.nonzero(lab == 1 + int(np.bincount(lab.ravel())[1:].argmax()))
+    return (max(0, xs.min() - 4), max(0, ys.min() - 4),
+            min(a.shape[1], xs.max() + 5), min(a.shape[0], ys.max() + 5))
+
+
+def a1_strip(cells: Path, names: list, cid: int, m):
+    """One A1 cell as panels side by side (black gaps), every panel cut to the LAST panel's nucleus box
+    (the panels share one render geometry), one 5 μm bar under the strip."""
+    import numpy as np
     from PIL import Image
-    box = COMMON["position"]
-    rows, missing = [], []
-    plan = []   # (well, family, title stem or None, legend)
-    for well, fam, legend in MONTAGES:
-        if well == "MERGES":
-            plan.extend(MERGES)
-        else:
-            plan.append((well, fam, None, legend))
-    for well, fam, stem, legend in plan:
-        cond, folder = WELLS[well]
-        mdir = Path(f"{MONTAGE_ROOT}/{folder}/{fam}/montages")
-        found = chunks(mdir)
-        if not found:
-            missing.append(str(mdir))
+    ims = []
+    for name in names:
+        hits = [f for f in os.listdir(long_path(cells / name / "cells")) if f.startswith(f"Cell_{cid}_z")]
+        with Image.open(long_path(cells / name / "cells" / hits[0])) as im:
+            ims.append(np.asarray(im.convert("RGB")))
+    x0, y0, x1, y1 = content_box(ims[-1])
+    ims = [Image.fromarray(a[y0:y1, x0:x1]) for a in ims]
+    strip = Image.new("RGB", (sum(i.width for i in ims) + STRIP_GAP * (len(ims) - 1), ims[0].height), (0, 0, 0))
+    for k, im in enumerate(ims):
+        strip.paste(im, (k * (im.width + STRIP_GAP), 0))
+    return m.with_scalebar(strip, m.XZ_PPU)
+
+
+def montage_deck(date: str) -> int:
+    """Build the montage deck; returns the number of problems found (missing tiles)."""
+    sys.path.insert(0, str(HERE))
+    sys.path.insert(0, str(HERE.parent))
+    from ppt_image_inserter import lint_presentation
+    from ppt_image_inserter.approved_text import deck_strings, load_approved, unapproved
+    from pptx import Presentation
+    from pptx.dml.color import RGBColor
+    from pptx.util import Inches
+
+    import insert_noco_10262026_montage_slides as m
+
+    out = Path(MONTAGE_OUT)
+    if out.with_name("~$" + out.name).exists():
+        print(f"[STOP] {out.name} is open in PowerPoint. Close it and rerun.")
+        return 1
+    kept = kept_cells(date)
+    print(f"Kept cells from the {date} compiles: " + "; ".join(f"{w}: {len(c)}" for w, c in sorted(kept.items())))
+    m.EXP_ROOT = Path(EXP)
+    m.kept_ids = lambda folder: kept.get(folder, set())
+    m.TITLE_FONT_PT = 32                     # repo rule: 32 pt titles
+    wells = [(WELLS[w][1], WELLS[w][0]) for w in ("A1", "A2", "B1", "B2")]
+    rgb = lambda c: RGBColor(*c)
+    prs = Presentation()
+    prs.slide_width, prs.slide_height = Inches(m.SLIDE_W), Inches(m.SLIDE_H)
+    sink = {"prs": prs, "tags": []}
+    missing = []
+
+    def pages_of(tiles: dict, n: int) -> list:
+        """At most n cells per well per slide, each well split evenly over its slides (15 -> 8 + 7, not 12 + 3)."""
+        per = {lab: -(-len(t) // max(1, -(-len(t) // n))) if t else n for lab, t in tiles.items()}
+        k = max([-(-len(t) // n) for t in tiles.values()] + [1])
+        return [{lab: t[i * per[lab]:(i + 1) * per[lab]] for lab, t in tiles.items()} for i in range(k)]
+
+    def title_room(titles: list) -> None:
+        """Title area of one 32 pt line, or two when a title is wider than its box (Calibri Bold, the deck font)."""
+        from PIL import ImageFont
+        font = ImageFont.truetype("C:/Windows/Fonts/calibrib.ttf", 320)
+        two = any(font.getlength(t) / 720 > TITLE_W - 0.2 for t in titles)
+        m.TITLE_HEIGHT, m.GRID_TOP = (1.12, 1.22) if two else (0.62, 0.72)
+
+    def best_shelf(pages: list, one_row: bool) -> int:
+        """Cells per row that gives the largest tiles (lowest PPI) for these pages."""
+        n = max(len(t) for pg in pages for t in pg.values())
+        return min(range(1, n + 1), key=lambda k: m.packed_ppi(pages, per_shelf=k, one_row=one_row))
+
+    def numbered(title: str, pages: list) -> list:
+        return [title] if len(pages) == 1 else [f"{title} {i + 1}/{len(pages)}" for i in range(len(pages))]
+
+    # 1. Top views, one slide per mark with only the wells stained for it, side by side (one_row), every mark at
+    #    the one scale the fullest of them needs (min_ppi).
+    tops = []    # (wells shown, pages, titles, legend)
+    for mark, keys in (("H3K27me3", ("A1", "A2")), ("H3K27ac", ("A1", "B1")), ("H3", ("B2",))):
+        tiles = {}
+        for key in keys:
+            label, folder = WELLS[key]
+            files = m.percell_files(Path(EXP) / "prog_fixed_cells" / folder / "physical_scale_images"
+                                    / f"{mark}_nuc_bz" / "cells")
+            tiles[label] = [("", m.with_scalebar(m.xy_tile(files[c], id_box=TOP_ID_BOX, blob_level=BLOB_LEVEL),
+                                                 m.XZ_PPU)) for c in sorted(files) if c in kept[folder]]
+            if not tiles[label]:
+                missing.append(f"{mark} top view, {label}")
+        p = pages_of(tiles, PER_PAGE)
+        tops.append(([(WELLS[k][1], WELLS[k][0]) for k in keys], p, numbered(f"{mark}, broadest slice", p),
+                     [(mark, m.RED), ("DNA", m.CYAN)]))
+    title_room([t for _, _, ts, _ in tops for t in ts])
+    top_ppi, shelf = 0.0, {}
+    for k, (shown, p, _, _) in enumerate(tops):
+        m.CONDITIONS = shown
+        shelf[k] = best_shelf(p, True)
+        top_ppi = max(top_ppi, m.packed_ppi(p, per_shelf=shelf[k], one_row=True))
+    for k, (shown, p, titles, legend) in enumerate(tops):
+        m.CONDITIONS = shown
+        m.build_packed_deck(out, "top", titles, p, {}, m.XZ_PPU, "Per-cell contrast. Bars = 5 μm.",
+                            channels=legend, slide_bar=False, sink=sink, one_row=True, min_ppi=top_ppi,
+                            per_shelf=shelf[k])
+
+    # 2. Side view, every well (each well's own results file for its coverslip cut).
+    tiles = {}
+    for key in ("A1", "A2", "B1", "B2"):
+        label, folder = WELLS[key]
+        m.CONDITIONS = [(folder, label)]
+        m.RESULTS_MAT = f"Jurkats_H3K27_AbTest_20260610_{key}_results.mat"
+        tiles.update(m.xz_tiles("actin_nuc_xz_nolines", {folder: "prog_fixed_cells"}, kept_only=True,
+                                min_blob=XZ_MIN_BLOB))
+        if not tiles.get(label):
+            missing.append(f"side view, {label}")
+    m.CONDITIONS = wells
+    p = pages_of(tiles, PER_PAGE)
+    title_room(numbered("Nuclear flattening, side view", p))
+    m.build_packed_deck(out, "side", numbered("Nuclear flattening, side view", p), p, {}, m.XZ_PPU,
+                        "Per-cell contrast. Bars = 5 μm.", channels=[("Actin", m.ORANGE), ("DNA", m.CYAN)],
+                        slide_bar=False, sink=sink, per_shelf=best_shelf(p, False))
+
+    # 3. A1, H3K27me3 + H3K27ac together: every merge option FF has not ruled out, one scale per layout.
+    label, folder = WELLS["A1"]
+    m.CONDITIONS = [(folder, label)]
+    cells = Path(MONTAGE_ROOT) / folder
+    ids = sorted(kept[folder])
+    for lay, _, _ in MERGE_LAYOUTS:
+        opts = []    # (pages, legend, contrast key) per option, in MERGES order
+        for _, fam, _, _ in [x for x in MERGES if x[1].startswith(lay + "_")]:
+            _, col, con = fam.split("_")
+            m3, ac = (rgb(c) for c in MERGE_RGB[col])
+            names = {"merge": [f"merge_{col}_{con}"],
+                     "three": [f"gray_H3K27me3_{con}", f"gray_H3K27ac_{con}", f"merge_{col}_{con}"],
+                     "four": [f"gray_H3K27me3_{con}", f"gray_H3K27ac_{con}", f"gray_DNA_{con}",
+                              f"mergednagray_{col}_{con}"]}[lay]
+            n = PER_PAGE if lay == "merge" else STRIP_PER_PAGE
+            opts.append((pages_of({label: [("", a1_strip(cells, names, c, m)) for c in ids]}, n),
+                         [("H3K27me3", m3), ("H3K27ac", ac)] + ([("DNA", m.WHITE)] if lay == "four" else []), con))
+        if not opts:
             continue
-        # one displayed scale per view: top views (single families and merge only), each strip layout, side views
-        view = "side" if "_xz" in fam else fam.split("_")[0] if fam.startswith(("three_", "four_")) else "top"
-        # cell ids that have a tile (the run's cells folder, or the merge family's); a gap in a sheet's range is named
-        src = (Path(f"{MONTAGE_ROOT}/{folder}/{fam}/cells") if stem else
-               Path(f"{EXP}/prog_fixed_cells/{folder}/physical_scale_images/{fam}/cells"))
-        ids = {int(m.group(1)) for n in os.listdir(long_path(src)) if (m := re.match(r"Cell_(\d+)_", n))}
-        # a two-mark well's single-mark sheets name the mark shown
-        mark = fam.split("_")[0] if not stem and "+" in cond and fam.endswith("_nuc_bz") else None
-        for a, b, p in found:
-            head = stem or (f"{cond}, {mark} channel" if mark else cond)
-            title = f"{head}, cells {a}–{b}"
-            gap = [str(i) for i in range(a, b + 1) if i not in ids]
-            note = f" Cell{'s' if len(gap) > 1 else ''} {', '.join(gap)} not shown." if gap else ""
-            with Image.open(long_path(p)) as im:
-                rows.append((view, title, legend + "." + note, p, im.size))
-    ppi = {}
-    for view, *_, (w, h) in rows:
-        ppi[view] = max(ppi.get(view, 0), w / box["width"], h / box["height"])
-    images = []
-    for view, title, legend, p, (w, h) in rows:
-        wi, hi = w / ppi[view], h / ppi[view]
-        pos = {"left": round(box["left"] + (box["width"] - wi) / 2, 4),
-               "top": round(box["top"] + (box["height"] - hi) / 2, 4),
-               "width": round(wi, 4), "height": round(hi, 4)}
-        images.append({"images": [long_path(p)], "positions": [pos], "title": title,
-                       "subtitle": f"{legend} Bar = 5 μm."})
-    for view, v in ppi.items():
-        print(f"[scale] {view} view: {v:.1f} source px per displayed inch on every slide")
-    return images, missing
+        # one scale and one grid for the whole layout; each option its own call for its own bottom line
+        every = [pg for o in opts for pg in o[0]]
+        title_room(numbered(MERGE_TITLES[lay], opts[0][0]))
+        shelf = best_shelf(every, True)
+        ppi = m.packed_ppi(every, per_shelf=shelf, one_row=True)
+        for pages, legend, con in opts:
+            m.build_packed_deck(out, lay, numbered(MERGE_TITLES[lay], pages), pages, {}, m.XZ_PPU,
+                                MERGE_FOOT[con], channels=legend, slide_bar=False, sink=sink, one_row=True,
+                                per_shelf=shelf, min_ppi=ppi)
+    # Title box centered on the slide (TITLE_W), wrapping inside it instead of running over the channel names
+    # (python-pptx boxes default to no wrap).
+    for slide in prs.slides:
+        for shape in slide.shapes:
+            if shape.has_text_frame and shape.top == Inches(m.TITLE_TOP) and shape.left > Inches(m.MARGIN):
+                shape.left, shape.width = Inches(m.MARGIN + m.CHAN_W), Inches(TITLE_W)
+                shape.text_frame.word_wrap = True
+    if out.exists():
+        m.backup_presentation(str(out))
+    prs.save(str(out))
+    lint = lint_presentation(prs)
+    unok = unapproved(deck_strings(prs), load_approved(APPROVED))
+    print(f"[montages] {len(prs.slides)} slides -> {out}")
+    print(f"Clean-text check: {len(lint)} problem(s)")
+    for line in lint:
+        print(f"  {line}")
+    print(f"Approved-text check ({APPROVED.name}): {len(unok)} line(s) not approved")
+    if missing:
+        print(f"[MISSING] {len(missing)}: " + "; ".join(missing))
+    return len(missing)
 
 
 def build(deck: str, date: str) -> int:
@@ -252,9 +390,7 @@ def build(deck: str, date: str) -> int:
         cfg = dict(COMMON, output_path=f"{OUT_DIR}/H3K27 antibody test, results, 06102026.pptx",
                    trim_whitespace=True, images=images)
     else:
-        images, missing = montage_images()
-        cfg = dict(COMMON, output_path=f"{OUT_DIR}/H3K27 antibody test, montages, 06102026.pptx",
-                   trim_whitespace=False, images=images)
+        return 1 if montage_deck(date) else 0
     lock = Path(cfg["output_path"]).with_name("~$" + Path(cfg["output_path"]).name)
     if lock.exists():
         print(f"[STOP] {lock.name} exists: the deck is open in PowerPoint. Close it and rerun.")
@@ -278,7 +414,7 @@ if __name__ == "__main__":
     ap.add_argument("deck", nargs="?", default="all", choices=["results", "montages", "all"])
     ap.add_argument("--compile-date", default=COMPILE_DATE)
     # FF's merge picks (comma-separated keys); omitted = every option
-    ap.add_argument("--colors", help="mg,gm,rc")
+    ap.add_argument("--colors", help="mg,gm")
     ap.add_argument("--contrast", help="cell,fixed")
     ap.add_argument("--layouts", help="merge,three,four")
     args = ap.parse_args()

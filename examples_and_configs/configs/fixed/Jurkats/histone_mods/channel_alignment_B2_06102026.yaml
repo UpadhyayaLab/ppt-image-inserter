@@ -1,0 +1,41 @@
+# Before/after channel-alignment check, well B2 of 06/10/2026 (Jurkat CD3+ on PLL antibody test).
+# Layout of the MCF7 misalignment deck; builder: examples_and_configs/insert_channel_misalignment_slides.py --config <this>
+# Every image is MATLAB output of the nucleus channel registration (registration_dir/figures); numbers from its CSVs.
+# Slide wording below: patterns approved by FF 2026-12-15 ("patterns fine one profile per slide"; see approved_text).
+kind: registration_check
+registration_dir: "L:/FF/Nucleus_H3K27me3/06102026_jurkatsCD3plus_onPLL_testingAntibodiesH3K27me3H3K27ac_/tests/channel_registration_B2_Lz12"   # final B2 set (A, 2026-12-15)
+output: "K:/FF/PPT/PPT_autogeneration/Jurkat_H3K27_channel_alignment/old_long_versions/Jurkat_B2_channel_alignment_06102026.pptx"   # long version stays out of the main folder (director 2026-12-16)
+approved_text: "channel_alignment_B2_06102026_approved_text.yaml"
+title_size: 32
+table_size: 18                      # 9 columns: "H3K27me3" fits on one line
+well: B2
+reference: Hoechst
+marks: [H3]
+flag: {}                            # mark -> label added to its table rows and titles
+forbidden_text: ["fit not trusted"] # the deck check fails if any slide text contains these (the middle dot is always checked)
+offsets_csv: working_by_field.csv  # the model applied in the figures (H3 shift + pooled m)
+offsets_values: [mark, fov, +dx_um_at_centre, +dy_um_at_centre, +dz_um, "se_xy_um:3", "se_z_um:3", "{n_xy}, {n_z} of {n_measured}", after_xy_um_median]
+                                    # one per offsets_header entry: mark, fov, kept (= n_kept_xy of n_measured), a "{col}"
+                                    # template, or a column of offsets_csv ("+" = signed; ":3" = 3 decimals, default 2)
+side_views: separate                # director 2026-12-15 (FF's two-tiles rule); together = xz and yz on one slide
+profiles: none                     # FF 2026-12-15 (via director): line profiles "not useful"; separate | stacked still work
+order: by_cell                      # FF 2026-12-15: each cell, images first: xy of every pair, then xz, then yz
+table_position: last                # FF 2026-12-15 (via director): offsets table moves to the last slide
+text:                               # slide titles: "<cell_prefix>: <xy | side | profiles ...>" + " (<flag>)"
+  offsets_title: "{well}: offsets of each mark to {ref}, per FOV"
+  offsets_header: ["mark", "FOV", "x (μm)", "y (μm)", "z (μm)", "SE xy (μm)", "SE z (μm)", "nuclei xy, z", "xy after (μm)"]   # A's table headers (Field -> FOV)
+  offsets_footer:                   # director 2026-12-15: A's table-note wording + the earlier approved "xy after" phrase;
+                                    # one line per row; {m_pct[...]} is filled from the CSV's m column
+    - "+x right, +y down, +z up the stack; x, y at the field center."
+    - "H3: field shift plus one magnification m = {m_pct[H3]} pooled over wells A1, B1 and B2; z from the 3D fit."
+    - "SE: SD of the field's kept offsets about the model / sqrt(n). xy after: median over the FOV's nuclei."
+  cell_prefix: "{well} FOV {fov} cell {cell}, {mark} vs {ref}"
+  xy: "xy before and after"
+  side: "xz and yz before and after"
+  xz: "xz before and after"         # side_views: separate (director 2026-12-15)
+  yz: "yz before and after"         # side_views: separate (director 2026-12-15)
+  profiles: "line profiles before and after"        # profiles: stacked
+  profile_xy: "xy line profile before and after"    # profiles: separate
+  profile_z: "z line profile before and after"      # profiles: separate
+  ba_labels: [before, after]
+  profile_labels: ["xy line", "z line"]

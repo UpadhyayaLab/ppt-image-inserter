@@ -1,0 +1,114 @@
+# Naive CTL histone-mark montage deck: DNA | mark | merge at the broadest (max-area) XY slice, every experiment of
+# the naive series naive_0129_0219_0318_0422_0708_0729_1211 and every condition (FF 2026-12-09: "you need to
+# prepare montage ppt. DNA + histone mark + merge for all conditions and expt. widest/max area plane").
+# FF 2026-12-09, after the sample: "one condition per slide will be easier. say 12 nuclei per condition it should
+# build now". Order (relayed): H3K27me3 0318, H3K9me3 0422, then the other five.
+#
+# Tiles = the TCell pipeline's <mark>_nuc_3p_bz renders (MRTF-A deck's 3-panel tile style; no new rendering).
+# One condition per slide, the first 12 kept cells by id, one scale per experiment.
+# Kept cells = chromatin_features.csv rows passed through chromatin-analysis apply_cell_qc
+# (excluded_cells.csv + border_cells.csv). Condition folders and labels come from each experiment's compile config.
+# The TCell render plane equals chromatin's broadest_slice plane (checked by script for 36 cells of 0318, 2026-12-09).
+#
+# Build all:        python examples_and_configs/build_naive_histone_montage_deck.py examples_and_configs/configs/live/ctl_nucleus/naive_histone_montages.yaml
+# One experiment:   add --only <key>  (writes <output_dir>/<key>_histone_mark_montages.pptx)
+
+output: "K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/naive_histone_mark_montages/naive_0129_0219_0318_0422_0708_0729_1211_histone_mark_montages.pptx"
+output_dir: "K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/naive_histone_mark_montages"
+png_dir: "K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/cross_experiment_naive/histone_mark_montages"
+compile_configs: "C:/Users/Upadhyaya_Lab/Code/chromatin-analysis/src/postprocessing/chromark/configs"
+# Slide text approved by FF 2026-12-09 ("remove part on kept nuclei"; the footer no longer carries the count).
+approved_text: naive_histone_montages_approved_text.yaml
+cells_per_condition: 12
+cells_per_row: 3
+# Blank only the burned-in cell id, not the full bottom strip (which cut off nucleus bottoms; figure-reviewer
+# 2026-12-09). FF: "Yes, fix it"; "we should not alter existing functionality" -> opt-in, default off in the builder.
+blank_id_only: true
+
+# FF 2026-12-09: "timept labels such as 'Glass 6hr' should be twice font size" (builder moves the header into the
+# title row's right side, where 36 pt fits without touching title or tiles).
+header_font_scale: 2
+# Combined deck grouped by mark, experiments in date order, a divider (mark + dates) before each (FF 2026-12-09:
+# "you should add slides with just H3K27me3 e.g. and listing the experiment dates these are divider slides").
+sections:
+  - mark: H3K27me3
+    experiments: [h3k27me3_0129, h3k27me3_0219_naive, h3k27me3_0318_naive]
+  - mark: H3K9me3
+    experiments: [h3k9me3_0422_naive, h3k9me3_1211_naive]
+  - mark: H3K27ac
+    experiments: [h3k27ac_0708_naive, h3k27ac_0729_naive]
+
+# Representative-image options deck (FF 2026-12-09: "we need rep images showing these. we can use montage style
+# exactly! pls prepare a few options per condition. draw from that deck ... look at how they compare to others from
+# their condition wrto these measures"). Opt-in: build with --rep-options. Per condition the csv's flagged candidates
+# (6 nearest the middle on mark level in dense and in sparse DNA), in rank order, a label line per nucleus and the
+# condition medians. 2 per row (not 3) so each nucleus's label fits on one line at the model's 12 pt.
+rep_options:
+  candidates_csv: "L:/FF/fixed_cell/CTL_nucleus/tifsFixedNaiveCTLs_nucleus/chromatin-analysis-summary_naive_0129_0219_0318_0422_0708_0729_1211/mark_channel/rep_candidates_dense_sparse.csv"
+  n_candidates: 6
+  # Second label line (FF 2026-12-09, relayed): "volume 47th, aspect ratio 99th percentile" (csv pct_volume, pct_aspect_ratio).
+  second_line: true
+  cells_per_row: 2
+  output_dir: "K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/naive_histone_rep_image_options"
+  output_name: "naive_0129_0219_0318_0422_0708_0729_1211_rep_image_options.pptx"
+  png_dir: "K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/cross_experiment_naive/histone_rep_image_options"
+
+# Representative-image slides (FF 2026-12-09: "we need rep images showing these. we can use montage style exactly!";
+# after picking from the option decks: "can you make slides now"). Opt-in: build with --rep-picks. One slide per
+# experiment, FF's pick per condition (cell ids as in the option decks). Layout copies "Representative nuclei (0708):
+# flattening" (naive_..._nuc_chrom_main_20261105.pptx slide 5): time in rows, substrate in columns; null = empty.
+rep_picks:
+  output_dir: "K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/naive_histone_rep_images"
+  output_name: "naive_histone_rep_images.pptx"
+  png_dir: "K:/FF/PPT/PPT_autogeneration/CTL_Nucleus/cross_experiment_naive/histone_rep_images"
+  experiments: [h3k9me3_0422_naive, h3k27me3_0318_naive, h3k27ac_0708_naive]
+  grid:
+    h3k9me3_0422_naive: [[nonact_2hr, null, glass_6hr], [gel3_25hr, gel8_25hr, glass_25hr], [gel3_51hr, gel8_51hr, glass_50hr]]
+    h3k27me3_0318_naive: [[nonact_2hr, null, glass_6hr], [gel3_24hr, gel8_24hr, glass_24hr], [gel3_48hr, gel8_48hr, glass_48hr]]
+    h3k27ac_0708_naive: [[nonact_2hr, null, glass_6hr], [gel3_27hr, gel8_27hr, glass_27hr], [gel3_50hr, gel8_50hr, glass_50hr]]
+  cells:
+    h3k9me3_0422_naive: {nonact_2hr: 57, glass_6hr: 9, gel3_25hr: 97, gel8_25hr: 65, glass_25hr: 122, gel3_51hr: 45, gel8_51hr: 117, glass_50hr: 68}
+    h3k27ac_0708_naive: {nonact_2hr: 112, glass_6hr: 142, gel3_27hr: 3, gel8_27hr: 136, glass_27hr: 81, gel3_50hr: 55, gel8_50hr: 113, glass_50hr: 86}
+    h3k27me3_0318_naive: {nonact_2hr: 24, glass_6hr: 20, gel3_24hr: 25, gel8_24hr: 120, glass_24hr: 79, gel3_48hr: 14, gel8_48hr: 73, glass_48hr: 143}
+
+# FF decisions on the figure-reviewer points (2026-12-09, relayed), all NO change: id size "doesn't matter";
+# scale "one scale per experiment"; two-nuclei / touching-neighbor tiles "leave it"; gray boxes / slivers "accept";
+# legend vs footer "doesn't matter". Legend colors: "'DNA  H3K27me3  Merge' should be in appropriate colors cyan red white".
+
+# conditions = compile-config condition names, one slide each, in this order.
+experiments:
+  - key: h3k27me3_0318_naive
+    compile: chromark_h3k27me3_ctl_0318_naive_compilation.m
+    mark: H3K27me3
+    date: "2024-03-18"
+    conditions: [nonact_2hr, glass_6hr, gel3_24hr, gel8_24hr, glass_24hr, gel3_48hr, gel8_48hr, glass_48hr]
+  - key: h3k9me3_0422_naive
+    compile: chromark_h3k9me3_ctl_0422_naive_compilation.m
+    mark: H3K9me3
+    date: "2024-04-22"
+    conditions: [nonact_2hr, glass_6hr, gel3_25hr, gel8_25hr, glass_25hr, gel3_51hr, gel8_51hr, glass_50hr]
+  - key: h3k27me3_0129
+    compile: chromark_h3k27me3_ctl_0129_compilation.m
+    mark: H3K27me3
+    date: "2024-01-29"
+    conditions: [nonact_2hr, glass_6hr, gel3_27hr, gel8_27hr, glass_27hr, gel3_51hr, gel8_51hr, glass_51hr]
+  - key: h3k27me3_0219_naive
+    compile: chromark_h3k27me3_ctl_0219_naive_compilation.m
+    mark: H3K27me3
+    date: "2024-02-19"
+    conditions: [nonact_2hr, gel3_25hr, gel8_25hr, glass_25hr, gel3_49hr, gel8_49hr, glass_49hr]
+  - key: h3k27ac_0708_naive
+    compile: chromark_h3k27ac_ctl_0708_naive_compilation.m
+    mark: H3K27ac
+    date: "2024-07-08"
+    conditions: [nonact_2hr, glass_6hr, gel3_27hr, gel8_27hr, glass_27hr, gel3_50hr, gel8_50hr, glass_50hr]
+  - key: h3k27ac_0729_naive
+    compile: chromark_h3k27ac_ctl_0729_naive_compilation.m
+    mark: H3K27ac
+    date: "2024-07-29"
+    conditions: [nonact_2hr, glass_6hr, gel3_25hr, gel8_25hr, glass_24hr, gel3_52hr, gel8_52hr, glass_48hr]
+  - key: h3k9me3_1211_naive
+    compile: chromark_h3k9me3_ctl_1211_naive_compilation.m
+    mark: H3K9me3
+    date: "2024-12-11"
+    conditions: [nonact_2hr, nonact_4hr, gel3_4hr, gel8_4hr, glass_4hr, gel3_24hr, gel8_24hr, glass_24hr, glass_48hr]

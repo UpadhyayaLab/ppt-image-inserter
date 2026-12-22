@@ -1,0 +1,6 @@
+# Approved slide text for the A1 H3K27me3 vs H3K27ac invagination-ratio deck. Add a line ONLY with its source.
+exact:
+- text: 'A1 H3K27me3 vs H3K27ac: invagination / periphery ratio (0.25 μm)'
+  source: 'director "Histone marks analysis with Cellpose" 2026-12-16: FF''s approved title pattern with both marks named'
+- text: 'aligned, n = 10, rho = 0.07, p = 0.86'
+  source: 'director "Histone marks analysis with Cellpose" 2026-12-16, FF "Yes, add to label"; n, rho, p as in the figure''s legend (n=10, rho=0.07, p=0.86)'

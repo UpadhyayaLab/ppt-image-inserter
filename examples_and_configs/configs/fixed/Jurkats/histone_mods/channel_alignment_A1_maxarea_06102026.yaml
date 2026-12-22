@@ -1,0 +1,29 @@
+# A1 channel-alignment deck, grid layout FF approved 2026-12-16 ("looks good except that which slices these are
+# needs to be clearly stated"; "it would make more sense to show the xz and yz slices of max axrea"), via director
+# "Histone marks analysis with Cellpose". Text-free tiles at the slices of maximal nucleus area from
+# "Channel alignment to Hoechst: A1 (implementer)". Offsets table last, from channel_alignment_A1_06102026.yaml.
+# Build: python examples_and_configs/insert_channel_misalignment_slides.py --config <this file> --export <EXP>/tests/deck_png_channel_alignment_A1_maxarea_20261216
+kind: registration_grid
+well: A1
+output: K:/FF/PPT/PPT_autogeneration/Jurkat_H3K27_channel_alignment/Jurkat_A1_H3K27me3_H3K27ac_channel_alignment.pptx
+approved_text: channel_alignment_A1_06102026_approved_text.yaml
+title_size: 32
+tiles_index: L:/FF/Nucleus_H3K27me3/06102026_jurkatsCD3plus_onPLL_testingAntibodiesH3K27me3H3K27ac_/tests/alignment_deck_bare_tiles_fixedcolors_copies/A1/tile_index.csv
+table_from: channel_alignment_A1_06102026.yaml
+rows:
+  - {key: before, label: Before}
+  - {key: after, label: After}
+bar: {text: "5 μm", place: above}
+forbidden_text: ["fit not trusted"]
+# One color per channel (FF 2026-12-16: "magenta (H3K27me3), green, white (Hoechst)"; H3 green). Tiles and bar box: alignment implementer, fixed-color set.
+# "After" tiles from the written whole-voxel copies the analysis used (FF "ok" 2026-12-16).
+# Header text: magenta as displayed; green darkened to (0, 150, 0); white written dark gray (64, 64, 64) to read on white.
+# Header colors come from the index (channel1_rgb, channel2_rgb); display RGB -> header text RGB:
+header_text_colors: {"1 0 1": [255, 0, 255], "0 1 0": [0, 150, 0], "1 1 1": [64, 64, 64]}
+pairs:
+  - {a: H3K27me3, b: Hoechst, tag: H3K27me3_vs_Hoechst}
+  - {a: H3K27ac, b: Hoechst, tag: H3K27ac_vs_Hoechst}
+  - {a: H3K27me3, b: H3K27ac, tag: H3K27me3_vs_H3K27ac}
+slides:
+  - {title: "{well} cell {cell}: xy at the slice of maximal area", views: [xy]}
+  - {title: "{well} cell {cell}: xz and yz at the slices of maximal area", views: [xz, yz]}

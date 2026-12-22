@@ -19,8 +19,21 @@ printed, so the titles cannot drift from the reports.
 Usage:
     conda run -n PPT_editing python examples_and_configs/insert_channel_misalignment_slides.py
     ... --list     # dry run: print every slide title and source, build nothing
+
+Other data sets (same slide layouts, inputs from a YAML config; without --config the MCF7 deck
+above is built exactly as before):
+    python examples_and_configs/insert_channel_misalignment_slides.py --config <deck.yaml> [--list]
+        [--out <deck.pptx>] [--export <png folder>]
+    kind: registration_check = before/after channel registration per cell, from the MATLAB
+    output folder of the nucleus channel registration (offsets_by_field.csv, per_nucleus.csv,
+    figures/). Example: configs/fixed/Jurkats/histone_mods/channel_alignment_A1_06102026.yaml
+    --export needs pywin32 (base miniforge python).
 """
 
+import argparse
+import csv
+import hashlib
+import io
 import json
 import math
 import os
@@ -30,6 +43,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import yaml
 from PIL import Image, ImageChops
 from pptx import Presentation
 from pptx.dml.color import RGBColor
@@ -106,6 +120,7 @@ FOOT_PT = 13
 BULLET_PT = 34
 SIDE_ASPECT = 1.5      # images narrower than this (w/h) go full height, title beside them
 SIDE_TEXT_W = 4.3
+TITLE_PT = None        # --config decks: one fixed title size (repo rule: 32 pt); None keeps the MCF7 sizes
 
 
 def title_pt(text):
@@ -115,12 +130,14 @@ def title_pt(text):
 
 def add_title(slide, text, pt=None):
     M.add_textbox(slide, text, MARGIN, TITLE_TOP, IMG_W, TITLE_H,
-                  font_pt=pt or title_pt(text), color=BLACK, bold=True)
+                  font_pt=pt or TITLE_PT or title_pt(text), color=BLACK, bold=True)
     box = slide.shapes[-1]
     box.text_frame.vertical_anchor = MSO_ANCHOR.MIDDLE
 
 
 def add_footer(slide, text, left=MARGIN, width=IMG_W):
+    if not text:            # --config decks may have no footer
+        return
     M.add_textbox(slide, text, left, H - FOOT_H, width, FOOT_H,
                   font_pt=FOOT_PT, color=GREY, align=PP_ALIGN.RIGHT)
 
@@ -165,17 +182,19 @@ def pair_slide(prs, title, imgs, labels, source):
         return s
     ncol = len(imgs)
     col_w = (IMG_W - (ncol - 1) * gap) / ncol
+    lab_h = 0.5 if any(labels) else 0.0     # --config decks: images that carry their own labels
     for i, (img, lab) in enumerate(zip(imgs, labels)):
         left = MARGIN + i * (col_w + gap)
-        M.add_textbox(s, lab, left, IMG_TOP, col_w, 0.5, font_pt=24, color=BLUE, bold=True)
-        M.add_image_in_box(s, str(img), left, IMG_TOP + 0.5, col_w, IMG_H - 0.5)
+        if lab:
+            M.add_textbox(s, lab, left, IMG_TOP, col_w, 0.5, font_pt=24, color=BLUE, bold=True)
+        M.add_image_in_box(s, str(img), left, IMG_TOP + lab_h, col_w, IMG_H - lab_h)
     add_footer(s, source)
     return s
 
 
-def text_slide(prs, title, bullets, source=""):
+def text_slide(prs, title, bullets, source="", bold=False):
     s = M._new_slide(prs)
-    add_title(s, title, pt=40)
+    add_title(s, title, pt=TITLE_PT or 40)      # --config decks: the fixed title size
     box = s.shapes.add_textbox(Inches(MARGIN + 0.4), Inches(IMG_TOP + 0.2),
                                Inches(IMG_W - 0.8), Inches(IMG_H - 0.3))
     tf = box.text_frame
@@ -189,18 +208,20 @@ def text_slide(prs, title, bullets, source=""):
         r = p.runs[0]
         r.font.size = Pt(BULLET_PT - 4 if sub else BULLET_PT)
         r.font.color.rgb = GREY if sub else BLACK
+        if bold and not sub:                        # build-decks skill: main bullets bold (explainer decks)
+            r.font.bold = True
     if source:
         add_footer(s, source)
     return s
 
 
-def table_slide(prs, title, header, rows, source):
+def table_slide(prs, title, header, rows, source, pt=None, note_pt=14):
     s = M._new_slide(prs)
     add_title(s, title)
     nr, nc = len(rows) + 1, len(header)
     row_h = min(0.62, (IMG_H - 0.2) / nr)
     tw = min(IMG_W, 3.9 * nc)
-    tpt = 26 if nr <= 7 else 22
+    tpt = pt or (26 if nr <= 7 else 22)
     shape = s.shapes.add_table(nr, nc, Inches((W - tw) / 2), Inches(IMG_TOP + 0.15),
                                Inches(tw), Inches(row_h * nr))
     tbl = shape.table
@@ -216,7 +237,19 @@ def table_slide(prs, title, header, rows, source):
                 for r in p.runs:
                     r.font.size = Pt(tpt)
                     r.font.bold = (i == 0 or j == 0)
-    add_footer(s, source)
+    if isinstance(source, (list, tuple)):   # --config decks: a note of several lines under the table
+        nh = 0.3 * len(source) * note_pt / 14
+        box = s.shapes.add_textbox(Inches(MARGIN), Inches(H - nh - 0.1), Inches(IMG_W), Inches(nh))
+        tf = box.text_frame
+        tf.word_wrap = True
+        for k, line in enumerate(source):
+            p = tf.paragraphs[0] if k == 0 else tf.add_paragraph()
+            p.text = line
+            p.alignment = PP_ALIGN.LEFT
+            p.runs[0].font.size = Pt(note_pt)
+            p.runs[0].font.color.rgb = GREY
+    else:
+        add_footer(s, source)
     return s
 
 
@@ -307,7 +340,7 @@ def beadgrid_slide(prs, title, key, f, rows_i, source):
 
 def equation_slide(prs, title, eq_lines, defs):
     s = M._new_slide(prs)
-    add_title(s, title, pt=40)
+    add_title(s, title, pt=TITLE_PT or 40)      # --config decks: the fixed title size
     eb = s.shapes.add_textbox(Inches(MARGIN), Inches(IMG_TOP + 0.3), Inches(IMG_W), Inches(1.2))
     ep = eb.text_frame.paragraphs[0]
     ep.alignment = PP_ALIGN.CENTER
@@ -347,13 +380,13 @@ def rawcorr_slide(prs, title, stem, source, which="full"):
     return s
 
 
-def beforeafter_slide(prs, title, imgs, source):
+def beforeafter_slide(prs, title, imgs, source, labels=("as recorded", "corrected")):
     s = M._new_slide(prs)
     add_title(s, title)
     gap = 0.3
     side = min((IMG_W - gap) / 2, IMG_H - 0.55)
     x0 = MARGIN + (IMG_W - (2 * side + gap)) / 2
-    for i, (img, lab) in enumerate(zip(imgs, ("as recorded", "corrected"))):
+    for i, (img, lab) in enumerate(zip(imgs, labels)):
         left = x0 + i * (side + gap)
         M.add_textbox(s, lab, left, IMG_TOP, side, 0.5, font_pt=28, color=BLACK, bold=True)
         M.add_image_in_box(s, str(img), left, IMG_TOP + 0.5, side, side)
@@ -1234,10 +1267,715 @@ def build_plan():
     return S
 
 
+# ---------------------------------------------------------------------------
+# Other data sets: --config <yaml>
+# ---------------------------------------------------------------------------
+REG_VIEWS = ("xy", "xz", "yz")
+REG_PROFILES = ("profile_xy", "profile_z")
+
+
+# offsets table: one entry per column; mark, fov, kept, or a "{col}" template, or a column of the offsets CSV (config offsets_csv, default offsets_by_field.csv; "+" = signed)
+OFFSETS_VALUES = ["mark", "fov", "+shift_dx_um", "+shift_dy_um", "+dz_um_mean", "kept", "after_shift_xy_um_median"]
+
+
+def _offsets_cell(v, r, mk, flag):
+    if v == "mark":
+        return mk + (" ({})".format(flag[mk]) if mk in flag else "")
+    if v == "fov":
+        return r["fov"]
+    if v == "kept":
+        return "{} of {}".format(r["n_kept_xy"], r["n_measured"])
+    if "{" in v:                      # text built from CSV columns, e.g. "{n_xy}, {n_z} of {n_measured}"
+        return v.format(**r)
+    col, nd = _col_digits(v)
+    if v.startswith("+"):
+        return "{:+.{}f}".format(float(r[col]), nd).replace("-", "−")
+    return "{:.{}f}".format(float(r[col]), nd)
+
+
+def _col_digits(v):
+    """'+se_xy_um:3' -> ('se_xy_um', 3); decimals default 2."""
+    col, _, nd = v.lstrip("+").partition(":")
+    return col, int(nd) if nd else 2
+
+
+def _offsets_table(cfg):
+    """The offsets table slide of a registration_check config (one row per mark and FOV, from offsets_csv)."""
+    reg = Path(cfg["registration_dir"])
+    well, ref, marks = cfg["well"], cfg["reference"], cfg["marks"]
+    flag = cfg.get("flag", {}) or {}
+    T = cfg["text"]
+    with open(reg / cfg.get("offsets_csv", "offsets_by_field.csv"), encoding="utf-8") as fh:
+        off = list(csv.DictReader(fh))
+    vals = cfg.get("offsets_values", OFFSETS_VALUES)
+    if len(vals) != len(T["offsets_header"]):
+        sys.exit("offsets_values has {} entries, offsets_header {}".format(len(vals), len(T["offsets_header"])))
+    rows = []
+    for mk in marks:
+        for r in sorted((r for r in off if r["channel"] == mk), key=lambda r: int(r["fov"])):
+            rows.append([_offsets_cell(v, r, mk, flag) for v in vals])
+    note = T["offsets_footer"]
+    if isinstance(note, list):        # several lines; "{m_pct[<mark>]}" = that mark's m column of the CSV, in %
+        m_pct = {r["channel"]: "{:+.3f}%".format(100 * float(r["m"])) for r in off if "m" in r}
+        note = [line.format(m_pct=m_pct) for line in note]
+    table = ("table", T["offsets_title"].format(well=well, ref=ref), T["offsets_header"], rows,
+             note, cfg.get("table_size", 20))
+    return table
+
+
+def registration_plan(cfg):
+    """kind: registration_check. Offsets table from offsets_by_field.csv, then per mark, per cell
+    (cells from per_nucleus.csv): xy before | after, xz and yz before | after, line profiles.
+    Every image is a MATLAB figure from <registration_dir>/figures; nothing is drawn here.
+    Returns (plan, missing image paths)."""
+    reg = Path(cfg["registration_dir"])
+    fig = reg / "figures"
+    well, ref = cfg["well"], cfg["reference"]
+    flag = cfg.get("flag", {}) or {}          # mark -> label kept next to it, e.g. "fit not trusted"
+    T = cfg["text"]
+    table = _offsets_table(cfg)
+    with open(reg / "per_nucleus.csv", encoding="utf-8") as fh:
+        cells = sorted({(int(r["fov"]), int(r["cell"])) for r in csv.DictReader(fh)})
+    side, prof_mode = cfg.get("side_views", "together"), cfg.get("profiles", "stacked")
+    missing, groups = [], {}          # (pair index, cell) -> {"xy" | "side" | "xz" | "yz" | "prof": [slides]}
+    for k, pr in enumerate(_pairs(cfg)):
+        for f, c in cells:
+            # one PNG per view, before | after side by side, labeled inside the figure
+            view = {v: _fig_path(fig, f, c, pr, v) for v in _reg_views(cfg)}
+            missing += [p for p in view.values() if not p.exists()]
+            pre = T["cell_prefix"].format(well=well, fov=f, cell=c, mark=pr["mark"], ref=pr["ref"]) + ": "
+            suf = " ({})".format(flag[pr["mark"]]) if pr["mark"] in flag else ""
+            g = {"xy": [("pair", pre + T["xy"] + suf, [view["xy"]], [""], "")]}
+            if side == "together":                                  # xz and yz on one slide
+                g["side"] = [("pair", pre + T["side"] + suf, [view["xz"], view["yz"]], ["", ""], "")]
+            else:                                                   # "separate": one slide each
+                for v in ("xz", "yz"):
+                    g[v] = [("pair", pre + T[v] + suf, [view[v]], [""], "")]
+            if prof_mode == "stacked":                              # both profiles on one slide
+                g["prof"] = [("pair", pre + T["profiles"] + suf, [view[p] for p in REG_PROFILES],
+                              T["profile_labels"], "")]
+            elif prof_mode == "separate":                           # one profile per slide, full width
+                g["prof"] = [("image", pre + T[p] + suf, view[p], "") for p in REG_PROFILES]
+            groups[k, (f, c)] = g
+    npair = len(_pairs(cfg))
+    order = ["xy"] + (["side"] if side == "together" else ["xz", "yz"]) + ["prof"]
+    plan = []
+    if cfg.get("order", "by_mark") == "by_cell":    # each cell: xy of every pair, then xz, then yz (FF 2026-12-15)
+        for cell in cells:
+            for name in order:
+                for k in range(npair):
+                    plan += groups[k, cell].get(name, [])
+    else:                                           # each pair (mark): every cell with all its views
+        for k in range(npair):
+            for cell in cells:
+                for name in order:
+                    plan += groups[k, cell].get(name, [])
+    plan = plan + [table] if cfg.get("table_position", "first") == "last" else [table] + plan
+    gone = set(missing)
+    plan = [s for s in plan if not any((isinstance(a, Path) and a in gone) or
+                                       (isinstance(a, list) and any(isinstance(p, Path) and p in gone for p in a))
+                                       for a in s)]
+    return plan, cells, missing
+
+
+def _pairs(cfg):
+    """Image pairs: config `pairs` [{mark, ref, tag, folder}] (tag = the file-name part, default the mark;
+    folder = prefix of the view folder, e.g. "pair_" for figures/pair_xy), else each mark of `marks` against
+    `reference`."""
+    out = cfg.get("pairs") or [{"mark": m, "ref": cfg["reference"]} for m in cfg["marks"]]
+    return [dict(p, tag=p.get("tag", p["mark"]), ref=p.get("ref", cfg["reference"]), folder=p.get("folder", ""))
+            for p in out]
+
+
+def _reg_views(cfg):
+    return REG_VIEWS + (() if cfg.get("profiles", "stacked") == "none" else REG_PROFILES)
+
+
+def _fig_path(fig, f, c, pr, v):
+    return fig / (pr["folder"] + v) / "{}_{}_{}_{}.png".format(f, c, pr["tag"], v)
+
+
+def check_registration_deck(path, cfg, cells):
+    """Script check of the saved deck: every source figure of every cell and mark is on a slide whose
+    title names that cell and mark, and every number in the offsets table equals offsets_by_field.csv
+    (to the 2 decimals shown). Returns problem lines."""
+    from pptx import Presentation as _P
+    prs = _P(str(path))
+    reg = Path(cfg["registration_dir"])
+    fig = reg / "figures"
+    T = cfg["text"]
+    slides = []
+    for s in prs.slides:
+        title = s.shapes[0].text_frame.text if s.shapes[0].has_text_frame else ""
+        blobs = {hashlib.md5(sh.image.blob).hexdigest() for sh in s.shapes if sh.shape_type == 13}
+        slides.append((title, blobs, s))
+    md5 = lambda p: hashlib.md5(Path(p).read_bytes()).hexdigest()
+    probs, n_ok = [], 0
+    for pr in _pairs(cfg):
+        for f, c in cells:
+            pre = T["cell_prefix"].format(well=cfg["well"], fov=f, cell=c, mark=pr["mark"], ref=pr["ref"]) + ":"
+            want = [_fig_path(fig, f, c, pr, v) for v in _reg_views(cfg)]
+            for p in want:
+                h = md5(p) if p.exists() else None
+                if h and any(t.startswith(pre) and h in b for t, b, _ in slides):
+                    n_ok += 1
+                else:
+                    probs.append("missing on its cell's slide: " + p.name)
+    tab = [s for t, b, s in slides if any(sh.has_table for sh in s.shapes)]
+    with open(reg / cfg.get("offsets_csv", "offsets_by_field.csv"), encoding="utf-8") as fh:
+        off = {(r["channel"], r["fov"]): r for r in csv.DictReader(fh)}
+    vals = cfg.get("offsets_values", OFFSETS_VALUES)
+    cols = [(_col_digits(v), j) for j, v in enumerate(vals) if v not in ("mark", "fov", "kept") and "{" not in v]
+    tmpl = [(v, j) for j, v in enumerate(vals) if "{" in v]
+    j_kept = vals.index("kept") if "kept" in vals else None
+    n_num = 0
+    if len(tab) != 1:
+        probs.append("expected 1 table slide, found {}".format(len(tab)))
+    else:
+        tbl = next(sh for sh in tab[0].shapes if sh.has_table).table
+        seen = set()
+        for i in range(1, len(tbl.rows)):
+            cell = [tbl.cell(i, j).text for j in range(len(tbl.columns))]
+            key = (cell[vals.index("mark")].split(" (")[0], cell[vals.index("fov")])
+            seen.add(key)
+            r = off.get(key)
+            if r is None:
+                probs.append("table row not in the CSV: {}".format(cell[:2]))
+                continue
+            for (name, nd), j in cols:
+                shown = float(cell[j].replace("−", "-"))
+                n_num += 1
+                if abs(shown - float(r[name])) > 0.5 * 10 ** -nd + 1e-9:
+                    probs.append("table {} FOV {} {}: slide {} vs CSV {}".format(key[0], key[1], name, cell[j], r[name]))
+            for v, j in tmpl:
+                n_num += 1
+                if cell[j] != v.format(**r):
+                    probs.append("table {} FOV {}: slide {!r} vs CSV {!r}".format(key[0], key[1], cell[j], v.format(**r)))
+            if j_kept is not None:
+                n_num += 1
+                if cell[j_kept] != "{} of {}".format(r["n_kept_xy"], r["n_measured"]):
+                    probs.append("table {} FOV {} kept: slide {!r} vs CSV {} of {}".format(
+                        key[0], key[1], cell[j_kept], r["n_kept_xy"], r["n_measured"]))
+        want_rows = {k for k in off if k[0] in cfg["marks"]}
+        if seen != want_rows:
+            probs.append("table rows differ from the CSV: missing {}, extra {}".format(
+                sorted(want_rows - seen), sorted(seen - want_rows)))
+    # FF 2026-12-15: "do not use dot symbol in writing" -- no middle dot anywhere in slide text, tables included
+    # (lint_presentation skips slide 1 and table cells); plus the config's forbidden_text
+    bad = ["·"] + list(cfg.get("forbidden_text", []) or [])
+    n_bad = {b: 0 for b in bad}
+    for n, (_, _, s) in enumerate(slides, 1):
+        for sh in s.shapes:
+            texts = [sh.text_frame.text] if sh.has_text_frame else []
+            if sh.has_table:
+                texts += [c.text for row in sh.table.rows for c in row.cells]
+            for t in texts:
+                for b in bad:
+                    if b in t:
+                        n_bad[b] += t.count(b)
+                        probs.append("slide {}: {!r} in {!r}".format(n, b, t[:60]))
+    print("[check] forbidden text in slides (titles, footers, tables): {}".format(
+        ", ".join("{!r} {}".format(b, k) for b, k in n_bad.items())))
+    print("[check] {} of {} cell figures found on their cell's slides; {} table values compared with the CSV; "
+          "{} problem(s)".format(n_ok, len(_pairs(cfg)) * len(cells) * len(_reg_views(cfg)), n_num, len(probs)))
+    for p in probs:
+        print("  [check] " + p)
+    return probs
+
+
+# ---------------------------------------------------------------------------
+# kind: registration_grid -- one cell per pair of slides: rows before/after, one column per pair (and view)
+# ---------------------------------------------------------------------------
+GRID_TITLE_H = 0.75
+GRID_HEAD_PT = 24       # pair headers
+GRID_SUB_PT = 20        # xz / yz labels under a pair header
+GRID_ROW_PT = 24        # Before / After
+GRID_ROW_W = 1.25
+GRID_GAP = 0.08         # between the views of one pair
+GRID_PAIR_GAP = 0.22    # between pairs
+
+
+def _rgb(v):
+    return RGBColor(*v) if v else BLACK
+
+
+def _header_box(slide, runs, left, top, width, height, pt):
+    """One centered line whose runs carry their own colors (channel names in their display color)."""
+    box = slide.shapes.add_textbox(Inches(left), Inches(top), Inches(width), Inches(height))
+    tf = box.text_frame
+    tf.word_wrap = True
+    tf.vertical_anchor = MSO_ANCHOR.BOTTOM
+    for m in ("margin_left", "margin_right", "margin_top", "margin_bottom"):
+        setattr(tf, m, Inches(0.02))
+    p = tf.paragraphs[0]
+    p.alignment = PP_ALIGN.CENTER
+    for text, rgb in runs:
+        r = p.add_run()
+        r.text = text
+        r.font.size = Pt(pt)
+        r.font.bold = True
+        r.font.color.rgb = _rgb(rgb)
+    return box
+
+
+def grid_slide(prs, title, spec):
+    """spec: pairs [{runs, cols: [{label, tiles: [path per row]}]}], rows [label], bar {col, row, box_px, text, ...}.
+    Every tile is drawn at ONE scale (inches per pixel), the largest the grid allows, centered in its cell,
+    so a scale bar in one tile holds for all of them."""
+    s = M._new_slide(prs)
+    M.add_textbox(s, title, MARGIN, TITLE_TOP, IMG_W, GRID_TITLE_H, font_pt=TITLE_PT or 32, color=BLACK, bold=True)
+    s.shapes[-1].text_frame.vertical_anchor = MSO_ANCHOR.MIDDLE
+    pairs, rows = spec["pairs"], spec["rows"]
+    cols = [c for p in pairs for c in p["cols"]]
+    sub = any(c.get("label") for c in cols)
+    head_h = 0.5 + (0.4 if sub else 0.0)
+    top0 = TITLE_TOP + GRID_TITLE_H + 0.02 + head_h
+    note = spec.get("note") or []          # optional label lines under the tiles (explainer decks); none = unchanged
+    note_h = 0.42 * len(note)
+    avail_h = H - top0 - MARGIN - (len(rows) - 1) * GRID_GAP - note_h
+    sizes = {}
+    for c in cols:
+        for t in c["tiles"]:
+            with Image.open(t) as im:
+                sizes[t] = im.size
+    # widest tile of each column sets the column width; tallest of each row the row height; one scale for all
+    cw = [max(sizes[t][0] for t in c["tiles"]) for c in cols]
+    rh = [max(sizes[c["tiles"][r]][1] for c in cols) for r in range(len(rows))]
+    # each pair gets a slot at least as wide as its header text (one line, ~0.53 em per character at 24 pt bold),
+    # so narrow tiles never wrap or overlap the headers; the widest tile scale that fits both ways
+    hdr_w = [sum(len(t) for t, _ in p["runs"]) * 0.53 * GRID_HEAD_PT / 72 + 0.15 for p in pairs]
+    ci, pcw = 0, []
+    for p in pairs:
+        pcw.append(cw[ci:ci + len(p["cols"])])
+        ci += len(p["cols"])
+    gaps_in = [(len(p["cols"]) - 1) * GRID_GAP for p in pairs]
+    room = W - 2 * MARGIN - GRID_ROW_W - (len(pairs) - 1) * GRID_PAIR_GAP
+
+    def total_w(k):
+        return sum(max(sum(c) * k + g, hw) for c, g, hw in zip(pcw, gaps_in, hdr_w))
+    k = avail_h / sum(rh)
+    if total_w(k) > room:                   # width-limited: shrink until the slots fit
+        lo, hi = 0.0, k
+        for _ in range(50):
+            mid = (lo + hi) / 2
+            lo, hi = (mid, hi) if total_w(mid) <= room else (lo, mid)
+        k = lo
+    slots = [max(sum(c) * k + g, hw) for c, g, hw in zip(pcw, gaps_in, hdr_w)]
+    used_w = sum(slots) + (len(pairs) - 1) * GRID_PAIR_GAP
+    top0 += (avail_h - sum(rh) * k) / 2                     # center the block (labels + tiles) on the slide
+    x = max(MARGIN, (W - GRID_ROW_W - used_w) / 2) + GRID_ROW_W
+    x_grid = x
+    lefts, ci = [], 0
+    for pi, p in enumerate(pairs):
+        slot_left = x
+        x += (slots[pi] - (sum(pcw[pi]) * k + gaps_in[pi])) / 2   # tiles centered in the slot
+        for j, c in enumerate(p["cols"]):
+            lefts.append(x)
+            if c.get("label"):
+                M.add_textbox(s, c["label"], x, top0 - 0.42, cw[ci] * k, 0.4, font_pt=GRID_SUB_PT, color=BLACK)
+            x += cw[ci] * k + (GRID_GAP if j < len(p["cols"]) - 1 else 0)
+            ci += 1
+        _header_box(s, p["runs"], slot_left - GRID_PAIR_GAP / 2, top0 - head_h, slots[pi] + GRID_PAIR_GAP, 0.5,
+                    GRID_HEAD_PT)
+        x = slot_left + slots[pi] + GRID_PAIR_GAP
+    y = top0
+    pics = {}
+    for r, lab in enumerate(rows):
+        M.add_textbox(s, lab, x_grid - GRID_ROW_W, y, GRID_ROW_W - 0.08, rh[r] * k, font_pt=GRID_ROW_PT, color=BLACK, bold=True,
+                      align=PP_ALIGN.RIGHT)
+        s.shapes[-1].text_frame.vertical_anchor = MSO_ANCHOR.MIDDLE
+        for ci, c in enumerate(cols):
+            t = c["tiles"][r]
+            w, h = sizes[t][0] * k, sizes[t][1] * k
+            px, py = lefts[ci] + (cw[ci] * k - w) / 2, y + (rh[r] * k - h) / 2
+            s.shapes.add_picture(str(t), Inches(px), Inches(py), Inches(w), Inches(h))
+            pics[(r, ci)] = (px, py)
+        y += rh[r] * k + GRID_GAP
+    bar = spec.get("bar")
+    if bar:   # label beside the bar drawn in one tile; bar box in that tile's pixels
+        px, py = pics[(bar["row"], bar["col"])]
+        x0, y0, x1, y1 = bar["box_px"]
+        bw, bh, pt = 1.2, 0.36, bar.get("size", 18)
+        place = bar.get("place", "above")
+        if place == "above":          # over the bar, left ends aligned (inside the tile)
+            bx, by, al = px + x0 * k, py + y0 * k - bh, PP_ALIGN.LEFT
+        elif place == "right":
+            bx, by, al = px + x1 * k + 0.04, py + (y0 + y1) / 2 * k - bh / 2, PP_ALIGN.LEFT
+        else:                         # left
+            bx, by, al = px + x0 * k - bw - 0.04, py + (y0 + y1) / 2 * k - bh / 2, PP_ALIGN.RIGHT
+        M.add_textbox(s, bar["text"], bx, by, bw, bh, font_pt=pt, color=_rgb(bar.get("color", (255, 255, 255))),
+                      bold=True, align=al)
+        tf = s.shapes[-1].text_frame
+        tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+        tf.vertical_anchor = MSO_ANCHOR.BOTTOM if place == "above" else MSO_ANCHOR.MIDDLE
+    for i, line in enumerate(note):        # label lines, centered under the grid
+        M.add_textbox(s, line, MARGIN, y + 0.05 + 0.42 * i, IMG_W, 0.42, font_pt=20, color=BLACK, align=PP_ALIGN.CENTER)
+    return s
+
+
+def _index_text_colors(cfg, look, f, c, pr):
+    """Header text color of each channel of a pair, from the index columns channel1_rgb / channel2_rgb
+    ("H3K27me3 [1 0 1]") of that cell's tiles, through cfg header_text_colors (display RGB -> text RGB, e.g. white
+    -> dark gray). Stops if the index names other channels, disagrees between tiles, or has an unmapped color."""
+    recs = [r for k, r in look.items() if k[:3] == (f, c, "{} vs {}".format(pr["a"], pr["b"]))]
+    out = {}
+    for col, name in (("channel1_rgb", pr["a"]), ("channel2_rgb", pr["b"])):
+        vals = {r[col].strip() for r in recs}
+        if len(vals) != 1:
+            sys.exit("cell {}_{} {}: {} differs between tiles: {}".format(f, c, pr["tag"], col, sorted(vals)))
+        ch, _, rgb = vals.pop().partition("[")
+        if ch.strip() != name:
+            sys.exit("cell {}_{}: {} names {!r}, the config pair says {!r}".format(f, c, col, ch.strip(), name))
+        key = " ".join(rgb.rstrip("]").split())
+        tmap = {" ".join(str(k).split()): v for k, v in cfg["header_text_colors"].items()}
+        if key not in tmap:
+            sys.exit("display color [{}] of {} has no header_text_colors entry".format(key, name))
+        out[name] = tmap[key]
+    return out
+
+
+def grid_plan(cfg):
+    """Slides from a registration_grid config. Tiles come from `tiles_index` (a CSV with fov, cell, pair
+    "<a> vs <b>", view, state, png, has_5um_bar and optional bar_x0..bar_y1; every cell in it, in order) or, for
+    one cell, from cfg['tile'].format(view, tag, row, fov, cell) in tiles_dir. For each cell, one slide per
+    entry of `slides` (title formatted with well, fov, cell). `table_from`: a registration_check config whose
+    offsets table goes last. Returns (plan, wanted tiles, missing tiles)."""
+    colors = cfg.get("colors", {})
+    rows = cfg["rows"]
+    look = None
+    if cfg.get("tiles_index"):
+        with open(cfg["tiles_index"], encoding="utf-8") as fh:
+            idx = list(csv.DictReader(fh))
+        look = {(int(r["fov"]), int(r["cell"]), r["pair"], r["view"], r["state"]): r for r in idx}
+        cells = sorted({(int(r["fov"]), int(r["cell"])) for r in idx}, key=lambda fc: fc[1])   # by cell id (unique per well; titles show only the id)
+        if cfg.get("cells"):        # optional [[fov, cell], ...]: only these cells of the index (explainer decks)
+            cells = [fc for fc in cells if list(fc) in [list(x) for x in cfg["cells"]]]
+    else:
+        cells = [(cfg["fov"], cfg["cell"])]
+    plan, missing, wanted = [], [], []
+    for f, c in cells:
+        for sl in cfg["slides"]:
+            title = sl["title"].format(well=cfg.get("well", ""), fov=f, cell=c)
+            pairs, bar, ncol = [], sl.get("bar"), 0
+            for pr in cfg["pairs"]:
+                pc = dict(colors, **pr.get("colors", {}))
+                if look is not None and "channel1_rgb" in idx[0]:   # header colors from the tiles' own index
+                    pc.update(_index_text_colors(cfg, look, f, c, pr))
+                runs = [(pr["a"], pc.get(pr["a"])), (" / ", None), (pr["b"], pc.get(pr["b"]))]
+                cols = []
+                for v in sl["views"]:
+                    tiles = []
+                    for ri, r in enumerate(rows):
+                        rec = None
+                        if look is not None:
+                            rec = look.get((f, c, "{} vs {}".format(pr["a"], pr["b"]), v, r["key"]))
+                            t = Path(rec["png"]) if rec else Path("<not in index> {}_{}_{}_{}_{}".format(f, c, pr["tag"], v, r["key"]))
+                        else:
+                            t = Path(cfg["tiles_dir"]) / cfg["tile"].format(view=v, tag=pr["tag"], row=r["key"], fov=f, cell=c)
+                        tiles.append(t)
+                        wanted.append((title, ncol, ri, t))
+                        if not t.exists():
+                            missing.append(t)
+                        elif bar is None and rec and rec.get("has_5um_bar") == "1":   # first tile that carries the bar
+                            if rec.get("bar_x0") not in (None, "", "NaN"):
+                                box = [int(float(rec[k])) for k in ("bar_x0", "bar_y0", "bar_x1", "bar_y1")]
+                            else:   # cfg bar_from_bottom: [x0, rows above the bottom of y0, x1, of y1]
+                                x0, d0, x1, d1 = cfg["bar_from_bottom"]
+                                h = int(rec["height_px"])
+                                box = [x0, h - d0, x1, h - d1]
+                            bar = dict(cfg.get("bar", {}), row=ri, col=ncol, box_px=box)
+                    cols.append({"label": v if len(sl["views"]) > 1 else "", "tiles": tiles})
+                    ncol += 1
+                pairs.append({"runs": runs, "cols": cols})
+            spec = {"pairs": pairs, "rows": [r["label"] for r in rows]}
+            if bar:
+                spec["bar"] = bar
+            if not any(t in missing for col in (cc for p in pairs for cc in p["cols"]) for t in col["tiles"]):
+                plan.append(("grid", title, spec))
+    if cfg.get("table_from"):
+        tcfg = yaml.safe_load((Path(cfg["_dir"]) / cfg["table_from"]).read_text(encoding="utf-8"))
+        cfg["_table_cfg"] = tcfg
+        plan.append(_offsets_table(tcfg))
+    return plan, wanted, missing
+
+
+def check_grid_deck(path, cfg, wanted):
+    """Each tile on its slide, in its row and column (pictures sorted top-to-bottom, left-to-right);
+    one scale per slide; no forbidden text."""
+    prs = Presentation(str(path))
+    probs = []
+    by_title = {}
+    for n, sl in enumerate(prs.slides, 1):
+        title = sl.shapes[0].text_frame.text if sl.shapes and sl.shapes[0].has_text_frame else ""
+        pics = [sh for sh in sl.shapes if sh.shape_type == 13]
+        by_title[title] = (n, pics)
+        scales = []
+        for sh in pics:
+            with Image.open(io.BytesIO(sh.image.blob)) as im:
+                scales += [sh.width / im.width, sh.height / im.height]
+        if scales and max(scales) / min(scales) > 1.002:
+            probs.append("slide {}: tiles not at one scale ({:.3f} to {:.3f} EMU/px)".format(n, min(scales), max(scales)))
+        for sh in sl.shapes:
+            texts = [sh.text_frame.text] if sh.has_text_frame else []
+            for bad in ["·"] + list(cfg.get("forbidden_text", [])):
+                if any(bad in t for t in texts):
+                    probs.append("slide {}: {!r} in {!r}".format(n, bad, texts[0][:60]))
+    ok = 0
+    for title, ci, ri, t in wanted:
+        if title not in by_title:
+            probs.append("no slide titled {!r}".format(title))
+            continue
+        n, pics = by_title[title]
+        mids = sorted(p.top + p.height / 2 for p in pics)
+        row_of = lambda p: sum(1 for a, b in zip(mids, mids[1:]) if b - a > 91440 and b <= p.top + p.height / 2)
+        grid = sorted(pics, key=lambda p: (row_of(p), p.left))
+        ncol = len(pics) // (row_of(grid[-1]) + 1) if pics else 1
+        want = hashlib.md5(Path(t).read_bytes()).hexdigest()
+        at = grid[ri * ncol + ci] if ri * ncol + ci < len(grid) else None
+        if at is not None and hashlib.md5(at.image.blob).hexdigest() == want:
+            ok += 1
+        else:
+            probs.append("slide {}: {} not at row {} column {}".format(n, Path(t).name, ri + 1, ci + 1))
+    print("[check] {}/{} tiles at their row and column; {} problem(s)".format(ok, len(wanted), len(probs)))
+    for p in probs:
+        print("  [check] " + p)
+    return probs
+
+
+def _check_table(sl):
+    """Explainer table from the written-copy checks (channels_registered_check_fields.csv of every well): one row
+    per mark, each column the range (min to max over its FOVs) of one CSV column, to sl['digits'] decimals."""
+    by = {}
+    for f in sorted(Path(sl["check_root"]).glob("*/channels_registered_check_fields.csv")):
+        well = f.parent.name[:2]
+        with open(f, encoding="utf-8") as fh:
+            for r in csv.DictReader(fh):
+                by.setdefault(r["channel"], []).append((well, r))
+    rows = []
+    for mk in sl["marks"]:
+        recs = by.get(mk)
+        if not recs:
+            sys.exit("check table: no rows for {} under {}".format(mk, sl["check_root"]))
+        row = [mk, ", ".join(sorted({w for w, _ in recs}))]
+        for col in sl["columns"]:
+            v = [float(r[col]) for _, r in recs if r[col] not in ("", "NaN")]
+            row.append("{:.{d}f} to {:.{d}f}".format(min(v), max(v), d=sl.get("digits", 2)))
+        rows.append(row)
+    return ("table", sl["title"], sl["header"], rows, sl.get("note", ""), sl.get("size", 24), sl.get("note_size", 20))
+
+
+def explainer_plan(cfg):
+    """kind: registration_explainer. One entry of `slides` per slide, in order; `type`:
+    grid (one cell's tiles from a tiles_index: tiles_index, fov, cell, pair {a, b, tag}, views, rows, title),
+    image (img), equation (eq, defs), text (bullets), check_table (see _check_table).
+    Returns (plan, wanted grid tiles, missing files)."""
+    plan, wanted, missing = [], [], []
+    for sl in cfg["slides"]:
+        t = sl["type"]
+        if t == "grid":
+            sub = {"tiles_index": sl["tiles_index"], "cells": [[sl["fov"], sl["cell"]]], "rows": sl["rows"],
+                   "pairs": [sl["pair"]], "slides": [{"title": sl["title"], "views": sl["views"]}],
+                   "header_text_colors": cfg["header_text_colors"], "bar": cfg.get("bar", {})}
+            p, w, m = grid_plan(sub)
+            if len(p) != 1:
+                missing += m or [Path("<no tiles> " + sl["title"])]
+                continue
+            if sl.get("note"):              # label lines under the tiles
+                p[0][2]["note"] = list(sl["note"])
+            plan += p
+            wanted += w
+        elif t == "image":
+            if not Path(sl["img"]).exists():
+                missing.append(Path(sl["img"]))
+                continue
+            plan.append(("image", sl["title"], Path(sl["img"]), ""))
+        elif t == "equation":
+            plan.append(("equation", sl["title"], [sl["eq"]], sl["defs"]))
+        elif t == "text":
+            plan.append(("text_bold", sl["title"], sl["bullets"], ""))
+        elif t == "check_table":
+            plan.append(_check_table(sl))
+        else:
+            sys.exit("unknown slide type {!r}".format(t))
+    return plan, wanted, missing
+
+
+# ---------------------------------------------------------------------------
+# kind: image_deck -- existing PNGs placed in a row per slide (one height, aspect kept), short labels only
+# ---------------------------------------------------------------------------
+ROW_LAB_PT = 24
+NOTE_PT = 24
+
+
+def row_slide(prs, title, imgs, labels, note):
+    """Images side by side at one common height, as large as the slide allows; a label above each image
+    (optional) and a short note (e.g. "n = 18") at the top right under the title."""
+    s = M._new_slide(prs)
+    M.add_textbox(s, title, MARGIN, TITLE_TOP, IMG_W, GRID_TITLE_H, font_pt=TITLE_PT or 32, color=BLACK, bold=True)
+    s.shapes[-1].text_frame.vertical_anchor = MSO_ANCHOR.MIDDLE
+    gap = 0.2
+    lab_h = 0.5 if any(labels) else 0.0
+    note_h = 0.45 if note else 0.0
+    top = TITLE_TOP + GRID_TITLE_H + 0.02 + max(lab_h, note_h)
+    avail_w, avail_h = W - 2 * MARGIN - (len(imgs) - 1) * gap, H - top - MARGIN
+    asp = []
+    for p in imgs:
+        with Image.open(p) as im:
+            asp.append(im.width / im.height)
+    h = min(avail_h, avail_w / sum(asp))
+    x = (W - (sum(asp) * h + (len(imgs) - 1) * gap)) / 2
+    y = top + (avail_h - h) / 2
+    for p, a, lab in zip(imgs, asp, labels):
+        if lab:
+            M.add_textbox(s, lab, x, y - lab_h, a * h, lab_h, font_pt=ROW_LAB_PT, color=BLACK, bold=True)
+            s.shapes[-1].text_frame.vertical_anchor = MSO_ANCHOR.BOTTOM
+        s.shapes.add_picture(str(p), Inches(x), Inches(y), Inches(a * h), Inches(h))
+        x += a * h + gap
+    if note:
+        nw = min(W - 2 * MARGIN, max(5.0, len(note) * 0.55 * NOTE_PT / 72 + 0.3))   # one line, right-aligned
+        M.add_textbox(s, note, W - MARGIN - nw, TITLE_TOP + GRID_TITLE_H, nw, note_h, font_pt=NOTE_PT, color=BLACK,
+                      align=PP_ALIGN.RIGHT)
+        s.shapes[-1].text_frame.word_wrap = False
+    return s
+
+
+def image_deck_plan(cfg):
+    """Slides of an image_deck config: [{title, images, labels, note}]. Returns (plan, wanted images, missing)."""
+    plan, wanted, missing = [], [], []
+    for sl in cfg["slides"]:
+        imgs = [Path(p) for p in sl["images"]]
+        labels = sl.get("labels") or [""] * len(imgs)
+        missing += [p for p in imgs if not p.exists()]
+        if all(p.exists() for p in imgs):
+            plan.append(("row", sl["title"], imgs, labels, sl.get("note", "")))
+            wanted += [(len(plan), sl["title"], p) for p in imgs]     # slide number: titles may repeat
+    return plan, wanted, missing
+
+
+def check_image_deck(path, cfg, wanted):
+    """Each image (md5) on its slide (by number, with that slide's title), in order left to right; n in the notes
+    equals the source CSV (cfg n_check: {csv, conditions, column}); no forbidden text."""
+    prs = Presentation(str(path))
+    probs, ok = [], 0
+    slides = {}
+    for n, sl in enumerate(prs.slides, 1):
+        t = sl.shapes[0].text_frame.text if sl.shapes[0].has_text_frame else ""
+        pics = sorted((sh for sh in sl.shapes if sh.shape_type == 13), key=lambda sh: sh.left)
+        slides[n] = (t, [hashlib.md5(sh.image.blob).hexdigest() for sh in pics])
+        for sh in sl.shapes:
+            if sh.has_text_frame:
+                for bad in ["·"] + list(cfg.get("forbidden_text", [])):
+                    if bad in sh.text_frame.text:
+                        probs.append("slide {}: {!r} in {!r}".format(n, bad, sh.text_frame.text[:60]))
+    by_slide = {}
+    for n, t, p in wanted:
+        by_slide.setdefault((n, t), []).append(hashlib.md5(p.read_bytes()).hexdigest())
+    for (n, t), hs in by_slide.items():
+        if slides.get(n, ("",))[0] != t:
+            probs.append("slide {} is not titled {!r}".format(n, t))
+        elif slides[n][1] != hs:
+            probs.append("slide {}: images differ from the config or are out of order".format(n))
+        else:
+            ok += len(hs)
+    nc = cfg.get("n_check")
+    if nc:
+        with open(nc["csv"], encoding="utf-8") as fh:
+            last = {}
+            for r in csv.DictReader(fh):
+                last[r["Condition"]] = r[nc.get("column", "Survivors")]   # rows in stage order: the last one wins
+        def n_of(conds):     # one count when before and after agree, else None (a mismatch is reported)
+            ns = {last[c] for c in conds}
+            return ns.pop() if len(ns) == 1 else None
+        for sl in cfg["slides"]:
+            if not sl.get("note"):
+                continue
+            if sl.get("n_wells"):   # per slide: one well -> "n = 10"; several -> "A1 n = 10, A2 n = 12"
+                conds = {w: ["{}_{}".format(w, s) for s in nc.get("states", ["unaligned", "aligned"])]
+                         for w in sl["n_wells"]}
+                vals = {w: n_of(c) for w, c in conds.items()}
+                want = ("n = {}".format(vals[sl["n_wells"][0]]) if len(vals) == 1 else
+                        ", ".join("{} n = {}".format(w, vals[w]) for w in sl["n_wells"]))
+                shown = {c: last[c] for cs in conds.values() for c in cs}
+                if None in vals.values():
+                    want = None
+            else:
+                want = "n = {}".format(n_of(nc["conditions"]))
+                shown = {c: last[c] for c in nc["conditions"]}
+            if sl["note"] != want:
+                probs.append("{!r}: note {!r}, CSV gives {}".format(sl["title"], sl["note"], shown))
+    print("[check] {}/{} images on their slides in order; {} problem(s)".format(ok, len(wanted), len(probs)))
+    for p in probs:
+        print("  [check] " + p)
+    return probs
+
+
+def export_pngs(deck, export_dir):
+    """One PNG per slide through PowerPoint (pywin32). PowerPoint is single-instance: never Quit it,
+    only Close the copy opened here, and skip the export if FF has this deck open."""
+    import win32com.client as w
+    app = w.Dispatch("PowerPoint.Application")
+    target = os.path.normcase(os.path.abspath(str(deck)))
+    for k in range(1, app.Presentations.Count + 1):
+        try:
+            if os.path.normcase(app.Presentations(k).FullName) == target:
+                print("[skip export] {} is open in PowerPoint".format(Path(deck).name))
+                return
+        except Exception:   # noqa: BLE001  protected-view decks deny FullName
+            continue
+    export_dir = Path(export_dir)
+    export_dir.mkdir(parents=True, exist_ok=True)
+    for f in export_dir.glob("slide_*.png"):
+        f.unlink()
+    pres = app.Presentations.Open(os.path.abspath(str(deck)), WithWindow=False)
+    n = 0
+    try:
+        for i in range(1, pres.Slides.Count + 1):
+            pres.Slides(i).Export(os.path.join(os.path.abspath(str(export_dir)), "slide_{:03d}.png".format(i)),
+                                  "PNG", 1920, 1080)
+            n = i
+    finally:
+        pres.Close()
+    print("[export] {} slide PNGs -> {}".format(n, export_dir))
+
+
 def main():
-    list_only = "--list" in sys.argv[1:]
-    CROP_DIR.mkdir(parents=True, exist_ok=True)
-    plan = build_plan()
+    global OUT, OUT_DIR, TITLE_PT
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--list", action="store_true", help="dry run: print every slide, build nothing")
+    ap.add_argument("--config", help="YAML config for another data set (default: the MCF7 deck)")
+    ap.add_argument("--out", help="--config decks: write the deck here instead of the config's output")
+    ap.add_argument("--export", help="--config decks: export slide PNGs into this folder")
+    ap.add_argument("--profiles", choices=("stacked", "separate"), help="--config decks: override the config's profiles")
+    ap.add_argument("--side-views", choices=("together", "separate"), help="--config decks: override side_views")
+    args = ap.parse_args()
+    list_only = args.list
+    cfg = None
+    if args.config:
+        cfg = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
+        cfg["_dir"] = str(Path(args.config).parent)
+        if cfg.get("kind") not in ("registration_check", "registration_grid", "registration_explainer", "image_deck"):
+            sys.exit("unknown kind {!r} in {}".format(cfg.get("kind"), args.config))
+        if args.profiles:
+            cfg["profiles"] = args.profiles
+        if args.side_views:
+            cfg["side_views"] = args.side_views
+        OUT = Path(args.out or cfg["output"])
+        OUT_DIR = OUT.parent
+        TITLE_PT = cfg.get("title_size", 32)
+        if cfg["kind"] == "registration_grid":
+            plan, cells, missing = grid_plan(cfg)
+        elif cfg["kind"] == "image_deck":
+            plan, cells, missing = image_deck_plan(cfg)
+        elif cfg["kind"] == "registration_explainer":
+            plan, cells, missing = explainer_plan(cfg)
+        else:
+            plan, cells, missing = registration_plan(cfg)
+        for p in missing:
+            print("[MISSING] " + str(p))
+        print("[MISSING] {} figure(s); their slides are left out".format(len(missing)))
+    else:
+        CROP_DIR.mkdir(parents=True, exist_ok=True)
+        plan = build_plan()
     for i, s in enumerate(plan, 1):
         print("{:3d} {:<8} {}".format(i, s[0], s[1]))
     if list_only:
@@ -1252,16 +1990,18 @@ def main():
             divider_slide(prs, s[1], s[2])
         elif kind == "text":
             text_slide(prs, s[1], s[2], s[3])
+        elif kind == "text_bold":
+            text_slide(prs, s[1], s[2], s[3], bold=True)
         elif kind == "image":
             image_slide(prs, s[1], s[2], s[3])
         elif kind == "pair":
             pair_slide(prs, s[1], s[2], s[3], s[4])
         elif kind == "table":
-            table_slide(prs, s[1], s[2], s[3], s[4])
+            table_slide(prs, s[1], s[2], s[3], s[4], *s[5:])
         elif kind == "equation":
             equation_slide(prs, s[1], s[2], s[3])
         elif kind == "beforeafter":
-            beforeafter_slide(prs, s[1], s[2], s[3])
+            beforeafter_slide(prs, s[1], s[2], s[3], *s[4:])
         elif kind == "rawcorr":
             rawcorr_slide(prs, s[1], s[2], s[3], s[4])
         elif kind == "locator":
@@ -1270,11 +2010,44 @@ def main():
             beadcompare_slide(prs, s[1], s[2], s[3])
         elif kind == "beadgrid":
             beadgrid_slide(prs, s[1], s[2], s[3], s[4], s[5])
+        elif kind == "grid":
+            grid_slide(prs, s[1], s[2])
+        elif kind == "row":
+            row_slide(prs, s[1], s[2], s[3], s[4])
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     if OUT.exists():
         M.backup_presentation(str(OUT), backup_base=str(OUT_DIR / "backups"))
     prs.save(str(OUT))
     print("Done. {} slides -> {}".format(len(plan), OUT))
+    if cfg is None:
+        return
+    # text checks report, never stop the build (repo CLAUDE.md)
+    from ppt_image_inserter import lint_presentation, load_approved, deck_strings, unapproved
+    lint = lint_presentation(prs)
+    print("[lint] {} problem(s)".format(len(lint)))
+    for p in lint:
+        print("  [lint] " + p)
+    if cfg.get("approved_text"):
+        ok_path = Path(args.config).parent / cfg["approved_text"]
+        bad = unapproved(deck_strings(prs), load_approved(ok_path))
+        print("[approved text] {} slide line(s) not in {}".format(len(bad), ok_path.name))
+        uniq = sorted(set(b.split(": ", 2)[2] for b in bad))
+        for p in uniq[:12]:
+            print("  [approved text] " + p)
+        if len(uniq) > 12:
+            print("  [approved text] ... {} more distinct lines".format(len(uniq) - 12))
+    if cfg["kind"] == "image_deck":
+        probs = check_image_deck(OUT, cfg, cells)
+    elif cfg["kind"] in ("registration_grid", "registration_explainer"):
+        probs = check_grid_deck(OUT, cfg, [w for w in cells if w[3] not in missing])
+        if cfg.get("_table_cfg"):       # offsets table values = CSV (no cell figures in this deck kind)
+            probs += check_registration_deck(OUT, cfg["_table_cfg"], [])
+    else:
+        probs = check_registration_deck(OUT, cfg, cells)
+    if args.export:
+        export_pngs(OUT, args.export)
+    if missing or probs:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

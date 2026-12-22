@@ -1,0 +1,2126 @@
+# Approved slide text for one deck (ppt_image_inserter.approved_text). The build fails on any slide line not
+# listed here. Add a line ONLY with its source: FF's approval (date and his words), a code-checked definitions entry,
+# or "settled before <date>, not re-checked" (seeded from a finished deck). Never wording an agent wrote itself.
+exact:
+- text: Actin  Centrin
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_compare_10292026.pptx", not re-checked
+- text: Centrosome repositioning, side view 1/5
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_compare_10292026.pptx", not re-checked
+- text: PLL DMSO
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_compare_10292026.pptx", not re-checked
+- text: CD3 DMSO
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_compare_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_compare_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_compare_10292026.pptx", not re-checked
+- text: Per-cell contrast. Bars = 5 μm.
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_compare_10292026.pptx", not re-checked
+- text: Centrosome repositioning, side view 2/5
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_compare_10292026.pptx", not re-checked
+- text: Centrosome repositioning, side view 3/5
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_compare_10292026.pptx", not re-checked
+- text: Centrosome repositioning, side view 4/5
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_compare_10292026.pptx", not re-checked
+- text: Centrosome repositioning, side view 5/5
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_compare_10292026.pptx", not re-checked
+- text: Centrin  DNA
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_compare_10292026.pptx", not re-checked
+- text: Centrosome and nucleus, side view 1/5
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_compare_10292026.pptx", not re-checked
+- text: Centrosome and nucleus, side view 2/5
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_compare_10292026.pptx", not re-checked
+- text: Centrosome and nucleus, side view 3/5
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_compare_10292026.pptx", not re-checked
+- text: Centrosome and nucleus, side view 4/5
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_compare_10292026.pptx", not re-checked
+- text: Centrosome and nucleus, side view 5/5
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_compare_10292026.pptx", not re-checked
+- text: Actin  DNA
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_compare_10292026.pptx", not re-checked
+- text: Nuclear flattening, side view 1/5
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_compare_10292026.pptx", not re-checked
+- text: Nuclear flattening, side view 2/5
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_compare_10292026.pptx", not re-checked
+- text: Nuclear flattening, side view 3/5
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_compare_10292026.pptx", not re-checked
+- text: Nuclear flattening, side view 4/5
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_compare_10292026.pptx", not re-checked
+- text: Nuclear flattening, side view 5/5
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_compare_10292026.pptx", not re-checked
+- text: H3K27me3  DNA
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_compare_10292026.pptx", not re-checked
+- text: H3K27me3 and DNA, side view 1/5
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_compare_10292026.pptx", not re-checked
+- text: H3K27me3 and DNA, side view 2/5
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_compare_10292026.pptx", not re-checked
+- text: H3K27me3 and DNA, side view 3/5
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_compare_10292026.pptx", not re-checked
+- text: H3K27me3 and DNA, side view 4/5
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_compare_10292026.pptx", not re-checked
+- text: H3K27me3 and DNA, side view 5/5
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_compare_10292026.pptx", not re-checked
+- text: H3K27me3, broadest slice of nucleus 1/5
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_compare_10292026.pptx", not re-checked
+- text: H3K27me3, broadest slice of nucleus 2/5
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_compare_10292026.pptx", not re-checked
+- text: H3K27me3, broadest slice of nucleus 3/5
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_compare_10292026.pptx", not re-checked
+- text: H3K27me3, broadest slice of nucleus 4/5
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_compare_10292026.pptx", not re-checked
+- text: H3K27me3, broadest slice of nucleus 5/5
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_compare_10292026.pptx", not re-checked
+- text: H3K27me3, slice through Cent.-Prox. Reg. 1/5
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_compare_10292026.pptx", not re-checked
+- text: Number = cell id. Arrowhead = deepest point of Cent.-Prox. Reg. Bars = 5 μm.
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_compare_10292026.pptx", not re-checked
+- text: H3K27me3, slice through Cent.-Prox. Reg. 2/5
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_compare_10292026.pptx", not re-checked
+- text: H3K27me3, slice through Cent.-Prox. Reg. 3/5
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_compare_10292026.pptx", not re-checked
+- text: H3K27me3, slice through Cent.-Prox. Reg. 4/5
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_compare_10292026.pptx", not re-checked
+- text: H3K27me3, slice through Cent.-Prox. Reg. 5/5
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_compare_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 3
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: H3K27me3
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: Hoechst
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: Merge
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: H3K27me3  Hoechst
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.62 μm deep, relative level 1.20'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.62 μm deep, relative level 1.20'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: Bars = 5 μm. Arrowhead = deepest point of that row's region. Relative level as in the results panels. n/a = no value. Partial = mesh QC mark.
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 4
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.16 μm deep, relative level 0.84'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 2.16 μm deep, relative level 0.48'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 5
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.14 μm deep, relative level 0.92'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 0.90 μm deep, relative level 1.04'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.75 μm deep, relative level 0.90'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.75 μm deep, relative level 0.90'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 7, Partial
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: n/a μm deep, relative level n/a'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 1.65 μm deep, relative level 1.08'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 8
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.16 μm deep, relative level 0.94'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 2.16 μm deep, relative level 0.94'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 9
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 3.06 μm deep, relative level 1.03'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 3.06 μm deep, relative level 1.00'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 10
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.05 μm deep, relative level 0.70'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.05 μm deep, relative level 0.70'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 11
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.95 μm deep, relative level 0.56'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.95 μm deep, relative level 0.57'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 12
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.94 μm deep, relative level 0.72'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 2.94 μm deep, relative level 0.72'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 13
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.73 μm deep, relative level 1.00'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.73 μm deep, relative level 0.97'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 14
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.41 μm deep, relative level 0.62'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 2.41 μm deep, relative level 0.60'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 16
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.07 μm deep, relative level 0.45'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.07 μm deep, relative level 1.14'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 18
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.53 μm deep, relative level 0.37'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 2.53 μm deep, relative level 0.35'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 19
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.30 μm deep, relative level 0.92'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 2.30 μm deep, relative level 0.93'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 20
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.81 μm deep, relative level 0.60'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 2.81 μm deep, relative level 0.61'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 23
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.20 μm deep, relative level 0.77'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 2.20 μm deep, relative level 0.77'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 24
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.42 μm deep, relative level 0.78'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 2.42 μm deep, relative level 0.78'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 25
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.66 μm deep, relative level 0.88'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.66 μm deep, relative level 0.81'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 26
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.28 μm deep, relative level 0.82'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.28 μm deep, relative level 0.82'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 27
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.37 μm deep, relative level 1.19'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 2.37 μm deep, relative level 1.19'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 28
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.53 μm deep, relative level 0.66'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.53 μm deep, relative level 0.66'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 30
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.38 μm deep, relative level 0.69'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 2.38 μm deep, relative level 0.69'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 31
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.92 μm deep, relative level 0.92'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.92 μm deep, relative level 0.78'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 32
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 3.43 μm deep, relative level 0.83'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 3.43 μm deep, relative level 0.90'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 33
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.70 μm deep, relative level 0.95'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 2.70 μm deep, relative level 0.95'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 34
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.28 μm deep, relative level 0.74'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 0.83 μm deep, relative level 1.74'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 35
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 3.28 μm deep, relative level 0.75'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 3.28 μm deep, relative level 0.69'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 36
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.01 μm deep, relative level 1.26'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 0.79 μm deep, relative level 0.84'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 37
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.56 μm deep, relative level 0.83'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.56 μm deep, relative level 0.83'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 38
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.88 μm deep, relative level 1.31'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.88 μm deep, relative level 1.32'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 43
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.77 μm deep, relative level 0.87'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 2.77 μm deep, relative level 0.87'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 44
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.76 μm deep, relative level 0.91'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.76 μm deep, relative level 0.90'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 45
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.79 μm deep, relative level 0.73'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 2.79 μm deep, relative level 0.71'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 46
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.97 μm deep, relative level 0.99'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 2.97 μm deep, relative level 0.89'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 49
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.48 μm deep, relative level 0.81'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.48 μm deep, relative level 0.82'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 50
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.29 μm deep, relative level 0.56'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.29 μm deep, relative level 0.56'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 51
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.72 μm deep, relative level 0.81'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.72 μm deep, relative level 0.78'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 52
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.88 μm deep, relative level 0.47'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.88 μm deep, relative level 0.45'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 53
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.66 μm deep, relative level 0.94'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.66 μm deep, relative level 0.92'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 54
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.57 μm deep, relative level 0.94'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 2.57 μm deep, relative level 0.94'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 55
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.21 μm deep, relative level 0.89'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 2.21 μm deep, relative level 0.83'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 56
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.74 μm deep, relative level 0.70'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 2.74 μm deep, relative level 0.68'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 0
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.55 μm deep, relative level 0.86'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.55 μm deep, relative level 0.58'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 1
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.18 μm deep, relative level 0.74'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 2.18 μm deep, relative level 0.74'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 2
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.73 μm deep, relative level 0.54'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.73 μm deep, relative level 0.54'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 3
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.86 μm deep, relative level 1.27'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.86 μm deep, relative level 1.25'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 5
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 0.99 μm deep, relative level 0.82'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 0.78 μm deep, relative level 0.79'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 7
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.50 μm deep, relative level 0.87'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.50 μm deep, relative level 0.80'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 8
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.54 μm deep, relative level 0.23'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 2.54 μm deep, relative level 0.22'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 9
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.03 μm deep, relative level 0.66'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.03 μm deep, relative level 0.64'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 10
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.80 μm deep, relative level 0.81'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.80 μm deep, relative level 0.81'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 11
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 0.72 μm deep, relative level 0.63'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 0.72 μm deep, relative level 0.63'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 12
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 0.95 μm deep, relative level 0.75'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 0.95 μm deep, relative level 0.48'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 13
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.39 μm deep, relative level 0.72'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 2.39 μm deep, relative level 0.75'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 14
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.60 μm deep, relative level 0.73'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 1.29 μm deep, relative level 0.59'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 15, Partial
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 2.20 μm deep, relative level 1.29'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 16, Partial
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 1.13 μm deep, relative level 0.55'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 17
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.59 μm deep, relative level 0.83'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 2.59 μm deep, relative level 0.56'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 18
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.49 μm deep, relative level 0.94'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.49 μm deep, relative level 0.94'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 21
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.25 μm deep, relative level 0.88'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.25 μm deep, relative level 0.88'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 22
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.04 μm deep, relative level 0.92'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 0.48 μm deep, relative level 0.48'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 24
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.51 μm deep, relative level 0.87'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 2.51 μm deep, relative level 0.97'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 25
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.61 μm deep, relative level 0.43'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 2.61 μm deep, relative level 0.43'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 26
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.36 μm deep, relative level 0.86'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 2.36 μm deep, relative level 0.89'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 27
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 0.83 μm deep, relative level 0.50'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 0.83 μm deep, relative level 0.52'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 28
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.41 μm deep, relative level 0.80'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 2.41 μm deep, relative level 0.77'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 29
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.92 μm deep, relative level 1.04'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.92 μm deep, relative level 1.04'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 31
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.51 μm deep, relative level 0.69'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 2.51 μm deep, relative level 0.64'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 32
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.80 μm deep, relative level 0.97'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.80 μm deep, relative level 0.88'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 33
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 0.63 μm deep, relative level 0.49'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 0.63 μm deep, relative level 0.42'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 34
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.19 μm deep, relative level 0.39'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 2.19 μm deep, relative level 0.39'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 35
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.22 μm deep, relative level 0.78'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 0.98 μm deep, relative level 0.47'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 37
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.15 μm deep, relative level 0.29'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 1.67 μm deep, relative level 0.35'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 38
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 0.96 μm deep, relative level 0.54'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 0.96 μm deep, relative level 0.54'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 39
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.85 μm deep, relative level 0.35'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.85 μm deep, relative level 0.35'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 40
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.62 μm deep, relative level 0.64'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 2.62 μm deep, relative level 0.65'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 41
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.19 μm deep, relative level 1.11'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 2.19 μm deep, relative level 1.09'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 42
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.66 μm deep, relative level 1.08'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.66 μm deep, relative level 1.00'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 43, Partial
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 1.17 μm deep, relative level 1.02'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 44, Partial
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 0.94 μm deep, relative level 0.97'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 45
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.48 μm deep, relative level 0.55'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 2.48 μm deep, relative level 0.55'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 46
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.63 μm deep, relative level 0.88'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.63 μm deep, relative level 0.73'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 47
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.93 μm deep, relative level 1.48'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 1.76 μm deep, relative level 0.90'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 0
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.71 μm deep, relative level 0.59'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 1.19 μm deep, relative level 0.76'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 1, Partial
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 1.53 μm deep, relative level 0.95'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 2, Partial
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 0.73 μm deep, relative level 1.01'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 3
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.32 μm deep, relative level 1.23'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 4
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.16 μm deep, relative level 0.67'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 0.98 μm deep, relative level 0.84'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 5, Partial
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 2.27 μm deep, relative level 0.40'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 0.91 μm deep, relative level 0.98'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 0.84 μm deep, relative level 0.69'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 7
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.04 μm deep, relative level 0.66'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.04 μm deep, relative level 0.66'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 8
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.58 μm deep, relative level 0.41'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 0.95 μm deep, relative level 0.95'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 9
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 3.36 μm deep, relative level 0.48'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 3.36 μm deep, relative level 0.47'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 11, Partial
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 0.88 μm deep, relative level 0.86'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 12
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.15 μm deep, relative level 0.65'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.15 μm deep, relative level 0.65'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 13, Partial
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 0.50 μm deep, relative level 1.15'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 14
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.02 μm deep, relative level 1.17'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 0.84 μm deep, relative level 0.85'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 15, Partial
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 0.49 μm deep, relative level 1.22'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 16
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.53 μm deep, relative level 0.65'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 2.53 μm deep, relative level 0.63'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 17
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.99 μm deep, relative level 0.80'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.99 μm deep, relative level 0.71'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 18, Partial
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 1.20 μm deep, relative level 0.83'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 19
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.47 μm deep, relative level 0.71'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.47 μm deep, relative level 0.71'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 20
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.50 μm deep, relative level 0.64'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 1.34 μm deep, relative level 0.57'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 21
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.49 μm deep, relative level 1.08'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.49 μm deep, relative level 1.08'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 22, Partial
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 1.43 μm deep, relative level 0.72'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 23
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.06 μm deep, relative level 0.59'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.06 μm deep, relative level 0.59'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 24
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.34 μm deep, relative level 0.78'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 0.93 μm deep, relative level 0.50'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 25
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.78 μm deep, relative level 0.51'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.78 μm deep, relative level 0.51'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 26
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.49 μm deep, relative level 0.97'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 2.49 μm deep, relative level 0.98'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 27
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 0.96 μm deep, relative level 0.44'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 0.92 μm deep, relative level 0.44'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 28
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 3.15 μm deep, relative level 0.57'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 3.15 μm deep, relative level 0.57'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 29
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.12 μm deep, relative level 0.78'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 0.84 μm deep, relative level 0.82'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 30
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.13 μm deep, relative level 0.77'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 0.64 μm deep, relative level 0.45'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 31
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.22 μm deep, relative level 0.76'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 1.19 μm deep, relative level 0.87'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 32
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.12 μm deep, relative level 0.54'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 2.12 μm deep, relative level 0.54'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 33
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 0.58 μm deep, relative level 1.12'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 0.35 μm deep, relative level 1.12'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 34
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.06 μm deep, relative level 1.31'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 2.06 μm deep, relative level 1.43'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 35
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.20 μm deep, relative level 0.92'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 2.20 μm deep, relative level 0.92'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 36
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.93 μm deep, relative level 0.88'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 0.92 μm deep, relative level 0.48'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 37
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.32 μm deep, relative level 0.87'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 2.32 μm deep, relative level 0.91'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 40
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 0.52 μm deep, relative level 1.04'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 0.28 μm deep, relative level 1.43'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 41
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.13 μm deep, relative level 1.02'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.13 μm deep, relative level 0.98'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 42
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.33 μm deep, relative level 0.76'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.33 μm deep, relative level 0.72'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 43
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 0.62 μm deep, relative level 0.67'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 0.62 μm deep, relative level 0.67'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 44, Partial
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 0.49 μm deep, relative level 0.80'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 45
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 0.52 μm deep, relative level 0.57'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 0.38 μm deep, relative level 1.25'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 47
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.04 μm deep, relative level 0.49'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 2.04 μm deep, relative level 0.93'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 48
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.30 μm deep, relative level 1.27'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.30 μm deep, relative level 1.42'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 49
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 0.64 μm deep, relative level 0.88'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 0.59 μm deep, relative level 0.88'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 51
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 0.52 μm deep, relative level 0.94'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 0.47 μm deep, relative level 1.23'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 52
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 0.93 μm deep, relative level 1.24'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 0.54 μm deep, relative level 0.45'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 53, Partial
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 1.69 μm deep, relative level 1.13'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 54
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 0.97 μm deep, relative level 0.99'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 0.90 μm deep, relative level 0.98'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 55
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.45 μm deep, relative level 0.57'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.45 μm deep, relative level 0.58'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 56
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.17 μm deep, relative level 0.92'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 0.94 μm deep, relative level 0.40'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 58
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.51 μm deep, relative level 0.82'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 1.07 μm deep, relative level 0.95'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 2
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.20 μm deep, relative level 1.08'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 0.59 μm deep, relative level 0.47'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 3, Partial
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 1.63 μm deep, relative level 0.78'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 5
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.16 μm deep, relative level 0.38'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 2.16 μm deep, relative level 0.83'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 7, Partial
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 1.70 μm deep, relative level 1.06'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 8
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.34 μm deep, relative level 0.57'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 1.30 μm deep, relative level 0.53'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 10
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.65 μm deep, relative level 0.66'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 1.30 μm deep, relative level 0.72'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 11
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.30 μm deep, relative level 0.88'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.30 μm deep, relative level 0.88'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 14
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.29 μm deep, relative level 1.45'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 0.30 μm deep, relative level 0.88'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 15
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.56 μm deep, relative level 0.74'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.56 μm deep, relative level 0.70'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 18
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.04 μm deep, relative level 0.50'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 2.04 μm deep, relative level 0.49'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 19
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 0.79 μm deep, relative level 1.29'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 0.79 μm deep, relative level 1.29'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 20
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.39 μm deep, relative level 0.89'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 1.32 μm deep, relative level 1.00'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 21
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.86 μm deep, relative level 0.73'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 0.50 μm deep, relative level 1.16'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 23
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.99 μm deep, relative level 0.94'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 1.93 μm deep, relative level 0.88'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 25
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 0.55 μm deep, relative level 0.61'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 0.50 μm deep, relative level 0.86'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 28
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.24 μm deep, relative level 0.80'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 1.23 μm deep, relative level 0.68'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 30
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.76 μm deep, relative level 0.42'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 1.19 μm deep, relative level 0.59'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 31
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.92 μm deep, relative level 0.75'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 1.02 μm deep, relative level 0.67'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 32
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.34 μm deep, relative level 0.60'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 2.34 μm deep, relative level 0.60'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 33
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.19 μm deep, relative level 1.07'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 0.66 μm deep, relative level 0.88'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 34
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.50 μm deep, relative level 1.05'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 1.29 μm deep, relative level 0.85'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 35
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.14 μm deep, relative level 1.22'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 0.72 μm deep, relative level 1.06'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 37
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.77 μm deep, relative level 0.79'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 1.65 μm deep, relative level 0.62'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 38
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 0.83 μm deep, relative level 0.45'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 0.70 μm deep, relative level 0.39'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 39
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.34 μm deep, relative level 0.99'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.34 μm deep, relative level 1.00'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 40
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.40 μm deep, relative level 1.14'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.40 μm deep, relative level 1.14'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 41
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 0.95 μm deep, relative level 1.46'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 0.41 μm deep, relative level 1.07'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 42, Partial
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 1.66 μm deep, relative level 0.86'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 43, Partial
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 0.80 μm deep, relative level 0.79'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 45
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.42 μm deep, relative level 0.47'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 1.00 μm deep, relative level 0.56'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 47
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.19 μm deep, relative level 0.58'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 1.13 μm deep, relative level 0.56'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 48
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.60 μm deep, relative level 0.89'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 1.17 μm deep, relative level 0.77'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 50
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.43 μm deep, relative level 0.89'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.43 μm deep, relative level 0.89'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 51, Partial
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 0.58 μm deep, relative level 1.10'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 52
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.69 μm deep, relative level 0.83'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg.: 1.64 μm deep, relative level 1.00'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 53
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 1.09 μm deep, relative level 0.99'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 1.09 μm deep, relative level 0.98'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 54
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Deepest invagination: 2.95 μm deep, relative level 1.10'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: 'Cent.-Prox. Reg. (same slice): 2.95 μm deep, relative level 0.78'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_side_views_10292026.pptx", not re-checked
+- text: Noco PLL DMSO, cell 16
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Bottom slice 1 (0.3 μm)  ·  Top slice 41 (12.3 μm)  ·  kept  ·  flagged: actin below FOV'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: Bottom plane, actin
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Top left: red lines = bottom and top planes.'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: Noco PLL DMSO, cell 17
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Bottom slice 1 (0.3 μm)  ·  Top slice 35 (10.5 μm)  ·  removed: nuclear mesh unusable  ·  flagged: actin below FOV'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: (no XZ image)
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: Noco PLL DMSO, cell 18
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Bottom slice 1 (0.3 μm)  ·  Top slice 38 (11.4 μm)  ·  kept  ·  flagged: actin below FOV'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: Noco PLL DMSO, cell 55
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Bottom slice 1 (0.3 μm)  ·  Top slice 50 (15.0 μm)  ·  kept  ·  flagged: actin below FOV'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: Noco PLL DMSO, cells 0–5, 1/9
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 0: bottom 5, top 43  removed: centrosome not found'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 1: bottom 6, top 45  removed: centrosome not found'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 2: bottom 6, top 45  removed: FF exclusion'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 3: bottom 4, top 40'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 4: bottom 5, top 26'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 5: bottom 5, top 36'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: Plane values are slices (0.3 μm each). Red lines = bottom and top planes.
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: Noco PLL DMSO, cells 6–11, 2/9
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 6: bottom 5, top 32'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 7: bottom 6, top 40'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 8: bottom 5, top 46'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 9: bottom 6, top 42'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 10: bottom 6, top 44'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 11: bottom 6, top 41'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: Noco PLL DMSO, cells 12–20, 3/9
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 12: bottom 6, top 40'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 13: bottom 6, top 41'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 14: bottom 7, top 46'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 15: bottom 7, top 39  removed: centrosome not found'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 19: bottom 5, top 46'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 20: bottom 6, top 40'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: Noco PLL DMSO, cells 21–26, 4/9
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 21: bottom 5, top 40  removed: nucleus mesh has handles'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 22: bottom 5, top 53  removed: FF exclusion'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 23: bottom 6, top 28'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 24: bottom 7, top 45'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 25: bottom 6, top 34'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 26: bottom 6, top 46'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: Noco PLL DMSO, cells 27–32, 5/9
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 27: bottom 7, top 38'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 28: bottom 6, top 38'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 29: bottom 6, top 38  removed: nucleus mesh has handles'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 30: bottom 5, top 36'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 31: bottom 6, top 38'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 32: bottom 7, top 42'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: Noco PLL DMSO, cells 33–38, 6/9
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 33: bottom 6, top 47'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 34: bottom 6, top 26'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 35: bottom 7, top 46'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 36: bottom 6, top 40'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 37: bottom 7, top 29'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 38: bottom 7, top 46'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: Noco PLL DMSO, cells 39–44, 7/9
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 39: bottom 7, top 50  removed: centrosome not found'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 40: bottom 6, top 45  removed: centrosome not found'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 41: bottom 7, top 43  removed: nucleus mesh has handles'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 42: bottom 7, top 45  removed: centrosome not found'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 43: bottom 7, top 50'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 44: bottom 7, top 29'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: Noco PLL DMSO, cells 45–50, 8/9
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 45: bottom 7, top 41'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 46: bottom 7, top 40'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 47: bottom 7, top 44  removed: centrosome not found'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 48: bottom 6, top 47  removed: centrosome not found'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 49: bottom 7, top 37'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 50: bottom 7, top 39'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: Noco PLL DMSO, cells 51–56, 9/9
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 51: bottom 6, top 39'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 52: bottom 6, top 33'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 53: bottom 6, top 51'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 54: bottom 7, top 38'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 56: bottom 6, top 39'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: Noco CD3 DMSO, cells 0–5, 1/8
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 0: bottom 7, top 23'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 1: bottom 6, top 36'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 2: bottom 7, top 39'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 3: bottom 6, top 41'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 4: bottom 7, top 53  removed: centrosome not found'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 5: bottom 7, top 47'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: Noco CD3 DMSO, cells 6–11, 2/8
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 6: bottom 7, top 40  removed: centrosome not found'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 7: bottom 7, top 28'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 8: bottom 7, top 40'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 9: bottom 7, top 29'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 10: bottom 7, top 27'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 11: bottom 7, top 40'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: Noco CD3 DMSO, cells 12–17, 3/8
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 12: bottom 6, top 41'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 13: bottom 7, top 27'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 14: bottom 7, top 33'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 15: bottom 7, top 44'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 16: bottom 7, top 27'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 17: bottom 7, top 26'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: Noco CD3 DMSO, cells 18–23, 4/8
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 18: bottom 7, top 43'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 19: bottom 7, top 41  removed: centrosome not found'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 20: bottom 7, top 26  removed: centrosome not found'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 21: bottom 6, top 22'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 22: bottom 6, top 32'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 23: bottom 6, top 42  removed: centrosome not found'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: Noco CD3 DMSO, cells 24–29, 5/8
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 24: bottom 6, top 40'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 26: bottom 6, top 31'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 27: bottom 6, top 43'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 28: bottom 6, top 35'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 29: bottom 6, top 38'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: Noco CD3 DMSO, cells 30–35, 6/8
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 30: bottom 6, top 35  removed: centrosome not found'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 31: bottom 4, top 51'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 32: bottom 5, top 26'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 33: bottom 5, top 31'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 34: bottom 6, top 37'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 35: bottom 6, top 39'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: Noco CD3 DMSO, cells 36–41, 7/8
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 36: bottom 7, top 53  removed: nuclear mesh unusable'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 37: bottom 7, top 41'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 38: bottom 7, top 32'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 39: bottom 8, top 39'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 40: bottom 8, top 34'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 41: bottom 7, top 21'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: Noco CD3 DMSO, cells 42–47, 8/8
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 42: bottom 8, top 53'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 43: bottom 8, top 22'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 44: bottom 8, top 33'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 45: bottom 8, top 47'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 47: bottom 6, top 24'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: Noco CD3 Noco 5μM, cells 0–5, 1/10
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 0: bottom 6, top 53'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 1: bottom 7, top 33'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 2: bottom 7, top 27'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 3: bottom 6, top 53'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 4: bottom 7, top 35'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 5: bottom 7, top 40'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: Noco CD3 Noco 5μM, cells 6–12, 2/10
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 6: bottom 6, top 32'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 7: bottom 8, top 34'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 8: bottom 7, top 34'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 9: bottom 7, top 46'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 11: bottom 6, top 25'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 12: bottom 7, top 49'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: Noco CD3 Noco 5μM, cells 13–18, 3/10
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 13: bottom 8, top 46'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 14: bottom 7, top 48'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 15: bottom 6, top 39'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 16: bottom 7, top 38'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 17: bottom 7, top 33'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 18: bottom 6, top 53'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: Noco CD3 Noco 5μM, cells 19–24, 4/10
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 19: bottom 7, top 50'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 20: bottom 7, top 32'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 21: bottom 7, top 53'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 22: bottom 7, top 28'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 23: bottom 7, top 36'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: Noco CD3 Noco 5μM, cells 25–30, 5/10
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 25: bottom 7, top 39'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 26: bottom 5, top 39'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 27: bottom 5, top 42'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 28: bottom 8, top 42'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 29: bottom 7, top 44'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 30: bottom 8, top 53'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: Noco CD3 Noco 5μM, cells 31–36, 6/10
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 31: bottom 7, top 29'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 32: bottom 7, top 47'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 33: bottom 7, top 38'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 34: bottom 7, top 53'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 35: bottom 5, top 35'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 36: bottom 5, top 53'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: Noco CD3 Noco 5μM, cells 37–42, 7/10
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 37: bottom 7, top 51'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 38: bottom 7, top 38  removed: centrosome not found'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 39: bottom 7, top 37  removed: centrosome not found'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 40: bottom 7, top 35'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 41: bottom 7, top 30'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 42: bottom 7, top 37'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: Noco CD3 Noco 5μM, cells 43–48, 8/10
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 43: bottom 7, top 37'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 44: bottom 6, top 31'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 45: bottom 4, top 32'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 46: bottom 4, top 40  removed: centrosome not found'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 47: bottom 6, top 40'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 48: bottom 6, top 53'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: Noco CD3 Noco 5μM, cells 49–54, 9/10
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 49: bottom 7, top 30'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 50: bottom 6, top 38  removed: centrosome not found'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 51: bottom 7, top 53'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 52: bottom 6, top 30'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 53: bottom 7, top 47'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 54: bottom 7, top 33'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: Noco CD3 Noco 5μM, cells 55–58, 10/10
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 55: bottom 6, top 41'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 56: bottom 8, top 39'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 57: bottom 7, top 53  removed: nuclear mesh unusable'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 58: bottom 7, top 45'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: Noco CD3 Noco 10μM, cells 0–5, 1/9
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 0: bottom 6, top 51  removed: FF exclusion'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 1: bottom 7, top 41  removed: centrosome not found'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 2: bottom 6, top 39'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 3: bottom 6, top 24'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 4: bottom 5, top 29  removed: centrosome not found'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 5: bottom 6, top 51'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: Noco CD3 Noco 10μM, cells 6–11, 2/9
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 6: bottom 6, top 35  removed: nucleus mesh has handles'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 7: bottom 5, top 24'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 8: bottom 4, top 44'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 9: bottom 6, top 42  removed: centrosome not found'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 10: bottom 7, top 53'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 11: bottom 6, top 45'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: Noco CD3 Noco 10μM, cells 12–17, 3/9
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 12: bottom 6, top 49'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 13: bottom 6, top 53  removed: nucleus mesh has handles'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 14: bottom 7, top 34'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 15: bottom 6, top 50'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 16: bottom 6, top 39  removed: centrosome not found'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 17: bottom 7, top 41  removed: centrosome not found'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: Noco CD3 Noco 10μM, cells 18–23, 4/9
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 18: bottom 7, top 45'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 19: bottom 6, top 32'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 20: bottom 7, top 35'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 21: bottom 6, top 44'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 22: bottom 7, top 43  removed: centrosome not found'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 23: bottom 6, top 36'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: Noco CD3 Noco 10μM, cells 24–29, 5/9
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 24: bottom 7, top 35  removed: centrosome not found'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 25: bottom 7, top 32'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 26: bottom 5, top 27  removed: nucleus mesh has handles'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 27: bottom 5, top 33  removed: centrosome not found'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 28: bottom 5, top 46'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 29: bottom 7, top 53  removed: centrosome not found'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: Noco CD3 Noco 10μM, cells 30–35, 6/9
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 30: bottom 7, top 43'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 31: bottom 6, top 33'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 32: bottom 7, top 31'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 33: bottom 7, top 39'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 34: bottom 7, top 39'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 35: bottom 7, top 34'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: Noco CD3 Noco 10μM, cells 37–42, 7/9
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 37: bottom 6, top 43'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 38: bottom 7, top 26'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 39: bottom 7, top 42'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 40: bottom 7, top 34'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 41: bottom 7, top 36'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 42: bottom 7, top 39'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: Noco CD3 Noco 10μM, cells 43–48, 8/9
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 43: bottom 6, top 37'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 44: bottom 6, top 36  removed: nucleus mesh has handles'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 45: bottom 5, top 53'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 46: bottom 7, top 53'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 47: bottom 6, top 53'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 48: bottom 6, top 43'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: Noco CD3 Noco 10μM, cells 49–54, 9/9
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 49: bottom 7, top 31  removed: centrosome not found'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 50: bottom 5, top 46'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 51: bottom 6, top 37'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 52: bottom 7, top 32'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 53: bottom 6, top 40'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'Cell 54: bottom 8, top 53'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_QC_10292026.pptx", not re-checked
+- text: 'To Check: Bottom Line on Slice 1 — Noco 10/29, 1/1'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Auto
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Bright
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Faint
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Synapse Mask
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 16, kept
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: 'PLL DMSO, cell 17, removed: nuclear mesh unusable'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 18, kept
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 55, kept
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: 'To Check: Top Line Below Cell Top — Noco 10/29, 1/3'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 7, kept
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 10, kept
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 16, kept
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 21, kept
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: 'To Check: Top Line Below Cell Top — Noco 10/29, 2/3'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 41, kept
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 43, kept
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 5, kept
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 17, kept
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: 'To Check: Top Line Below Cell Top — Noco 10/29, 3/3'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 19, kept
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 24, kept
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 28, kept
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: 'To Check: Cell Reaches Stack Top — Noco 10/29, 1/6'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: 'PLL DMSO, cell 22, removed: FF exclusion'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 53, kept
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: 'CD3 DMSO, cell 4, removed: centrosome not found'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: 'CD3 DMSO, cell 36, removed: nuclear mesh unusable'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: 'To Check: Cell Reaches Stack Top — Noco 10/29, 2/6'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: CD3 DMSO, cell 42, kept
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 0, kept
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 3, kept
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 18, kept
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: 'To Check: Cell Reaches Stack Top — Noco 10/29, 3/6'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 21, kept
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 30, kept
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 34, kept
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 36, kept
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: 'To Check: Cell Reaches Stack Top — Noco 10/29, 4/6'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 48, kept
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 51, kept
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: 'CD3 Noco 5μM, cell 57, removed: nuclear mesh unusable'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 10, kept
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: 'To Check: Cell Reaches Stack Top — Noco 10/29, 5/6'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: 'CD3 Noco 10μM, cell 13, removed: nucleus mesh has handles'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: 'CD3 Noco 10μM, cell 29, removed: centrosome not found'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 45, kept
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 46, kept
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: 'To Check: Cell Reaches Stack Top — Noco 10/29, 6/6'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 47, kept
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 54, kept
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: 'To Check: Mask Has Two Lobes or a Gap — Noco 10/29, 1/2'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: PLL DMSO, cell 37, kept
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 52, kept
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 54, kept
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: CD3 Noco 10μM, cell 52, kept
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: 'To Check: Mask Has Two Lobes or a Gap — Noco 10/29, 2/2'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: 'To Check: Mask Has an Unusual Shape — Noco 10/29, 1/1'
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: CD3 Noco 5μM, cell 56, kept
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin XZ, Auto Contrast (per cell, 20 to 99.5 percentile) — Noco 10/29, 1/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin XZ, Auto Contrast (per cell, 20 to 99.5 percentile) — Noco 10/29, 2/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin XZ, Auto Contrast (per cell, 20 to 99.5 percentile) — Noco 10/29, 3/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin XZ, Auto Contrast (per cell, 20 to 99.5 percentile) — Noco 10/29, 4/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin XZ, Auto Contrast (per cell, 20 to 99.5 percentile) — Noco 10/29, 5/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin XZ, Auto Contrast (per cell, 20 to 99.5 percentile) — Noco 10/29, 6/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin XZ, Bright (per cell, 0 to max / 4) — Noco 10/29, 1/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin XZ, Bright (per cell, 0 to max / 4) — Noco 10/29, 2/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin XZ, Bright (per cell, 0 to max / 4) — Noco 10/29, 3/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin XZ, Bright (per cell, 0 to max / 4) — Noco 10/29, 4/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin XZ, Bright (per cell, 0 to max / 4) — Noco 10/29, 5/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin XZ, Bright (per cell, 0 to max / 4) — Noco 10/29, 6/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin XZ, Fixed Contrast (all cells, 15 to 100) — Noco 10/29, 1/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin XZ, Fixed Contrast (all cells, 15 to 100) — Noco 10/29, 2/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin XZ, Fixed Contrast (all cells, 15 to 100) — Noco 10/29, 3/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin XZ, Fixed Contrast (all cells, 15 to 100) — Noco 10/29, 4/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin XZ, Fixed Contrast (all cells, 15 to 100) — Noco 10/29, 5/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin XZ, Fixed Contrast (all cells, 15 to 100) — Noco 10/29, 6/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin XZ, Faint Signal (all cells, 10 to 35) — Noco 10/29, 1/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin XZ, Faint Signal (all cells, 10 to 35) — Noco 10/29, 2/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin XZ, Faint Signal (all cells, 10 to 35) — Noco 10/29, 3/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin XZ, Faint Signal (all cells, 10 to 35) — Noco 10/29, 4/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin XZ, Faint Signal (all cells, 10 to 35) — Noco 10/29, 5/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin XZ, Faint Signal (all cells, 10 to 35) — Noco 10/29, 6/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin at Synapse — Noco 10/29, 1/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin at Synapse — Noco 10/29, 2/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin at Synapse — Noco 10/29, 3/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin at Synapse — Noco 10/29, 4/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin at Synapse — Noco 10/29, 5/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin at Synapse — Noco 10/29, 6/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin Synapse Mask — Noco 10/29, 1/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin Synapse Mask — Noco 10/29, 2/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin Synapse Mask — Noco 10/29, 3/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin Synapse Mask — Noco 10/29, 4/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin Synapse Mask — Noco 10/29, 5/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin Synapse Mask — Noco 10/29, 6/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin Axial Profile — Noco 10/29, 1/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin Axial Profile — Noco 10/29, 2/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin Axial Profile — Noco 10/29, 3/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin Axial Profile — Noco 10/29, 4/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin Axial Profile — Noco 10/29, 5/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Actin Axial Profile — Noco 10/29, 6/6
+  source: settled before 2026-11-19 on "Noco_Jurkats_H3K27me3_actin_planes_thick_lines_10292026.pptx", not re-checked
+- text: Centrin + Nup153
+  source: applied by extension of FF's approval (2026-12-18 side-view legend "centrin + <marker> (magenta)"), not separately approved
+- text: Centrin + H3K27me3
+  source: applied by extension of FF's approval (2026-12-18 side-view legend "centrin + <marker> (magenta)"), not separately approved
+- text: Centrin + NFAT
+  source: applied by extension of FF's approval (2026-12-18 side-view legend "centrin + <marker> (magenta)"), not separately approved
+- text: Centrin + H3K9me3
+  source: applied by extension of FF's approval (2026-12-18 side-view legend "centrin + <marker> (magenta)"), not separately approved
+- text: Centrin + H3K27ac
+  source: applied by extension of FF's approval (2026-12-18 side-view legend "centrin + <marker> (magenta)"), not separately approved
+- text: Actin  Centrin + Nup153
+  source: applied by extension of FF's approval (2026-12-18 side-view legend "centrin + <marker> (magenta)"), not separately approved
+- text: Centrin + Nup153  DNA
+  source: applied by extension of FF's approval (2026-12-18 side-view legend "centrin + <marker> (magenta)"), not separately approved
+- text: Actin  Centrin + H3K27me3
+  source: applied by extension of FF's approval (2026-12-18 side-view legend "centrin + <marker> (magenta)"), not separately approved
+- text: Centrin + H3K27me3  DNA
+  source: applied by extension of FF's approval (2026-12-18 side-view legend "centrin + <marker> (magenta)"), not separately approved
+- text: Actin  Centrin + NFAT
+  source: applied by extension of FF's approval (2026-12-18 side-view legend "centrin + <marker> (magenta)"), not separately approved
+- text: Centrin + NFAT  DNA
+  source: applied by extension of FF's approval (2026-12-18 side-view legend "centrin + <marker> (magenta)"), not separately approved
+- text: Actin  Centrin + H3K9me3
+  source: applied by extension of FF's approval (2026-12-18 side-view legend "centrin + <marker> (magenta)"), not separately approved
+- text: Centrin + H3K9me3  DNA
+  source: applied by extension of FF's approval (2026-12-18 side-view legend "centrin + <marker> (magenta)"), not separately approved
+- text: Actin  Centrin + H3K27ac
+  source: applied by extension of FF's approval (2026-12-18 side-view legend "centrin + <marker> (magenta)"), not separately approved
+- text: Centrin + H3K27ac  DNA
+  source: applied by extension of FF's approval (2026-12-18 side-view legend "centrin + <marker> (magenta)"), not separately approved
+- text: Nup153  DNA
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: NFAT  DNA
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K9me3  DNA
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K27ac  DNA
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Nup153 and DNA, side view 1/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: NFAT and DNA, side view 1/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K9me3 and DNA, side view 1/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K27ac and DNA, side view 1/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Nup153 and DNA, side view 2/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: NFAT and DNA, side view 2/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K9me3 and DNA, side view 2/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K27ac and DNA, side view 2/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Nup153 and DNA, side view 3/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: NFAT and DNA, side view 3/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K9me3 and DNA, side view 3/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K27ac and DNA, side view 3/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Nup153 and DNA, side view 4/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: NFAT and DNA, side view 4/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K9me3 and DNA, side view 4/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K27ac and DNA, side view 4/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Nup153 and DNA, side view 5/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: NFAT and DNA, side view 5/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K9me3 and DNA, side view 5/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K27ac and DNA, side view 5/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Nup153, broadest slice of nucleus 1/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: NFAT, broadest slice of nucleus 1/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K9me3, broadest slice of nucleus 1/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K27ac, broadest slice of nucleus 1/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Nup153, broadest slice of nucleus 2/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: NFAT, broadest slice of nucleus 2/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K9me3, broadest slice of nucleus 2/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K27ac, broadest slice of nucleus 2/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Nup153, broadest slice of nucleus 3/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: NFAT, broadest slice of nucleus 3/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K9me3, broadest slice of nucleus 3/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K27ac, broadest slice of nucleus 3/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Nup153, broadest slice of nucleus 4/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: NFAT, broadest slice of nucleus 4/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K9me3, broadest slice of nucleus 4/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K27ac, broadest slice of nucleus 4/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Nup153, broadest slice of nucleus 5/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: NFAT, broadest slice of nucleus 5/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K9me3, broadest slice of nucleus 5/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K27ac, broadest slice of nucleus 5/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Nup153, slice through Cent.-Prox. Reg. 1/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: NFAT, slice through Cent.-Prox. Reg. 1/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K9me3, slice through Cent.-Prox. Reg. 1/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K27ac, slice through Cent.-Prox. Reg. 1/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Nup153, slice through Cent.-Prox. Reg. 2/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: NFAT, slice through Cent.-Prox. Reg. 2/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K9me3, slice through Cent.-Prox. Reg. 2/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K27ac, slice through Cent.-Prox. Reg. 2/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Nup153, slice through Cent.-Prox. Reg. 3/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: NFAT, slice through Cent.-Prox. Reg. 3/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K9me3, slice through Cent.-Prox. Reg. 3/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K27ac, slice through Cent.-Prox. Reg. 3/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Nup153, slice through Cent.-Prox. Reg. 4/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: NFAT, slice through Cent.-Prox. Reg. 4/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K9me3, slice through Cent.-Prox. Reg. 4/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K27ac, slice through Cent.-Prox. Reg. 4/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Nup153, slice through Cent.-Prox. Reg. 5/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: NFAT, slice through Cent.-Prox. Reg. 5/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K9me3, slice through Cent.-Prox. Reg. 5/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K27ac, slice through Cent.-Prox. Reg. 5/5
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Nup153
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: NFAT
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K9me3
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K27ac
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Nup153  Hoechst
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: NFAT  Hoechst
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K9me3  Hoechst
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: H3K27ac  Hoechst
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: 'Bottom slice 1 (0.3 μm), Top slice 41 (12.3 μm), kept, flagged: actin below FOV'
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"; "·" as commas (FF 2026-12-18)
+- text: 'Bottom slice 1 (0.3 μm), Top slice 35 (10.5 μm), removed: nuclear mesh unusable, flagged: actin below FOV'
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"; "·" as commas (FF 2026-12-18)
+- text: 'Bottom slice 1 (0.3 μm), Top slice 38 (11.4 μm), kept, flagged: actin below FOV'
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"; "·" as commas (FF 2026-12-18)
+- text: 'Bottom slice 1 (0.3 μm), Top slice 50 (15.0 μm), kept, flagged: actin below FOV'
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"; "·" as commas (FF 2026-12-18)
+- text: 'To Check: Bottom Line on Slice 1 — Noco 12/14, 1/1'
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: 'To Check: Top Line Below Cell Top — Noco 12/14, 1/3'
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: 'To Check: Top Line Below Cell Top — Noco 12/14, 2/3'
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: 'To Check: Top Line Below Cell Top — Noco 12/14, 3/3'
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: 'To Check: Cell Reaches Stack Top — Noco 12/14, 1/6'
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: 'To Check: Cell Reaches Stack Top — Noco 12/14, 2/6'
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: 'To Check: Cell Reaches Stack Top — Noco 12/14, 3/6'
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: 'To Check: Cell Reaches Stack Top — Noco 12/14, 4/6'
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: 'To Check: Cell Reaches Stack Top — Noco 12/14, 5/6'
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: 'To Check: Cell Reaches Stack Top — Noco 12/14, 6/6'
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: 'To Check: Mask Has Two Lobes or a Gap — Noco 12/14, 1/2'
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: 'To Check: Mask Has Two Lobes or a Gap — Noco 12/14, 2/2'
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: 'To Check: Mask Has an Unusual Shape — Noco 12/14, 1/1'
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin XZ, Auto Contrast (per cell, 20 to 99.5 percentile) — Noco 12/14, 1/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin XZ, Auto Contrast (per cell, 20 to 99.5 percentile) — Noco 12/14, 2/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin XZ, Auto Contrast (per cell, 20 to 99.5 percentile) — Noco 12/14, 3/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin XZ, Auto Contrast (per cell, 20 to 99.5 percentile) — Noco 12/14, 4/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin XZ, Auto Contrast (per cell, 20 to 99.5 percentile) — Noco 12/14, 5/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin XZ, Auto Contrast (per cell, 20 to 99.5 percentile) — Noco 12/14, 6/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin XZ, Bright (per cell, 0 to max / 4) — Noco 12/14, 1/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin XZ, Bright (per cell, 0 to max / 4) — Noco 12/14, 2/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin XZ, Bright (per cell, 0 to max / 4) — Noco 12/14, 3/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin XZ, Bright (per cell, 0 to max / 4) — Noco 12/14, 4/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin XZ, Bright (per cell, 0 to max / 4) — Noco 12/14, 5/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin XZ, Bright (per cell, 0 to max / 4) — Noco 12/14, 6/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin XZ, Fixed Contrast (all cells, 15 to 100) — Noco 12/14, 1/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin XZ, Fixed Contrast (all cells, 15 to 100) — Noco 12/14, 2/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin XZ, Fixed Contrast (all cells, 15 to 100) — Noco 12/14, 3/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin XZ, Fixed Contrast (all cells, 15 to 100) — Noco 12/14, 4/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin XZ, Fixed Contrast (all cells, 15 to 100) — Noco 12/14, 5/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin XZ, Fixed Contrast (all cells, 15 to 100) — Noco 12/14, 6/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin XZ, Faint Signal (all cells, 10 to 35) — Noco 12/14, 1/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin XZ, Faint Signal (all cells, 10 to 35) — Noco 12/14, 2/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin XZ, Faint Signal (all cells, 10 to 35) — Noco 12/14, 3/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin XZ, Faint Signal (all cells, 10 to 35) — Noco 12/14, 4/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin XZ, Faint Signal (all cells, 10 to 35) — Noco 12/14, 5/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin XZ, Faint Signal (all cells, 10 to 35) — Noco 12/14, 6/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin at Synapse — Noco 12/14, 1/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin at Synapse — Noco 12/14, 2/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin at Synapse — Noco 12/14, 3/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin at Synapse — Noco 12/14, 4/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin at Synapse — Noco 12/14, 5/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin at Synapse — Noco 12/14, 6/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin Synapse Mask — Noco 12/14, 1/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin Synapse Mask — Noco 12/14, 2/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin Synapse Mask — Noco 12/14, 3/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin Synapse Mask — Noco 12/14, 4/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin Synapse Mask — Noco 12/14, 5/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin Synapse Mask — Noco 12/14, 6/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin Axial Profile — Noco 12/14, 1/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin Axial Profile — Noco 12/14, 2/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin Axial Profile — Noco 12/14, 3/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin Axial Profile — Noco 12/14, 4/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin Axial Profile — Noco 12/14, 5/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: Actin Axial Profile — Noco 12/14, 6/6
+  source: FF 2026-12-18, "yes" to "may the decks use October's wording with only marker and date swapped"
+- text: CD3 DMSO 12 min
+  source: '12/14 compilation config W labels (data owner: ''Incoming instructions''), order and labels checked by script at build; October''s ''<n> μM'' spacing, route confirmed by the montage director
+    2026-12-18; control label FF 2026-12-18 ''CD3 DMSO is good'''
+- text: CD3 DMSO 7 min
+  source: '12/14 compilation config W labels (data owner: ''Incoming instructions''), order and labels checked by script at build; October''s ''<n> μM'' spacing, route confirmed by the montage director
+    2026-12-18; control label FF 2026-12-18 ''CD3 DMSO is good'''
+- text: CD3 Noco 10 μM 12 min
+  source: '12/14 compilation config W labels (data owner: ''Incoming instructions''), order and labels checked by script at build; October''s ''<n> μM'' spacing, route confirmed by the montage director
+    2026-12-18; control label FF 2026-12-18 ''CD3 DMSO is good'''
+- text: CD3 Noco 10 μM 7 min
+  source: '12/14 compilation config W labels (data owner: ''Incoming instructions''), order and labels checked by script at build; October''s ''<n> μM'' spacing, route confirmed by the montage director
+    2026-12-18; control label FF 2026-12-18 ''CD3 DMSO is good'''
+- text: CD3 Noco 5 μM 12 min
+  source: '12/14 compilation config W labels (data owner: ''Incoming instructions''), order and labels checked by script at build; October''s ''<n> μM'' spacing, route confirmed by the montage director
+    2026-12-18; control label FF 2026-12-18 ''CD3 DMSO is good'''
+- text: CD3 Noco 5 μM 7 min
+  source: '12/14 compilation config W labels (data owner: ''Incoming instructions''), order and labels checked by script at build; October''s ''<n> μM'' spacing, route confirmed by the montage director
+    2026-12-18; control label FF 2026-12-18 ''CD3 DMSO is good'''

@@ -1024,13 +1024,78 @@ def rank_pick(tiles: list, depth: dict, n: int) -> list:
     return [tiles[round(i * (len(tiles) - 1) / (n - 1))] for i in range(n)]
 
 
+def packed_block(colorbar=False, one_row: bool = False) -> tuple:
+    """(block width, block height, shelf area height) in inches of one condition block of build_packed_deck."""
+    right = (CBAR_W + 0.10) if colorbar else 0.0
+    area_w = SLIDE_W - 2 * MARGIN - right
+    n_cols = len(CONDITIONS) if one_row else 2
+    block_w = (area_w - 0.20 * (n_cols - 1)) / n_cols
+    block_h = SLIDE_H - GRID_TOP - HULL_FOOT_H - 0.12
+    if not one_row:
+        block_h /= 2
+    return block_w, block_h, block_h - LABEL_H
+
+
+def packed_ppi(pages: list, colorbar=False, side_notes: list = None, per_shelf: int = PACK_PER_SHELF,
+               col_gap: float = 0.06, one_row: bool = False) -> float:
+    """The PPI build_packed_deck gives these pages: the largest any block needs (widest grid, tallest stack).
+    Column grid (FF 2026-10-27: rows should align): each column as wide as its widest tile. A side note takes
+    SIDE_NOTE_W of the block's width."""
+    gap = 0.06
+    block_w, _, shelf_area_h = packed_block(colorbar, one_row)
+    ppi = 0.0
+    for k, page in enumerate(pages):
+        for label, tiles in page.items():
+            sh = [tiles[i:i + per_shelf] for i in range(0, len(tiles), per_shelf)]
+            if not sh:
+                continue
+            cw = [max(s[j][1].width for s in sh if j < len(s)) for j in range(len(sh[0]))]
+            note_w = SIDE_NOTE_W if side_notes and side_notes[k].get(label) else 0.0
+            widest = sum(cw) / (block_w - note_w - col_gap * (len(cw) - 1))
+            stack = sum(max(im.height for _, im in s) for s in sh)
+            ppi = max(ppi, widest, stack / (shelf_area_h - gap * (len(sh) - 1)))
+    return ppi
+
+
+ID_CLEAR_GAP = 0.03     # in, space between a moved id and the drawn mark it would have touched
+ID_TOUCH = 0.014        # in (2 px at a 1920-wide export): ink this close to the mark counts as touching
+# The id's glyph ink relative to (tile column left, shelf top), measured on exported slides (2026-12-19, 15 pt):
+# x from 0.015 in, y from 0.0025 to 0.0116 in per pt.
+ID_INK_X0, ID_INK_Y0_PT, ID_INK_Y1_PT = 0.015, 0.0025, 0.0116
+ID_NUDGED = []          # ids moved by id_clearance, for the build report
+
+
+def id_clearance(im, text: str, ppi: float, pt: float, color: tuple, top_off: float) -> float:
+    """How far (in) to move a tile's id right so its ink does not touch a mark of exactly `color` drawn in the tile
+    (12/14 decks: the enlarged yellow arrowhead, 2026-12-19). top_off: how far (in) the tile's top sits below the
+    shelf top the id is placed on. 0 when no mark pixel lies within ID_TOUCH of the id's ink box; else the id's ink
+    starts ID_CLEAR_GAP right of the mark's rightmost pixel in those rows. Only the id moves."""
+    import numpy as np
+    from PIL import ImageFont
+    w_in = ImageFont.truetype("calibrib.ttf", 1000).getlength(text) / 1000 * pt / 72
+    y0 = int((ID_INK_Y0_PT * pt - top_off - ID_TOUCH) * ppi)
+    y1 = int((ID_INK_Y1_PT * pt - top_off + ID_TOUCH) * ppi) + 1
+    x1 = int((ID_INK_X0 + w_in + ID_TOUCH) * ppi) + 1
+    y0, y1 = max(0, y0), min(im.height, y1)
+    if y1 <= y0:
+        return 0.0
+    a = np.asarray(im.convert("RGB"))[y0:y1]
+    hit = np.all(a == np.array(color, dtype=a.dtype), axis=-1)
+    if not hit[:, :x1].any():
+        return 0.0
+    right = int(np.nonzero(hit.any(axis=0))[0].max()) + 1
+    ID_NUDGED.append(text)
+    return right / ppi + ID_CLEAR_GAP - ID_INK_X0
+
+
 def build_packed_deck(out_path: Path, tag: str, title: str, pages: list, headings: dict,
                       ppu: float, footer: str, channels=None, colorbar: bool = False,
                       slide_bar: bool = True, side_notes: list = None,
                       page_channels: list = None, sink: dict = None,
                       per_shelf: int = PACK_PER_SHELF, label_pt: float = TILE_LABEL_PT,
                       right_pt: float = TILE_LABEL_PT, col_gap: float = 0.06,
-                      one_row: bool = False) -> int:
+                      one_row: bool = False, min_ppi: float = 0.0, same_start: bool = False,
+                      clear_color: tuple = None) -> int:
     """Packed montage deck (FF 2026-10-27: 12 cells per condition, large).
     sink: {"prs": Presentation, "tags": []} appends the slides to that deck
     (one tag per slide) instead of saving out_path (--combined).
@@ -1043,40 +1108,23 @@ def build_packed_deck(out_path: Path, tag: str, title: str, pages: list, heading
     physical scale across conditions; one 5 μm bar per slide (ppu = tile px/μm).
     page_channels: one channel legend per slide (default: channels on every slide).
     colorbar: True for the hull colorbar, or a function(slide) that draws its own in that column.
-    one_row: every condition block side by side, full height (MRTF-A gels, FF 2026-11-04)."""
+    one_row: every condition block side by side, full height (MRTF-A gels, FF 2026-11-04).
+    min_ppi: use at least this PPI, so several calls share one scale (packed_ppi of each call's pages, the
+    largest wins: 06/10/2026 antibody test, top views of different wells per slide).
+    same_start: every block's tiles start at the same height on a slide (the tallest block's centered start),
+    not each block centered on its own (12/14 two-condition decks, 2026-12-19)."""
     if not pages:
         return 0
     gap = 0.06
-    right = (CBAR_W + 0.10) if colorbar else 0.0
-    area_w = SLIDE_W - 2 * MARGIN - right
-    n_cols = len(CONDITIONS) if one_row else 2
-    block_w = (area_w - 0.20 * (n_cols - 1)) / n_cols
-    block_h = SLIDE_H - GRID_TOP - HULL_FOOT_H - 0.12
-    if not one_row:
-        block_h /= 2
-    shelf_area_h = block_h - LABEL_H
+    block_w, block_h, shelf_area_h = packed_block(colorbar, one_row)
 
     def shelves(tiles):
         return [tiles[i:i + per_shelf] for i in range(0, len(tiles), per_shelf)]
 
     def col_widths(sh):
-        # Column grid (FF 2026-10-27: rows should align): each column as wide
-        # as its widest tile, tiles left-aligned in it, so ids and bars line up.
         return [max(s[j][1].width for s in sh if j < len(s)) for j in range(len(sh[0]))]
 
-    # The largest PPI any block needs (widest grid, tallest stack) sets the scale.
-    # A side note takes SIDE_NOTE_W of the block's width.
-    ppi = 0.0
-    for k, page in enumerate(pages):
-        for label, tiles in page.items():
-            sh = shelves(tiles)
-            if not sh:
-                continue
-            cw = col_widths(sh)
-            note_w = SIDE_NOTE_W if side_notes and side_notes[k].get(label) else 0.0
-            widest = sum(cw) / (block_w - note_w - col_gap * (len(cw) - 1))
-            stack = sum(max(im.height for _, im in s) for s in sh)
-            ppi = max(ppi, widest, stack / (shelf_area_h - gap * (len(sh) - 1)))
+    ppi = max(packed_ppi(pages, colorbar, side_notes, per_shelf, col_gap, one_row), min_ppi)
     print(f"\n[{tag}] {len(pages)} slides, PPI {ppi:.1f} (5 μm = {5 * ppu / ppi * 2.54:.2f} cm)")
 
     if sink is None:
@@ -1106,6 +1154,10 @@ def build_packed_deck(out_path: Path, tag: str, title: str, pages: list, heading
             sh = shelves(page.get(label, []))
             heights = [max(im.height for _, im in s) / ppi for s in sh]
             y = top + LABEL_H + (shelf_area_h - sum(heights) - gap * (len(sh) - 1)) / 2
+            if same_start:     # the tallest block on this slide sets one start height for all
+                stack_h = max(sum(max(im.height for _, im in s) / ppi for s in shelves(t))
+                              + gap * (len(shelves(t)) - 1) for t in page.values() if t)
+                y = top + LABEL_H + (shelf_area_h - stack_h) / 2
             cw = [w / ppi for w in col_widths(sh)] if sh else []
             grid_w = sum(cw) + col_gap * (len(cw) - 1)
             x0 = left + (block_w - grid_w) / 2
@@ -1147,8 +1199,10 @@ def build_packed_deck(out_path: Path, tag: str, title: str, pages: list, heading
                         nb.text_frame.vertical_anchor = MSO_ANCHOR.MIDDLE
                         nb.text_frame.paragraphs[0].alignment = PP_ALIGN.LEFT
                     tw = max(im.width / ppi, 0.6)
+                    dx = (id_clearance(im, left_t, ppi, label_pt, clear_color, sh_h - im.height / ppi)
+                          if left_t and clear_color else 0.0)
                     if left_t:
-                        add_textbox(slide, left_t, x - 0.04, y - 0.04, tw + 0.08, TILE_LABEL_H,
+                        add_textbox(slide, left_t, x - 0.04 + dx, y - 0.04, tw + 0.08, TILE_LABEL_H,
                                     font_pt=label_pt, color=WHITE,
                                     bold=True).text_frame.paragraphs[0].alignment = PP_ALIGN.LEFT
                     if right_t:

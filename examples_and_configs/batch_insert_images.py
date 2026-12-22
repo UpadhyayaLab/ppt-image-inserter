@@ -291,7 +291,7 @@ def add_side_text(slide, lines, slide_w, slide_h, size_pt=18, gap_in=0.2, margin
     in PowerPoint that it fits the column. Google Slides drops math objects (FF 2026-12-05: "somehow equation is not
     appearing in google slides"), so a line {fraction: {lhs, num, den}} draws the same stacked fraction in plain text:
     "lhs =" as the bulleted line, then num underlined (the fraction bar) over den, both centered in the column.
-    A line {text, bullet, bold, color} sets its own bullet character (e.g. ● / ○ matching a plot's markers), bold
+    A line {text, bullet, bold, color, size} sets its own bullet character (e.g. ● / ○ matching a plot's markers), pt size, bold
     (FF 2026-12-05: key points stand out "we need to use bold to do this") and/or a hex color for its text and bullet,
     e.g. a legend keyed to the plot's colors (FF 2026-12-05 on uncolored legend text: "terrible. we have done this
     many times before")."""
@@ -308,10 +308,10 @@ def add_side_text(slide, lines, slide_w, slide_h, size_pt=18, gap_in=0.2, margin
     tf.vertical_anchor = MSO_ANCHOR.TOP
     tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
     indent = int(Pt(size_pt) * 0.9)
-    def plain_run(para, text, underline=False, bold=False, color=None):
+    def plain_run(para, text, underline=False, bold=False, color=None, size=None):
         run = para.add_run()
         run.text = text
-        run.font.size = Pt(size_pt)
+        run.font.size = Pt(size or size_pt)
         run.font.name = "Calibri"
         run.font.underline = underline
         run.font.bold = bold or None
@@ -322,8 +322,8 @@ def add_side_text(slide, lines, slide_w, slide_h, size_pt=18, gap_in=0.2, margin
         fraction = line.get('fraction') if isinstance(line, dict) else None
         if fraction:
             plain_run(para, f"{fraction['lhs']} =")
-        elif isinstance(line, dict) and 'text' in line:   # {text, bullet, bold}: own bullet character and/or bold
-            plain_run(para, line['text'], bold=line.get('bold', False), color=line.get('color'))
+        elif isinstance(line, dict) and 'text' in line:   # {text, bullet, bold, size}: own bullet, bold and/or pt size
+            plain_run(para, line['text'], bold=line.get('bold', False), color=line.get('color'), size=line.get('size'))
         elif isinstance(line, dict):
             eq = line['equation']
             add_fraction(para, eq['lhs'], eq['num'], eq['den'], size_pt)
@@ -349,6 +349,30 @@ def add_side_text(slide, lines, slide_w, slide_h, size_pt=18, gap_in=0.2, margin
                 p2.alignment = PP_ALIGN.CENTER
                 p2.space_after = Pt(size_pt * after)
                 p2._p.get_or_add_pPr().set('marL', str(indent))
+    return box
+
+
+def add_caption(slide, text, slide_h, size_pt=16, gap_in=0.05, margin_in=0.1):
+    """One regular-weight caption (shape "Caption") directly under the slide's pictures, as wide as they are (images
+    entry caption: "...", caption_size, caption_gap; FF 2026-12-09: "explain exact metric ... it needs to be on
+    slide"). The box starts gap_in below the pictures' bottom edge (negative: over a PNG's blank bottom margin) and
+    runs to margin_in from the slide's bottom; the text wraps inside it, top-anchored. text_clear checks its letters
+    against the data like the other texts."""
+    from pptx.enum.text import MSO_ANCHOR
+    pics = [s for s in slide.shapes if s.shape_type == 13]
+    left = min(p.left for p in pics)
+    right = max(p.left + p.width for p in pics)
+    top = max(p.top + p.height for p in pics) + Inches(gap_in)
+    box = slide.shapes.add_textbox(left, top, right - left, slide_h - Inches(margin_in) - top)
+    box.name = "Caption"
+    tf = box.text_frame
+    tf.word_wrap = True
+    tf.vertical_anchor = MSO_ANCHOR.TOP
+    tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+    run = tf.paragraphs[0].add_run()
+    run.text = text
+    run.font.size = Pt(size_pt)
+    run.font.name = "Calibri"
     return box
 
 
@@ -754,16 +778,28 @@ def main(config_path):
                         at_bottom=config.get('corner_note_position') == 'bottom',
                         italic=bool(config.get('corner_note_italic', False)))
 
-    # Per-entry bulleted side text right of the pictures (side_text: [...], side_text_size; default 18 pt)
+    # Per-entry bulleted side text right of the pictures (side_text: [...], side_text_size; default 18 pt;
+    # side_text_gap: inches from the pictures' right edge, default 0.2, negative to start over a PNG's blank margin)
     side = [(i, spec) for i, spec in enumerate(images) if isinstance(spec, dict) and spec.get('side_text')]
     if side and error_count == 0:
         prs = Presentation(ppt_file)
         first = len(prs.slides) - len(images)
         for i, spec in side:
             add_side_text(prs.slides[first + i], list(spec['side_text']), prs.slide_width, prs.slide_height,
-                          size_pt=spec.get('side_text_size', 18))
+                          size_pt=spec.get('side_text_size', 18), gap_in=spec.get('side_text_gap', 0.2))
         prs.save(ppt_file)
         print(f"Side text on {len(side)} slide(s)")
+
+    # Per-entry caption under the pictures (caption: "...", caption_size default 16 pt, caption_gap default 0.05 in)
+    caps = [(i, spec) for i, spec in enumerate(images) if isinstance(spec, dict) and spec.get('caption')]
+    if caps and error_count == 0:
+        prs = Presentation(ppt_file)
+        first = len(prs.slides) - len(images)
+        for i, spec in caps:
+            add_caption(prs.slides[first + i], spec['caption'], prs.slide_height,
+                        size_pt=spec.get('caption_size', 16), gap_in=spec.get('caption_gap', 0.05))
+        prs.save(ppt_file)
+        print(f"Caption on {len(caps)} slide(s)")
 
     # Text never on the data, every deck (FF 2026-11-20: "it cannot overlap with any data. this needs a hard coded tst
     # (titles too)"; "if it overlaps something needs to moved"): measured as PowerPoint renders each slide; overlapping
@@ -798,7 +834,9 @@ def main(config_path):
         approved_path = Path(approved_file)
         if not approved_path.is_absolute():
             approved_path = Path(config_path).resolve().parent / approved_path
-        text_problems = unapproved(deck_strings(Presentation(ppt_file)), load_approved(approved_path))
+        text_problems = unapproved(deck_strings(Presentation(ppt_file),
+                                                normalize=bool(config.get('approved_text_normalize', False))),
+                                   load_approved(approved_path))
         for problem in text_problems:
             print(f"[TEXT] {problem}")
         print(f"Approved-text check ({approved_path.name}): {len(text_problems)} line(s) not approved")

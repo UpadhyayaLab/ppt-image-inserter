@@ -1,0 +1,14 @@
+# A1 H3K27me3 vs H3K27ac per-cell scatter, invagination / periphery ratio (0.25 μm): one slide (FF 2026-12-16:
+# "put just 1 slide into a deck pls the first one", via director "Histone marks analysis with Cellpose").
+# Existing PNG from "A1 both marks: paired metrics, correlation, vs DNA (implementer)" (figure-reviewer passed there).
+# n = 10 from the figure's own legend.
+# Build: python examples_and_configs/insert_channel_misalignment_slides.py --config <this file> --export <EXP>/tests/deck_png_A1_H3K27me3_vs_H3K27ac_invagination_ratio_20261216
+kind: image_deck
+output: K:/FF/PPT/PPT_autogeneration/Jurkat_H3K27_channel_alignment/Jurkat_A1_H3K27me3_vs_H3K27ac_rel_level_deepest_invag.pptx   # FF renamed the file 2026-12-16
+approved_text: A1_H3K27me3_vs_H3K27ac_invagination_ratio_approved_text.yaml
+title_size: 32
+slides:
+  - title: "A1 H3K27me3 vs H3K27ac: invagination / periphery ratio (0.25 μm)"
+    note: "aligned, n = 10, rho = 0.07, p = 0.86"
+    images:
+      - L:/FF/Nucleus_H3K27me3/06102026_jurkatsCD3plus_onPLL_testingAntibodiesH3K27me3H3K27ac_/tests/a1_both_marks/E_periph_ratio/per_cell_correlations/E_periph_ratio__corr__E_periph_ratio_025um.png
