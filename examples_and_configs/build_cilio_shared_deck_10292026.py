@@ -22,7 +22,13 @@ Usage (base miniforge python):
         [--omit "<results slide title>" ...]                      # an interim deck without that slide
     python examples_and_configs/build_cilio_shared_deck_10292026.py --h3k27me3-20261219 <montage deck.pptx> [<out>]
         # the 12/19 ciliobrevin H3K27me3 deck: montage slides 1-2, general results, montage slide 3, H3K27me3 results
-    Any of the three also takes (2026-12-22):
+    python examples_and_configs/build_cilio_shared_deck_10292026.py --h3k27me3-dmso-7-vs-12 <montage deck.pptx> [<out>]
+    python examples_and_configs/build_cilio_shared_deck_10292026.py --noco-h3k27me3-20261214 <montage deck.pptx> [<out>]
+        # deck 4 (H3K27me3 DMSO 7 vs 12 min) and deck 5 (Dec 14 nocodazole H3K27me3, 7 and 12 min), deck 3's form
+    python examples_and_configs/build_cilio_shared_deck_10292026.py --noco-nup153-20261214 <montage deck.pptx> [<out>]
+        # deck 6 (Dec 14 nocodazole Nup153, 7 and 12 min), deck 5's form
+    ... --noco5-nfat | --noco5-h3k9me3-crossday | --noco5-h3k27ac <montage deck.pptx> [<out>]   # decks 7, 8, 9
+    Any of these also takes (2026-12-22):
         [--insert "<part.pptx>|<first>-<last>|after|<slide title>" ...]   # part slides (1-based) after / before the
                                                                           # deck slide whose title starts so
         [--mesh <mesh part.pptx>]    # the deck's mesh sheets (build_h3k27me3_10292026_mesh_decks.py set), placed by
@@ -30,7 +36,9 @@ Usage (base miniforge python):
 """
 
 import copy
+import hashlib
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -86,13 +94,23 @@ BTUB_QUESTION = ("Inhibit ", "centrosome repositioning to the synapse?")
 # The 12/19 config titles two of the October slides differently; the slides keep the October titles.
 BTUB_KEYS = {"Invagination ratio": "Invagination ratio (concave + saddle faces)",
              "Concave Ratio": "Concave surface fraction"}
+# FF 2026-12-23 "put it in" (via the director): the MT fraction near the centrosome after the shell MFI, both decks.
+MT_FRAC = "Microtubule fraction within 2 μm of the centrosome"
 MT_INVAG = "MT_loc_wrto_invag/"     # the MT counterparts of the results deck's DNA slides 34, 37, 38
 BTUB_RESULTS = ([("Microtubule total signal", "Microtubule total signal"),
-                 ("Microtubule perinuclear shell MFI", "Microtubule perinuclear shell MFI")]
+                 ("Microtubule perinuclear shell MFI", "Microtubule perinuclear shell MFI"),
+                 (MT_FRAC, "grid_panels/MT_frac_around_cent_2um_per_experiment_grid.png")]
                 + [(title, BTUB_KEYS.get(title, title)) for title, _ in RESULTS]
                 + [("MT density vs distance to convex hull (mean ± SEM)", MT_INVAG + "02a_MT_avg_hulldist.tiff"),
                    ("MT enrichment in invaginations > 0.5 μm deep", MT_INVAG + "03a_MT_enrichment_hulldist_gt0.5um.png"),
                    ("MT enrichment in invaginations > 1.0 μm deep", MT_INVAG + "03b_MT_enrichment_hulldist_gt1.0um.png")])
+# Deck 1 only (FF 2026-12-23 "pls add invag volume results to the ppt. also nuclearsolidity", via the director):
+# (slide title, panel, after this slide). The two invag-volume panels (cells at zero on the axis line) go in as they
+# stand: FF "o produce the updated deck 1 asap" (montage session, stop rule lifted for deck 1); a redraw swaps in later.
+BTUB1_EXTRA = [("Nuclear solidity", "grid_panels/nuc_solidity_per_experiment_grid.png", "Nuclear surface area"),
+               ("Deepest invagination volume", "grid_panels/deepest_invag_volume_per_experiment_grid.png", "Concave Ratio"),
+               ("Deepest invag: frac of convex hull volume",
+                "grid_panels/deepest_invag_fraction_chull_volume_per_experiment_grid.png", "Deepest invagination volume")]
 XD_GRID = "crossday_bTub_DMSO7_vs_DMSO12"       # the cross-day compile's grid folder for this comparison
 XD_TWINS = {"centrosome_center_z_rel_bottom_actin_plane": "centrosome_from_MT_z_cell_bottom_distance"}
 XD_FIXED = "7 min (Dec 19) or 12 min (Dec 20) post-drop."
@@ -133,6 +151,13 @@ H3K_PLOTS_1219 = ([("H3K27me3 and DNA MFI", f"{_V}MFI_CHANPANEL_violin_Dec_19,_2
                      ("H3K27me3 and DNA density vs hull distance", f"{K27}02_chan_hulldist_H3K27me3.tiff", None),
                      ("H3K27me3 and DNA density vs min curvature", f"{K27}02_chan_mincurv_H3K27me3.tiff", None)])
 H3K_RESULTS = H3K_GENERAL + [(title + H3K_DATE, path, sub) for title, path, sub in H3K_PLOTS_1219]
+# Deck 3 only (FF 07:44 "go. up to you", via the director 2026-12-23): the redrawn invag-volume panels in grid_panels.
+H3K_REDRAWN = {"Deepest invagination volume": ("grid_panels/deepest_invag_volume_per_experiment_grid.png",
+                                               "c5b670ea2a19da57614c85f36c1a04de0d478cd199100293c01a3493ac23887c"),
+               "Deepest invag: frac of convex hull volume": (
+                   "grid_panels/deepest_invag_fraction_chull_volume_per_experiment_grid.png",
+                   "2a6be110b5066a586c8e13f9616b50c8dbc21471d823be95e423f63fb55d9b84")}
+H3K_RESULTS = [(t, H3K_REDRAWN[t][0] if t in H3K_REDRAWN else p, s) for t, p, s in H3K_RESULTS]
 # Deck 4, H3K27me3 DMSO 7 vs 12 min: the cross-day recompile (director 2026-12-22). Deck 3's general slides from the
 # comparison's grid folder under the metric name (as deck B's xd_panel), and the two density figures of the compile.
 # No dates in titles (deck B's rule). The seed-depth slides (MFI two-panel, regions, vs distance) from its own seed-depth
@@ -154,6 +179,156 @@ H3K_XD_RESULTS = ([(title, h3k_xd(path), sub) for title, path, sub in H3K_GENERA
                   + [(title, path if path.startswith(K27) else
                       path.replace(H3K_SD, H3K_XD_SD).replace("_Dec_19,_2026", ""), sub)
                      for title, path, sub in H3K_PLOTS_1219])
+# Deck 5, Dec 14 nocodazole H3K27me3, 7 and 12 min in one deck, no centrosome (FF 2026-12-22, via the director). The
+# compile with the centrosome excluded from the nucleus and its seed-depth run, S3 (Deepest Invag.) files only (the
+# montage session's ruling, provisional). Deck 3's slides and titles with ", Dec 14"; general panels in grid_panels.
+N14_ROOT = ("L:/FF/Nucleus_centrosome/12142026_egfpCentrin2jurkats_nocoAndCilio_aCD3_7and12min_p561LP45_"
+            "abAndCentrin488LP45_h405LP40_")
+N14_BASE = f"{N14_ROOT}/results_compilation_H3K27me3_centexclnuc_20261220"
+N14_SD = f"{N14_ROOT}/tests/seed_depth_20261220"
+N14_DATE = ", Dec 14"
+N14_RESULTS = ([(title, "grid_panels/" + h3k_xd(path).rsplit("/", 1)[-1].replace(".png", "_per_experiment_grid.png"), sub)
+                for title, path, sub in H3K_GENERAL]
+               + [(title + N14_DATE, path if path.startswith(K27) else
+                   path.replace(H3K_SD, N14_SD).replace("_Dec_19,_2026", "_Dec_14,_2026"), sub)
+                  for title, path, sub in H3K_PLOTS_1219])
+# The page owner's part 2 titles (montage session 2026-12-22: no time point in the titles, the headings carry it): the
+# XY three-panel slides split by time point (FF 2026-12-22; pages 1-2 = 7 min, 3-4 = 12 min), after the broadest-slice
+# montage; the two slices through the Deepest Invag. (part 2 slides 9-10) after the 25% region plot, as in deck 3.
+N14_THREE_PANEL = [f"DNA, H3K27me3, merge: {where}{N14_DATE} {k}/4"
+                   for where in ("broadest slice", "deepest invag. slice") for k in (1, 2, 3, 4)]
+N14_SLICES = [f"H3K27me3, slice through Deepest Invag.{N14_DATE} {k}/2" for k in (1, 2)]
+N14_AFTER_BROADEST = f"H3K27me3, broadest slice of nucleus{N14_DATE}"
+N14_AFTER_25 = f"H3K27me3 and DNA around the Deepest Invag., 25% region{N14_DATE}"
+# Deck 6, Dec 14 nocodazole Nup153 (FF 2026-12-22, via the director): deck 5's structure with Nup153 in the slide text
+# only (the figures stay as the pipeline drew them, "NPC"); the compile with the centrosome excluded from the nucleus.
+N6_BASE = f"{N14_ROOT}/results_compilation_NPC_centexclnuc_20261220"
+N6_THREE_PANEL = [t.replace("H3K27me3", "Nup153") for t in N14_THREE_PANEL]
+N6_SLICES = [t.replace("H3K27me3", "Nup153") for t in N14_SLICES]
+N6_AFTER_BROADEST = N14_AFTER_BROADEST.replace("H3K27me3", "Nup153")
+N6_AFTER_25 = N14_AFTER_25.replace("H3K27me3", "Nup153")
+# The results: deck 5's list with Nup153 in titles and subtitles, the
+# NPC files, the NPC study on the centexclnuc compile; the MFI slide left out (FF 2026-12-22: "Leave slide 26 out").
+N6_SD = f"{N14_ROOT}/tests/seed_depth_NPC_centexclnuc_20261222"
+N6_RESULTS = [(title.replace("H3K27me3", "Nup153"),
+               path.replace(N14_SD, N6_SD).replace("H3K27me3_x_DNA", "NPC_x_DNA")
+                   .replace("H3K27me3_loc_wrto_invag/", "NPC_loc_wrto_invag/").replace("_H3K27me3.tiff", "_NPC.tiff"),
+               sub and sub.replace("H3K27me3", "Nup153"))
+              for title, path, sub in N14_RESULTS if not title.startswith("H3K27me3 and DNA MFI")]
+# Decks 7-9, 5 μM nocodazole (director 2026-12-22, code released; held until the text OK, redraw hashes, _longlabels
+# choice and study confirmations are relayed). prog_fixed_cells compiles. All paths absolute.
+XD_ROOT = "L:/FF/Nucleus_centrosome/crossday_compilations"
+# "NFAT total signal" left out of deck 7 (montage session 2026-12-22: its y label has no unit; held for FF).
+NFAT_EXTRA = [("NFAT fraction within nucleus", "NFAT_nuc_fraction")]
+# Deck 7A scatters after "NFAT fraction within nucleus" (director 2026-12-22, FF: "see whether things like invag
+# depth correlate with what frac of nfat is within nucleus").
+NFAT_SCATTERS = [(f"NFAT fraction within nucleus vs. {t}", f"{N14_ROOT}/tests/nfat_pairwise_20261221/pairwise_plots/"
+                  f"Dec_14,_2026/scatters_nfat/{f}_VS_NFAT_nuc_fraction.png", None) for t, f in (
+    ("invagination depth", "chull_max_D"), ("deepest invagination volume", "deepest_invag_volume"))]
+# "… vs. NFAT around Deepest Invag." left out (montage session 2026-12-22: its x axis is a different reference).
+
+
+def d14_results(marker: str, compile_dir: str, study: str, extra: list = ()) -> list:
+    """Deck 5's results for marker in a Dec 14 compile and its study; extra grid metrics after the ten general ones."""
+    base = f"{N14_ROOT}/{compile_dir}"
+    out = [(t.replace("H3K27me3", marker), p.replace(N14_SD, f"{N14_ROOT}/tests/{study}").replace("H3K27me3", marker),
+            s and s.replace("H3K27me3", marker)) for t, p, s in N14_RESULTS]
+    out[len(H3K_GENERAL):len(H3K_GENERAL)] = [(t, f"grid_panels/{m}_per_experiment_grid.png", None) for t, m in extra]
+    return [(t, p if Path(p).is_absolute() else f"{base}/{p}", s) for t, p, s in out]
+
+
+def xd_noco5_results(marker: str, extra: list = (), suffix: str = "", labels: str = "") -> list:
+    """Deck 4's results for marker in the untreated (Dec 19) vs Noco 5 μM (Dec 14) 7 min cross-day compile (labels:
+    "" or "_longlabels") and its study, no vs-distance slide, extra grid metrics after the ten general ones."""
+    comp = f"crossday_{marker}_untreated_vs_noco5_7min"
+    base = f"{XD_ROOT}/results_{comp}_20261223{labels}"
+    out = [(t.replace("H3K27me3", marker) + suffix,
+            p.replace(H3K_XD_SD, f"{XD_ROOT}/tests/seed_depth_{marker}_untreated_vs_noco5_7min_20261223")
+             .replace("crossday_H3K27me3_DMSO_7_vs_12min", comp).replace("H3K27me3", marker),
+            s and s.replace("H3K27me3", marker)) for t, p, s in H3K_XD_RESULTS if " vs distance " not in t]
+    out[len(H3K_GENERAL):len(H3K_GENERAL)] = [(t + suffix, f"grid_panels/{comp}/{m}.png", None) for t, m in extra]
+    return [(t, p if Path(p).is_absolute() else f"{base}/{p}", s) for t, p, s in out]
+
+
+# Deck 7 after FF's answers (06:44, relayed by the director 2026-12-23): "NFAT total signal" back in section A after
+# the scatters (its first place), a third scatter after the two, redrawn panels (y labels "NFAT Fraction within
+# Nucleus", "NFAT Total Signal"). Third scatter title: the long form if it sets as slides 16 and 17 (same pt, one
+# line), else "NFAT fraction within nucleus vs. relative NFAT near invag." (montage session).
+NFAT_TOTAL = ("NFAT total signal", "NFAT_total_sig")
+NFAT_SCATTER3 = "NFAT fraction within nucleus vs. relative NFAT near invag."   # long form 26 pt, not 32/27 as 16/17
+# {slide title: (picture path, sha256)} of the redrawn panels, as relayed; None = not relayed yet (deck 7 stops).
+# Relayed by the director 2026-12-23; scatters from the new tests folder ("do not use the 12/21 ones").
+D7_GRID = f"{N14_ROOT}/results_compilation_NFAT_20261219/grid_panels"
+D7_SC = f"{N14_ROOT}/tests/nfat_pairwise_20261223/pairwise_plots/Dec_14,_2026/scatters_nfat"
+D7_REDRAWN = {
+    "NFAT fraction within nucleus": (f"{D7_GRID}/NFAT_nuc_fraction_per_experiment_grid.png",
+                                     "ae2b64c87f97a330fe79413249480051ff1fe17f7301cade4398437cc3331ebc"),
+    NFAT_SCATTERS[0][0]: (f"{D7_SC}/chull_max_D_VS_NFAT_nuc_fraction.png",
+                          "1fb8ec35aea50390647f94954ef31b2e567051649781086f5be8798387823722"),
+    NFAT_SCATTERS[1][0]: (f"{D7_SC}/deepest_invag_volume_VS_NFAT_nuc_fraction.png",
+                          "f557fde91987f7248c0ef877511bd125a4ea73677741c3f928d0cf5a4e98251a"),
+    NFAT_SCATTER3: (f"{D7_SC}/NFAT_deepest_region_periph_ratio_025um_VS_NFAT_nuc_fraction.png",
+                    "dea53d2c633fe40f219d9eb220b2232f04b0dc23727f8250d49f7da774ec51d1"),
+    NFAT_TOTAL[0]: (f"{D7_GRID}/NFAT_total_sig_per_experiment_grid.png",
+                    "443eb75baea24ce124bb4b8fdef49823e3b0f40a96bb00e413773be9e1296b2f"),
+    "NFAT fraction within nucleus, cross-day": (
+        f"{XD_ROOT}/results_crossday_NFAT_untreated_vs_noco5_7min_20261223/grid_panels/"
+        "crossday_NFAT_untreated_vs_noco5_7min/NFAT_nuc_fraction.png",
+        "00789ced9716daabfe1698fae3652023d919519538c4fe8f2f42aae79bb1ce67")}
+D7A_RESULTS = d14_results("NFAT", "results_compilation_NFAT_20261219", "seed_depth_NFAT_20261220",
+                          NFAT_EXTRA + [NFAT_TOTAL])
+D7A_RESULTS[len(H3K_GENERAL) + len(NFAT_EXTRA):len(H3K_GENERAL) + len(NFAT_EXTRA)] = (
+    NFAT_SCATTERS + [(NFAT_SCATTER3, "(not relayed)", None)])
+D7A_SPLIT = len(H3K_GENERAL) + len(NFAT_EXTRA) + len(NFAT_SCATTERS) + 1 + 1    # the results before the side views
+# Cytoplasm-side NFAT (FF "go" in the montage session, released by the director 2026-12-23): three section A slides
+# after the NFAT / DNA ratio slides; titles and subtitle the montage session's wording; NFAT only (no DNA shell outside).
+D7_OUT_VIOLINS = f"{N14_ROOT}/tests/seed_depth_NFAT_perinuc05_20261223/seed_depth/violins"
+D7_OUT_SUB = "Region mean / surface mean, within 0.5 μm outside the nuclear surface. 1 = the cell's surface average."
+D7_OUTSIDE = {q: (f"NFAT outside the nucleus, Deepest Invag., {q}% region, Dec 14",
+                  f"{D7_OUT_VIOLINS}/S3_f{q:03d}_rel_CHANPANEL_violin_Dec_14,_2026.png", h) for q, h in (
+    (10, "308a82d48d96cb9ed7747108b45ce93e7440a3fb1bef756cf53e2fa277be90ba"),
+    (25, "174b5b88faaa2767491f315aca9663fce75c42381e5a9ba3b3aeb8d49420bddd"),
+    (50, "3bbad45d598af80f1817e7975e95b539b8cd8827b942796b7761af68dc14785d"))}
+_k = [k for k, (t, _, _) in enumerate(D7A_RESULTS) if t.startswith("NFAT / DNA around the Deepest Invag., 50% region")]
+assert len(_k) == 1 and _k[0] >= D7A_SPLIT
+D7A_RESULTS[_k[0] + 1:_k[0] + 1] = [(t, f, D7_OUT_SUB) for t, f, _ in D7_OUTSIDE.values()]
+# Section B scatters (FF 07:08 "go", relayed by the director 2026-12-23): the three section A titles + ", cross-day",
+# right after "NFAT fraction within nucleus, cross-day"; panels from the cross-day pairwise folder.
+D7B_SC = f"{XD_ROOT}/tests/nfat_pairwise_crossday_20261223/pairwise_plots/scatters_nfat"
+D7_REDRAWN.update({f"{t}, cross-day": (f"{D7B_SC}/{f}", h) for t, f, h in (
+    (NFAT_SCATTERS[0][0], "chull_max_D_VS_NFAT_nuc_fraction.png",
+     "29f6990ee474b49c4bd67ed816aae5d182c71ef5e52e4c0d1d4b1ea866b62314"),
+    (NFAT_SCATTERS[1][0], "deepest_invag_volume_VS_NFAT_nuc_fraction.png",
+     "a571c8c8bb57975d4873672ba826ef81477064dae3522d4ee681cd4394a22e05"),
+    (NFAT_SCATTER3, "NFAT_deepest_region_periph_ratio_025um_VS_NFAT_nuc_fraction.png",
+     "f646f0e55d2108b8c86a79384882f3f332f75bfb204c3bd7c7af2f1a42abf7a8"))})
+D7B_RESULTS = xd_noco5_results("NFAT", NFAT_EXTRA, ", cross-day")
+D7B_RESULTS[len(H3K_GENERAL) + len(NFAT_EXTRA):len(H3K_GENERAL) + len(NFAT_EXTRA)] = [
+    (f"{t}, cross-day", "(not relayed)", None) for t in (NFAT_SCATTERS[0][0], NFAT_SCATTERS[1][0], NFAT_SCATTER3)]
+D7_RESULTS = [(t, D7_REDRAWN[t][0] if D7_REDRAWN.get(t) else p, s) for t, p, s in D7A_RESULTS + D7B_RESULTS]
+# Redrawn panels: {results slide title: sha256 relayed by the director}, checked at build time ("sha256" in an entry).
+D7A_SHA256 = {"Deepest invagination volume": "b8b965d694f2c8fd4f37551dd4cd08310ad661638c8f80477d751e4bc145b093",
+              "Deepest invag: frac of convex hull volume":
+                  "51780260f9efb8b3ba775b6121b790c4ac8e37f02b4441433e8bd0349b161dff",
+              NFAT_SCATTERS[0][0]: "d5b195b2846282241be3e4b4b39540979e48da6ea8bd687e73899df796c3c1d6",
+              NFAT_SCATTERS[1][0]: "7f2f25a0d78eada425567dc79a785b77e86adaea3b75f1855ed24de06c6496e9"}
+# Cross-day _20261223 compiles (director 2026-12-23): section B and deck 8's redrawn deepest-invag panels.
+D7_SHA256 = {**D7A_SHA256,
+             "Deepest invagination volume, cross-day": "c631ffaf2ad40b56bc1ff32d41eb45c57c6fc611c5b27901182873d38fe48a85",
+             "Deepest invag: frac of convex hull volume, cross-day":
+                 "e5d4dd0e1c9dc609ab42879cc641d07a82684af0beb5c2ae34d7bc5f53ce29da",
+             **{t: v[1] for t, v in D7_REDRAWN.items() if v},
+             **{t: h for t, _, h in D7_OUTSIDE.values()}}
+D8_RESULTS = xd_noco5_results("H3K9me3")
+D8_SHA256 = {"Deepest invagination volume": "bd088b2cf5e3f15b5a03f76d65ab3cbc1b8d17c5e637ef31e2d07b8b6ca3cc36",
+             "Deepest invag: frac of convex hull volume":
+                 "2fca33c52a44fd67899647f6e8ce7a81d1319840f9b5a6627d8f42242e4cd74f"}
+D9_RESULTS = d14_results("H3K27ac", "results_compilation_H3K27ac_20261220", "seed_depth_H3K27ac_20261220")
+D9_SHA256 = {"Deepest invagination volume": "47a0f92a097819b56bd3b0e55646eb25e25e6f649126909ee10f5d21344c6684",
+             "Deepest invag: frac of convex hull volume":
+                 "8674fc8f6ab6f41043d9eba8eab62fc79f86fc87fde5db0e403c61ca117f37c3",
+             "Nuclear aspect ratio": "5b7178c7f6a662bc9b844991b65077d50e0f41fc587516543322bfe62b962bf0",
+             "Actin inner/outer synapse ratio": "61d542faf2a699218752b48b8a136aa1a7b26e2ce55e0c15c95a0b64723382dd"}
 
 
 def build_montages() -> int:
@@ -274,6 +449,91 @@ def rework_overview_h3k27me3_7_vs_12(slide) -> None:
     title.runs[0].text = "Experimental overview"
 
 
+def rework_overview_noco_h3k27me3_1214(slide) -> None:
+    """Deck 5's overview (FF 2026-12-22 "As proposed", lines P1-P7): October's slide 2 without the centrosome, MT, PLL
+    and 5 μM lines; H3K27me3 the marker; fixed at 7 min or 12 min; October's treatment line as it is."""
+    n.rework_overview(slide)
+    paras = slide.placeholders[1].text_frame.paragraphs
+    first, pll, cd3, mt, invag = paras[0], paras[2], paras[3], paras[6], paras[7]
+    assert first.runs[0].text == "The nucleus, centrosome" and first.runs[2].text == "MT (Oct 26) or H3K27me3 (Oct 29)"
+    assert first.runs[3].text.endswith("fixed at 7 min post-drop") and pll.text == "PLL: DMSO"
+    assert [r.text for r in cd3.runs[2:7]] == ["5 ", "μM", " nocodazole, 10 ", "μM", " nocodazole "], cd3.text
+    assert mt.runs[0].text == "Disrupt " and invag.runs[1].text == "invaginations near the centrosome?"
+    first.runs[0].text, first.runs[2].text = "The nucleus", "H3K27me3"
+    first.runs[3].text = first.runs[3].text.replace("7 min post-drop", "7 min or 12 min post-drop")
+    cd3.runs[2].text, cd3.runs[4].text = "10 ", " nocodazole "
+    for run in cd3.runs[5:7]:
+        run._r.getparent().remove(run._r)
+    invag.runs[0].text, invag.runs[1].text = "Lead to less prominent nuclear ", "invaginations?"
+    for para in (pll, mt):
+        para._p.getparent().remove(para._p)
+
+
+def rework_overview_noco_nup153_1214(slide) -> None:
+    """Deck 6's overview (FF 2026-12-22): deck 5's lines with Nup153 for H3K27me3, and the last line's second
+    sentence dropped ("Drop that sentence")."""
+    rework_overview_noco_h3k27me3_1214(slide)
+    paras = slide.placeholders[1].text_frame.paragraphs
+    first, last = paras[0], paras[-1]
+    assert first.runs[2].text == "H3K27me3" and last.runs[0].text == "Influence ", last.text
+    assert last.runs[1].text == "H3K27me3 distribution near these invaginations? " and len(last.runs) == 4, last.text
+    first.runs[2].text = "Nup153"
+    last.runs[1].text = "Nup153 distribution near these invaginations?"
+    for run in last.runs[2:]:
+        run._r.getparent().remove(run._r)
+
+
+def rework_overview_noco5(slide, marker: str, fixed: str, cd3: tuple, caveat: str = None, questions: str = None):
+    """Decks 7-9 (director 2026-12-22; strings provisional): deck 5's lines with marker, the fixation phrase `fixed`,
+    CD3 line (untreated part, 5 μM, ending), the ruled pre-incubation line, an optional caveat line after it, and the
+    questions: None (none; title "Experimental overview"), "one" (invaginations, marker) or "both" (deck 5's)."""
+    rework_overview_noco_h3k27me3_1214(slide)
+    paras = slide.placeholders[1].text_frame.paragraphs
+    first, cd3_line, pre, last = paras[0], paras[2], paras[3], paras[-1]
+    assert first.runs[3].text.endswith("fixed at 7 min or 12 min post-drop") and len(pre.runs) == 1
+    assert [r.text for r in cd3_line.runs] == ["CD3: ", "DMSO, ", "10 ", "μM", " nocodazole ", "treatment. "]
+    assert last.runs[1].text == "H3K27me3 distribution near these invaginations? " and len(last.runs) == 4
+    first.runs[2].text = marker
+    first.runs[3].text = first.runs[3].text.replace("fixed at 7 min or 12 min post-drop", fixed)
+    cd3_line.runs[1].text, cd3_line.runs[2].text, cd3_line.runs[5].text = cd3
+    for run in cd3_line.runs:
+        if not run.text:
+            run._r.getparent().remove(run._r)
+    pre.runs[0].text = "30 min pre-incubation. Nocodazole also added to imaging chambers."
+    if questions is None:
+        for para in paras[4:]:
+            para._p.getparent().remove(para._p)
+        title = slide.shapes.title.text_frame.paragraphs[0]
+        assert title.runs[0].text == "Experimental overview and main questions" and len(title.runs) == 1
+        title.runs[0].text = "Experimental overview"
+    else:
+        last.runs[1].text = f"{marker} distribution near these invaginations?" + (" " if questions == "both" else "")
+        for run in last.runs[2:] if questions == "one" else ():
+            run._r.getparent().remove(run._r)
+    if caveat:
+        line = copy.deepcopy(pre._p)
+        pre._p.addnext(line)
+        slide.placeholders[1].text_frame.paragraphs[4].runs[0].text = caveat
+
+
+XD_NOCO5_CD3 = ("untreated (Dec 19), ", "5 ", "treatment (Dec 14).")
+XD_CAVEAT = "Day and treatment cannot be separated."
+
+
+def rework_overview_d7(slide) -> None:
+    rework_overview_noco5(slide, "NFAT", "fixed at 7 min (Dec 14 and Dec 19) or 12 min (Dec 14) post-drop.",
+                          XD_NOCO5_CD3, "Untreated vs. nocodazole: day and treatment cannot be separated.", "one")
+
+
+def rework_overview_d8(slide) -> None:
+    rework_overview_noco5(slide, "H3K9me3", "fixed at 7 min post-drop (Dec 14 and Dec 19).", XD_NOCO5_CD3,
+                          XD_CAVEAT, "both")
+
+
+def rework_overview_d9(slide) -> None:
+    rework_overview_noco5(slide, "H3K27ac", "fixed at 12 min post-drop", ("", "5 ", "treatment."))
+
+
 def xd_panel(rel: str) -> str:
     """A 12/19 results panel's counterpart in the cross-day compile: grid violins sit in the comparison's grid folder
     under the metric name (the MT-defined centrosome height under its own name); the rest keep their paths."""
@@ -286,7 +546,14 @@ def xd_panel(rel: str) -> str:
 # The decks in the cilio bTub form: slides 1-2 reworded, the montage part's slides, then BTUB_RESULTS.
 BTUB_DECKS = {
     "--btub-20261219": {"out": BTUB_OUT, "title": TITLE_NEW, "author": BTUB_AUTHOR,
-                        "overview": rework_overview_btub, "base": None, "panel": None, "mesh": "btub1219"},
+                        "overview": rework_overview_btub, "base": None, "panel": None, "mesh": "btub1219",
+                        "extra": BTUB1_EXTRA,
+                        "sha256": {MT_FRAC: "cf0768aef2e36521f6f8b08ce89ce8f6ecae5fdb8891ba47de8170d5e4fa6c8d",
+                                   "Nuclear solidity": "61b050ea73e8721511e2c3039b71335de79b8d3e79f553b75910483c1c453f71",
+                                   "Deepest invagination volume":
+                                       "85822e2da7d93e03586e32f48ada260a0817c047a0be2df91516ae4fbd6ff273",
+                                   "Deepest invag: frac of convex hull volume":
+                                       "4e0e2251dee4e262233f1c321c08e6137c40903702e0308407419d51e47175eb"}},
     # The tubulin DMSO 7 vs 12 min cross-day deck (FF 2026-12-22, via the director): the two DMSO wells, Dec 19 7 min
     # (GbA1) and Dec 20 12 min (GdA1), panels from the two-well cross-day compile.
     "--btub-dmso-7-vs-12": {
@@ -296,7 +563,12 @@ BTUB_DECKS = {
         "author": "Based on experiments performed by Matthew Connell: December 19, 2026 and December 20, 2026",
         "overview": rework_overview_dmso_7_vs_12,
         "base": "L:/FF/Nucleus_centrosome/crossday_compilations/results_crossday_bTub_DMSO7_vs_DMSO12_20261222",
-        "panel": xd_panel, "mesh": "btub_7v12"},
+        "panel": xd_panel, "mesh": "btub_7v12",
+        "extra": BTUB1_EXTRA[1:],   # the invag-volume slides (FF "go. up to you", via the director 2026-12-23)
+        "sha256": {MT_FRAC: "79ccfc415f71e0ca6571333f298db348b2fe70221debb9a8bf786c6a543673f6",   # y limits redrawn
+                   "Deepest invagination volume": "c841e6fc006f05a7a7c0fa0a591cd37f0bc437cecfaf6d0a178b18b0dcb32b93",
+                   "Deepest invag: frac of convex hull volume":
+                       "d22be2ec8d34b8ebdade72a490a92a68dc61d94a9e821cd325ee0bbfb11961c2"}},
     # The 12/19 ciliobrevin H3K27me3 deck: montage part slides 1-2, the general results, part slide 3, then the
     # H3K27me3 results ("split": montage slides and results slides before the rest).
     "--h3k27me3-20261219": {
@@ -304,7 +576,8 @@ BTUB_DECKS = {
                     "/H3K27me3_20261219/CilioD, Jurkats, H3K27me3, 20261219.pptx"),
         "title": "Effects of Ciliobrevin D Treatment on Jurkat T Cell Nuclear Morphology and H3K27me3 Distribution",
         "author": BTUB_AUTHOR, "overview": rework_overview_h3k27me3, "base": H3K_BASE, "panel": None,
-        "results": H3K_RESULTS, "split": (2, len(H3K_GENERAL)), "mesh": "h3k1219"},
+        "results": H3K_RESULTS, "split": (2, len(H3K_GENERAL)), "mesh": "h3k1219",
+        "sha256": {t: h for t, (_, h) in H3K_REDRAWN.items()}},
     # Deck 4, H3K27me3 DMSO 7 vs 12 min (FF 2026-12-22, via the director; working name and wording provisional).
     # Preparation only: "results" None stops the build until the cross-day recompile and seed-depth run exist.
     "--h3k27me3-dmso-7-vs-12": {
@@ -314,7 +587,80 @@ BTUB_DECKS = {
         "author": "Based on experiments performed by Matthew Connell: December 19, 2026 and December 20, 2026",
         "overview": rework_overview_h3k27me3_7_vs_12, "base": H3K_XD_BASE, "panel": None,
         "results": H3K_XD_RESULTS, "split": (2, len(H3K_GENERAL)), "mesh": "h3k_7v12"},
+    # Deck 5, Dec 14 nocodazole H3K27me3 (FF 2026-12-22, via the director): montage part slides 1-2 (flattening,
+    # synapse), the general results, the rest of the part (H3K27me3 and DNA side view, broadest slice), then the H3K27me3
+    # results; the parts by --insert after N14_AFTER_BROADEST and N14_AFTER_25. Results go relayed 2026-12-22 after the
+    # three redrawn panels (deepest_invag_volume, deepest_invag_fraction_chull_volume, nuc_SA_mesh) were swapped in.
+    "--noco-h3k27me3-20261214": {
+        "out": Path("K:/FF/PPT/PPT_autogeneration/Fixed Jurkats, Miscellaneous/Centrin2_noco_cilio_20261214"
+                    "/H3K27me3_noco_7_and_12min/Noco, Jurkats, H3K27me3, 7 and 12 min, 20261214.pptx"),
+        "title": ("Effects of High Dose Nocodazole Treatment on Jurkat T Cell Nuclear Morphology and H3K27me3 "
+                  "Distribution"),
+        "author": "Based on experiment performed by Matthew Connell: December 14, 2026",
+        "overview": rework_overview_noco_h3k27me3_1214, "base": N14_BASE, "panel": None,
+        "results": N14_RESULTS, "split": (2, len(H3K_GENERAL)), "mesh": "h3k1214"},
+    # Deck 6, Dec 14 nocodazole Nup153 (FF 2026-12-22, via the director): deck 5's form. Results released 2026-12-22
+    # (montage session): the NPC study on the centexclnuc compile ran; FF released the swap of four redrawn panels
+    # (invag_ratio, nuc_aspect_ratio, deepest_invag_volume, deepest_invag_fraction_chull_volume) into the compile's
+    # grid_panels; build only after their new hashes are relayed. MFI slide left out (FF: "Leave slide 26 out").
+    # Insert anchors: N6_AFTER_BROADEST and N6_AFTER_25.
+    "--noco-nup153-20261214": {
+        "out": Path("K:/FF/PPT/PPT_autogeneration/Fixed Jurkats, Miscellaneous/Centrin2_noco_cilio_20261214"
+                    "/Nup153_noco_7_and_12min/Noco, Jurkats, Nup153, 7 and 12 min, 20261214.pptx"),
+        "title": "Effects of High Dose Nocodazole Treatment on Jurkat T Cell Nuclear Morphology and Nup153 Distribution",
+        "author": "Based on experiment performed by Matthew Connell: December 14, 2026",
+        "overview": rework_overview_noco_nup153_1214, "base": N6_BASE, "panel": None,
+        "results": N6_RESULTS, "split": (2, len(H3K_GENERAL)), "mesh": "nup1214"},
+    # Decks 7-9 (director 2026-12-22): "results" None until released, then D7/D8/D9_RESULTS. Deck 7: section A (Dec 14
+    # compile) results after montage slides 1-2 and the rest of the part, section B (cross-day) results last.
+    "--noco5-nfat": {
+        "out": Path("K:/FF/PPT/PPT_autogeneration/Fixed Jurkats, Miscellaneous/Centrin2_noco_cilio_20261214"
+                    "/NFAT_noco5_7_and_12min/Noco, Jurkats, NFAT, 7 and 12 min, 20261214 and 20261219.pptx"),
+        "title": "Effects of High Dose Nocodazole Treatment on Jurkat T Cell Nuclear Morphology and NFAT Distribution",
+        "author": "Based on experiments performed by Matthew Connell: December 14, 2026 and December 19, 2026",
+        "overview": rework_overview_d7, "base": None, "panel": None,
+        # Sections A and B (director 2026-12-23: _20261223 recompile and study confirmed; no section B scatters).
+        "results": D7_RESULTS, "sha256": D7_SHA256, "split": (2, D7A_SPLIT), "mesh": "nfat1214",
+        "pending": [t for t, v in D7_REDRAWN.items() if v is None]},   # redrawn panels not relayed yet
+    "--noco5-h3k9me3-crossday": {
+        "out": Path("K:/FF/PPT/PPT_autogeneration/Fixed Jurkats, Miscellaneous/Centrin2_crossday_20261222"
+                    "/H3K9me3_untreated_vs_noco5_7min/H3K9me3, untreated vs Noco, 7 min, Jurkats, 20261214 and 20261219.pptx"),
+        "title": "Effects of High Dose Nocodazole Treatment on Jurkat T Cell Nuclear Morphology and H3K9me3 Distribution",
+        "author": "Based on experiments performed by Matthew Connell: December 14, 2026 and December 19, 2026",
+        "overview": rework_overview_d8, "base": None, "panel": None,
+        "results": D8_RESULTS, "sha256": D8_SHA256, "split": (2, len(H3K_GENERAL)), "mesh": "h3k9_xd"},
+    "--noco5-h3k27ac": {
+        "out": Path("K:/FF/PPT/PPT_autogeneration/Fixed Jurkats, Miscellaneous/Centrin2_noco_cilio_20261214"
+                    "/H3K27ac_noco5_12min/Noco, Jurkats, H3K27ac, 12 min, 20261214.pptx"),
+        "title": "Effects of High Dose Nocodazole Treatment on Jurkat T Cell Nuclear Morphology and H3K27ac Distribution",
+        "author": "Based on experiment performed by Matthew Connell: December 14, 2026",
+        "overview": rework_overview_d9, "base": None, "panel": None,   # results released 2026-12-22 (H3K27ac swap)
+        "results": D9_RESULTS, "sha256": D9_SHA256, "split": (2, len(H3K_GENERAL)), "mesh": "h3k27ac1214"},
 }
+# FF 2026-12-23 "yes add those in" (via the director): "Nuclear solidity<suffix>" after "Nuclear surface area<suffix>",
+# its panel the nuc_SA_mesh panel's own family; {suffix: relayed sha256}. Deck 7 section A, decks 8 and 9 from the
+# redrawn panels (a cell was on an axis line).
+SOLIDITY = {"--btub-dmso-7-vs-12": {"": "ba8770989da6ecd1b33848163a9df4bb7b5e0735a2cf77644e862dd693c54753"},
+            "--h3k27me3-20261219": {"": "1a4f05833bb2c45bac56b1946a8ac6b31844410dc900bb13cfac17e31e54495e"},
+            "--h3k27me3-dmso-7-vs-12": {"": "32543164ad6e1300c80c838b97124d8115bd32ad4714b67c43cc22fa7c99a205"},
+            "--noco-h3k27me3-20261214": {"": "893880a0b5ad0d4b2cc4f011d53ce7e9fd72c1030dfa1231acc42056eb21da72"},
+            "--noco-nup153-20261214": {"": "988957db53ad84f198d907d6f2f95fc766a26a268d769be946f1de8606000525"},
+            "--noco5-nfat": {"": "d8ead874f4407fb9e7787bd1112dca52105a6b875360176112852925d8cef858",   # redrawn
+                             ", cross-day": "8e241886b462fa9be8d9bba1967c62cbd5eeb22300714c4ba92cb36b9a347be5"},
+            # Redrawn (FF 07:44 "go. up to you", via the director 2026-12-23):
+            "--noco5-h3k9me3-crossday": {"": "13520dc2b3ca11572793320b686c433b7b934bf3c699b352332962c352661316"},
+            "--noco5-h3k27ac": {"": "bacfc737aa68c91b6f948bf248cdf32d95c91f796e130cdcbd53d027c5a87d25"}}
+for _flag, _sha in SOLIDITY.items():
+    BTUB_DECKS[_flag]["solidity"] = _sha
+
+
+def btub_results(spec: dict) -> list:
+    """BTUB_RESULTS with the spec's "extra" (title, key, after title) slides put in after their anchors."""
+    out = list(BTUB_RESULTS)
+    for title, key, after in spec.get("extra", ()):
+        k = [t for t, _ in out].index(after)
+        out.insert(k + 1, (title, key))
+    return out
 
 
 def btub_panels(spec: dict) -> list:
@@ -326,7 +672,7 @@ def btub_panels(spec: dict) -> list:
             rel.setdefault(entry.get("title"), entry["path"])
     base = spec["base"] or config["base_dir"]
     panel = spec["panel"] or (lambda r: r)
-    return [f"{base}/{panel(rel.get(key, key))}" for _, key in BTUB_RESULTS]
+    return [f"{base}/{panel(rel.get(key, key))}" for _, key in btub_results(spec)]
 
 
 def slide_title(slide) -> str:
@@ -389,6 +735,28 @@ def place_blocks(prs, order: list, blocks: list) -> list:
     return order
 
 
+ALL_DECKS = Path("K:/FF/PPT/PPT_autogeneration/Fixed Jurkats, Miscellaneous/Noco_CilioD_Dec2026_all_decks")
+
+
+def copy_to_all_decks(out: Path) -> None:
+    """FF 2026-12-23 ("it needs to be copied automatically. they all do"): an assembled December deck written to its
+    own K: path is copied, same name, into ALL_DECKS. Parts, scratch builds and superseded copies are not copied."""
+    if out.resolve() not in {Path(spec["out"]).resolve() for spec in BTUB_DECKS.values()}:
+        print(f"[copy] not an assembled deck path: no copy to {ALL_DECKS.name}")
+        return
+    dest, lock = ALL_DECKS / out.name, ALL_DECKS / f"~${out.name}"
+    try:
+        if lock.exists():
+            raise PermissionError
+        shutil.copyfile(out, dest)
+    except PermissionError:
+        print(f"COPY NOT WRITTEN: {out.name.upper()} IS OPEN ({lock.name.upper()}) IN {str(ALL_DECKS).upper()}")
+        return
+    src, cpy = (hashlib.sha256(f.read_bytes()).hexdigest() for f in (out, dest))
+    print(f"[copy] {dest}\n[copy] source sha256 {src}\n[copy] copy sha256   {cpy}")
+    assert cpy == src, "copy sha256 differs from the source"
+
+
 def build_btub(montages: Path, out: Path, overrides: dict = None, spec: dict = None, omit: set = (),
                inserts: list = (), mesh_part: Path = None) -> int:
     """Slides 1-2 of the October deck reworded by spec (default: the 12/19 cilio bTub deck), the montage deck's
@@ -399,6 +767,9 @@ def build_btub(montages: Path, out: Path, overrides: dict = None, spec: dict = N
     if "results" in spec and spec["results"] is None:
         print("[STOP] this deck's results panels are not set yet (compile not run)")
         return 1
+    if spec.get("pending"):
+        print("[STOP] redrawn panels not relayed yet:", spec["pending"])
+        return 1
     if (out.parent / f"~${out.name}").exists():
         print(f"{out.name} is open in PowerPoint: not built")
         return 1
@@ -407,8 +778,18 @@ def build_btub(montages: Path, out: Path, overrides: dict = None, spec: dict = N
         results_spec = spec["results"]
         paths = [p if Path(p).is_absolute() else f"{spec['base']}/{p}" for _, p, _ in results_spec]
     else:
-        results_spec = [(title, key, None) for title, key in BTUB_RESULTS]
+        results_spec = [(title, key, None) for title, key in btub_results(spec)]
         paths = btub_panels(spec)
+    results_spec, split = list(results_spec), spec.get("split")
+    for sfx, want in spec.get("solidity", {}).items():
+        k = [t for t, _, _ in results_spec].index(f"Nuclear surface area{sfx}")
+        assert "nuc_SA_mesh" in paths[k], paths[k]
+        results_spec.insert(k + 1, (f"Nuclear solidity{sfx}", None, None))
+        paths.insert(k + 1, paths[k].replace("nuc_SA_mesh", "nuc_solidity"))
+        if hashlib.sha256(Path(paths[k + 1]).read_bytes()).hexdigest() != want:
+            print(f"[STOP] Nuclear solidity{sfx}: {paths[k + 1]} is not the relayed {want[:8]}")
+            return 1
+        split = split and (split[0], split[1] + (k < split[1]))
     unknown = (set(overrides) | set(omit)) - {title for title, _, _ in results_spec}
     if unknown:
         print("[STOP] --panel / --omit titles not in the deck:", sorted(unknown))
@@ -420,6 +801,12 @@ def build_btub(montages: Path, out: Path, overrides: dict = None, spec: dict = N
     if missing:
         print("[MISSING] no plot on disk for:", missing)
         return 1
+    for k, (title, _, _) in enumerate(results_spec):     # redrawn panels: the relayed sha256
+        want = spec.get("sha256", {}).get(title)
+        got = want and hashlib.sha256(Path(panels[k][0]).read_bytes()).hexdigest()
+        if got != want:
+            print(f"[STOP] {title}: sha256 {got[:8]} on disk, {want[:8]} relayed")
+            return 1
 
     prs = Presentation(str(n.SHARED))
     fast_image_lookup(prs)
@@ -450,7 +837,7 @@ def build_btub(montages: Path, out: Path, overrides: dict = None, spec: dict = N
         prs.part.drop_rel(el.rId)
     for el in list(lst):
         lst.remove(el)
-    n_montage, n_results = spec.get("split") or (len(added), len(results_spec))
+    n_montage, n_results = split or (len(added), len(results_spec))
     n_results = sum(1 for k in kept if k < n_results)
     order = own[:2] + added[:n_montage] + results[:n_results] + added[n_montage:] + results[n_results:]
     for el in place_blocks(prs, order, blocks):
@@ -462,6 +849,7 @@ def build_btub(montages: Path, out: Path, overrides: dict = None, spec: dict = N
     prs.save(str(out))
     n_in = sum(len(els) for els, _, _, _ in blocks)
     print(f"{len(prs.slides)} slides: 2 opening, {len(added)} montages, {len(results)} results, {n_in} inserted -> {out}")
+    copy_to_all_decks(out)
     return 0
 
 

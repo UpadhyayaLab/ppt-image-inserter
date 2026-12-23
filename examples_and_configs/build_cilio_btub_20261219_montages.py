@@ -45,6 +45,15 @@ slice at the deepest invagination (H3K27me3_nuc_3p), same form, 1/2, 2/2; then O
 region "deepest" (c.side_view_samples: side-view tiles Cell_N_deepest_tile_*, arrowhead kept, white id and yellow
 H3K27me3_S3_f025_rel from the 12/19 seed-depth table, slide 18's table), 1/2, 2/2.
 
+Oct 29 ciliobrevin H3K27me3, the same XY three-panel slides (FF 2026-12-23, via the director: "add a few slides with the
+single-channel + merge as we have in slides 25-28"; montage session: the three conditions of the source's slide 29):
+    python examples_and_configs/build_cilio_btub_20261219_montages.py --h3k27me3-3p --oct29
+Deck 3's four XY slides (broadest slice 1/2, 2/2; deepest invag. slice 1/2, 2/2), same functions and cut, pointed at
+the 10/29 ciliobrevin H3K27me3 experiment (use_oct29: c.EXPS["cilio"] root, wells, results, compile), titles ", Oct 29";
+no slice-through slides. Saved as OCT29_3P_OUT. Montage session ruling (b2), 2026-12-23: CD3 DMSO and CD3 Cilio 50μM
+only, 4 cells per condition per slide in one column, 3 slides per family (titles 1/3, 2/3, 3/3), drawn at deck 3's scale
+(OCT29_MIN_PPI: deck 3's PPI per family, forwarded to build_packed_deck as min_ppi); same first 12 kept cells.
+
 Deck 4, H3K27me3 DMSO 7 vs 12 min (montage session 2026-12-22, FF: "ok on 1", "Same as the cilio H3K27me3 deck"):
     python examples_and_configs/build_cilio_btub_20261219_montages.py --h3k27me3-crossday [--three-panel]
         [--tracing <cell_tracing.csv>]
@@ -53,9 +62,39 @@ three-panel slides (four XY, two side views with the yellow number from H4_SD_CS
 table), for GbB1 (Dec 19, 7 min) and GdA2 (Dec 20, 12 min), each well from its own experiment folder and
 results.mat, kept cells from the cross-day cell_tracing.csv (default H4_TRACING); deck B's two-day conventions: two-row
 headings (condition over date), no date in the titles.
+
+Deck 5, Dec 14 Noco H3K27me3, 7 and 12 min (montage session 2026-12-22, FF: "Both in one deck", "Marker montages as
+October", "Flattening + synapse"; no centrin):
+    python examples_and_configs/build_cilio_btub_20261219_montages.py --dec14-noco [--three-panel]
+Four conditions (DMSO and Noco, 7 and 12 min) in October's 2 x 2 blocks, kept cells from the centexclnuc compile,
+tiles from prog_fixed_cells_centexclnuc, titles with ", Dec 14", nothing centrosome-based. Montage part, 5 slides:
+Nuclear flattening side view, Synapse, H3K27me3 and DNA side view 1/2, 2/2 (October Noco 43-44's strips), H3K27me3
+broadest slice (October cut). --three-panel: part 2, 10 slides: the XY three-panel slides as deck 3, two conditions per
+slide (FF: "Split by time point"), "...: broadest slice, Dec 14 1/4"-"4/4" then "...: deepest invag. slice" the same
+(pages 1-2 = 7 min, 3-4 = 12 min); then the two "slice through Deepest Invag." slides (6 per condition, 2 x 2), yellow
+H3K27me3_S3_f025_rel from D14_SD_CSV after checking it covers exactly the kept cells.
+
+Deck 6, Dec 14 Noco Nup153, 7 and 12 min (montage session 2026-12-22, FF: "All four, one deck", "Same as deck 5",
+"Nup153 in slide text only"):
+    python examples_and_configs/build_cilio_btub_20261219_montages.py --dec14-nup153 [--three-panel [--sd <csv>]]
+Deck 5's slides, layouts and checks with the NPC wells (GaA1, GaA3, GcA1, GcA3), the NPC centexclnuc compile and the
+NPC tile families; "Nup153" for "H3K27me3" in titles, keys and footers (use_nup153). The slice-through slides need the
+yellow numbers' table: --sd <csv, relative to the experiment folder>; without it the three-panel part has its 8 XY
+slides only. The XY three-panel strips are cut to tp_tile's DNA-object window, not the signal box (TP_CROP_SIGNAL;
+montage session 2026-12-22, provisional), saved as "..., v2.pptx".
+
+Decks 7-9, Noco 5 μM wells (montage session 2026-12-22, FF: "also untreatedvs noco", "H3K9me3, cross-day vs untreated",
+"H3K27ac, single well", "Same form as deck 5"):
+    python examples_and_configs/build_cilio_btub_20261219_montages.py --dec14-set nfat|h3k27ac [--three-panel]
+    python examples_and_configs/build_cilio_btub_20261219_montages.py --crossday-set nfat|h3k9me3 [--three-panel]
+--dec14-set: deck 5's parts for deck 7 section A (NFAT, GaB2 7 min | GcB2 12 min) or deck 9 (H3K27ac, GcA2 12 min)
+(D14_SETS: prog_fixed_cells, the marker's compile and per-day seed-depth study); the wells side by side, or one block
+across the slide (use_blocks). --crossday-set: deck 4's parts for deck 7 section B (NFAT, titles end ", cross-day") or
+deck 8 (H3K9me3), untreated Dec 19 vs Noco 5 μM Dec 14 (X_SETS). Every XY strip on the signal box.
 """
 
 import functools
+import re
 import sys
 from pathlib import Path
 
@@ -127,6 +166,7 @@ H4_WELLS = [("GbB1_h3k27me3_dmso_7min_", "CD3 DMSO 7 min\vDec 19", ROOT19, "Jurk
 # and 29, in the bTub deck's two-block layout and headings. No centrin, no MT in these wells.
 H_OUT = (Path(c.EXP19_DECKS) / "H3K27me3_20261219" / "parts"
          / "CilioD, Jurkats, H3K27me3, montage slides, 20261219.pptx")   # name agreed with the builder
+H_ROOT = Path(c.EXP19_ROOT)
 H_COMPILE = "results_compilation_H3K27me3_20261221"
 H_RESULTS = "Jurkats_Cilio_H3K27me3_20261219_results.mat"
 H_WELLS = [("GbB1_h3k27me3_dmso_7min_", "CD3 DMSO 7 min", "CD3_DMSO"),
@@ -150,14 +190,229 @@ H3P_ORDER = [H3P_BZ[0], H3P_DEEP[0], H3P_SIDE_TAG]
 # The yellow number: slide 18's table (deck 3's seed-depth folder), its conditions named without "7 min".
 H3P_SD_CSV = "tests/seed_depth_H3K27me3_20261221/seed_depth/seed_depth_percell_Dec_19,_2026.csv"
 H3P_SD_METRIC = "H3K27me3_S3_f025_rel"
+# The XY three-panel window: the signal box (tp_tile crop_signal, ruling b of 12/21, the 12/19 H3K27me3 cut), or for
+# deck 6 the DNA-object window (montage session 2026-12-22, provisional: the dim Nup153 background outside the nucleus
+# made the signal box most of the panel; FF 12/19: "the cells were far too small").
+TP_CROP_SIGNAL = True
+# XY three-panel bar height in native px (tp_tile bar_h; 6 = as always drawn). Decks 7-9 (montage session 2026-12-22:
+# "about 5 px tall on the 1920-px export ... pick the native bar height per part"): set per part from its strips'
+# export scale (5 μm bar = 24-26 px for NFAT, 34-37 px H3K9me3, 75-80 px H3K27ac on the 1920-px export).
+TP_BAR_H = 6
 H3P_SD_COND = {"CD3 DMSO": "CD3 DMSO 7 min", "CD3 Cilio 50\u00b5M": "CD3 Cilio 50μM 7 min"}   # table key: micro sign
+OCT29_3P_OUT = Path("K:/FF/PPT/PPT_autogeneration/Fixed Jurkats, Miscellaneous/Noco_CilioD_Dec2026_all_decks/"
+                    "CilioD, Jurkats, 20261029, H3K27me3 single channels only.pptx")   # name: montage session 2026-12-23
+
+
+OCT29_CONDITIONS = ("CD3 DMSO", "CD3 Cilio 50μM")              # ruling (b2): PLL DMSO not shown
+OCT29_MIN_PPI = {"H3K27me3_nuc_3p_bz": 335.6, "H3K27me3_nuc_3p": 324.8}   # deck 3 3c5ef8ad slides 25-28, measured
+MIN_PPI = {}        # {packed-deck tag: min_ppi} for use_two_blocks_fill; empty except --oct29
+# Montage session 2026-12-23: backups of all-decks files go to the sibling folder, never a backups\ inside the deck folder.
+OCT29_BACKUP_BASE = "K:/FF/PPT/PPT_autogeneration/Fixed Jurkats, Miscellaneous/Noco_CilioD_Dec2026_all_decks_backups"
+BACKUP_BASE = None  # None: backups\ beside OUT (every other deck); --oct29: OCT29_BACKUP_BASE
+
+
+def use_oct29() -> None:
+    """Point deck 3's three-panel settings at the 10/29 ciliobrevin H3K27me3 experiment: c.EXPS["cilio"]'s root, wells
+    and labels (all three, as the source deck's slide 29), results file and compile; date "Oct 29"."""
+    global H_ROOT, H_WELLS, H_RESULTS, H_COMPILE, DATE, H3P_OUT
+    e = c.EXPS["cilio"]
+    H_ROOT, H_RESULTS, H_COMPILE = Path(e["root"]), e["results"], e["compile"]
+    H_WELLS = [(w, lab, cond) for w, lab, cond, _ in e["wells"]]
+    DATE = "Oct 29"
+    H3P_OUT = OCT29_3P_OUT
+    c.SIDE_PER_SLIDE, c.SAMPLE_SLIDES = 4, 3           # ruling (b2): 12 cells per well, 4 per slide, 3 slides
+    MIN_PPI.update(OCT29_MIN_PPI)
+    global BACKUP_BASE
+    BACKUP_BASE = OCT29_BACKUP_BASE
+
+# Deck 5, Dec 14 Noco H3K27me3, 7 and 12 min in one deck (montage session 2026-12-22, FF: "Both in one deck", "Marker
+# montages as October", "Flattening + synapse", no centrin): four conditions in October's 2 x 2 blocks
+# (build_packed_deck one_row=False, its default), nothing centrosome-based. Ruling: "build from
+# results_compilation_H3K27me3_centexclnuc_20261220 and its tiles in prog_fixed_cells_centexclnuc"; yellow numbers
+# from tests/seed_depth_20261220, S3 only. Names agreed with the builder (deck folder H3K27me3_noco_7_and_12min).
+D14_ROOT = Path("L:/FF/Nucleus_centrosome/"
+                "12142026_egfpCentrin2jurkats_nocoAndCilio_aCD3_7and12min_p561LP45_abAndCentrin488LP45_h405LP40_")
+D14_PROG = "prog_fixed_cells_centexclnuc"
+D14_COMPILE = "results_compilation_H3K27me3_centexclnuc_20261220"
+D14_RESULTS = "Jurkats_Noco_H3K27me3_20261214_results.mat"
+D14_DIR = Path("K:/FF/PPT/PPT_autogeneration/Fixed Jurkats, Miscellaneous/Centrin2_noco_cilio_20261214/"
+               "H3K27me3_noco_7_and_12min/parts")
+D14_OUT = D14_DIR / "Noco, Jurkats, H3K27me3, 7 and 12 min, montage slides, 20261214.pptx"
+D14_3P_OUT = D14_DIR / "Noco, Jurkats, H3K27me3, 7 and 12 min, three-panel slides, 20261214.pptx"
+D14_DATE = "Dec 14"
+# (well, heading: October's Noco string plus the time (montage session ruling), compile condition)
+D14_WELLS = [("GaB1_h3k27me3_control_7min_", "CD3 DMSO 7 min", "CD3_DMSO_7min"),
+             ("GaB3_h3k27me3_noco10um_7min_", "CD3 Noco 10μM 7 min", "CD3_Noco10uM_7min"),
+             ("GcB1_h3k27me3_control_12min_", "CD3 DMSO 12 min", "CD3_DMSO_12min"),
+             ("GcB3_h3k27me3_noco10um_12min_", "CD3 Noco 10μM 12 min", "CD3_Noco10uM_12min")]
+D14_SD_CSV = "tests/seed_depth_20261220/seed_depth/seed_depth_percell_Dec_14,_2026.csv"   # relative to D14_ROOT
+D14_SD_COND = {"DMSO 7 min": "CD3 DMSO 7 min", "Noco 7 min": "CD3 Noco 10μM 7 min",
+               "DMSO 12 min": "CD3 DMSO 12 min", "Noco 12 min": "CD3 Noco 10μM 12 min"}
+# October Noco 43-44 (c.add_slides, one page): DNA | H3K27me3 | merge strips of the H3K27me3 + DNA side view.
+D14_SAMPLE_FOOT = f"Left to right: DNA, H3K27me3, merge. {c.CONTRAST_NOTE} Bars = 5 μm."
+D14_ORDER = ["actin_nuc_xz_nolines", "synapse", c.H3K_XZ[0], H_XY[0]]
+D14_XZ = c.H3K_XZ             # the mark + DNA side view family and title (add_mark_samples)
+D14_MARK = {}                 # c.CURRENT additions (mark legend, side-view folder and tile name); none for H3K27me3
+
+# Deck 6, Dec 14 Noco Nup153 (montage session 2026-12-22): deck 5 with the NPC wells, compile and tile families, and
+# "Nup153" in place of "H3K27me3" in slide text (FF: "Nup153 in slide text only"; the figures stay as drawn). Tile
+# colors checked 2026-12-22 (tests/deck6_nup153_inventory_20261222): NPC red, DNA cyan, as H3K27me3.
+D6_DIR = Path("K:/FF/PPT/PPT_autogeneration/Fixed Jurkats, Miscellaneous/Centrin2_noco_cilio_20261214/"
+              "Nup153_noco_7_and_12min/parts")
+D6_WELLS = [("GaA1_nup153_control_7min_", "CD3 DMSO 7 min", "CD3_DMSO_7min"),
+            ("GaA3_nup153_noco10um_7min_", "CD3 Noco 10μM 7 min", "CD3_Noco10uM_7min"),
+            ("GcA1_nup153_control_12min_", "CD3 DMSO 12 min", "CD3_DMSO_12min"),
+            ("GcA3_nup153_noco10um_12min_", "CD3 Noco 10μM 12 min", "CD3_Noco10uM_12min")]
+
+# Deck 7 section A (NFAT) and deck 9 (H3K27ac), Dec 14 Noco 5 μM wells (montage session 2026-12-22, FF: "also untreatedvs
+# noco", "H3K27ac, single well", "Same form as deck 5"): deck 5's slides from prog_fixed_cells and the marker's own
+# compile (no centexclnuc for these wells), yellow numbers from its per-day seed-depth study, every XY strip on the
+# signal box (FF: "Signal crop (whole cell, small)"). Fewer than four wells: blocks side by side (use_blocks).
+PPT14 = Path("K:/FF/PPT/PPT_autogeneration/Fixed Jurkats, Miscellaneous/Centrin2_noco_cilio_20261214")
+D14_SETS = {
+    "nfat": {"mark": ("NFAT", "NFAT"), "out": PPT14 / "NFAT_noco5_7_and_12min" / "parts",
+             "name": "Noco, Jurkats, NFAT, 7 and 12 min", "compile": "results_compilation_NFAT_20261219",
+             "results": "Jurkats_Noco_NFAT_20261214_results.mat",
+             "wells": [("GaB2_nfat_noco5um_7min_", "CD3 Noco 5μM 7 min", "CD3_Noco5uM_7min"),
+                       ("GcB2_nfat_noco5um_12min_", "CD3 Noco 5μM 12 min", "CD3_Noco5uM_12min")],
+             "sd": "tests/seed_depth_NFAT_20261220/seed_depth/seed_depth_percell_Dec_14,_2026.csv", "bar_h": 22},
+    "h3k27ac": {"mark": ("H3K27ac", "H3K27ac"), "out": PPT14 / "H3K27ac_noco5_12min" / "parts",
+                "name": "Noco, Jurkats, H3K27ac, 12 min", "compile": "results_compilation_H3K27ac_20261220",
+                "results": "Jurkats_Noco_H3K27ac_20261214_results.mat",
+                "wells": [("GcA2_h3k27ac_noco5um_12min_", "CD3 Noco 5μM 12 min", "CD3_Noco5uM_12min")],
+                "sd": "tests/seed_depth_H3K27ac_20261220/seed_depth/seed_depth_percell_Dec_14,_2026.csv",
+                "bar_h": 7}}
+# Deck 7 section B (NFAT) and deck 8 (H3K9me3): untreated Dec 19 vs Noco 5 μM Dec 14, 7 min, in deck 4's form (montage
+# session 2026-12-22): two-row headings, untreated first; section B's titles end ", cross-day" (no title repeats in deck
+# 7); kept cells from the cross-day compile; yellow numbers from the cross-day study (its keys use the micro sign).
+CXD = Path("L:/FF/Nucleus_centrosome/crossday_compilations")
+X_SETS = {
+    "nfat": {"mark": ("NFAT", "NFAT"), "out": D14_SETS["nfat"]["out"], "suffix": "cross-day", "bar_h": 20,
+             "name": "NFAT, untreated vs Noco, 7 min",
+             "tracing": CXD / "results_crossday_NFAT_untreated_vs_noco5_7min_20261222" / "cell_tracing.csv",
+             "sd": str(CXD / "tests/seed_depth_NFAT_untreated_vs_noco5_7min_20261222/seed_depth/seed_depth_percell.csv"),
+             "wells": [("GbB3_nfat_none_7min_", "CD3 untreated 7 min\vDec 19", ROOT19,
+                        "Jurkats_Cilio_NFAT_20261219_results.mat"),
+                       ("GaB2_nfat_noco5um_7min_", "CD3 Noco 5μM 7 min\vDec 14", D14_ROOT,
+                        "Jurkats_Noco_NFAT_20261214_results.mat")]},
+    "h3k9me3": {"mark": ("H3K9me3", "H3K9me3"), "suffix": None, "name": "H3K9me3, untreated vs Noco, 7 min", "bar_h": 15,
+                "out": Path("K:/FF/PPT/PPT_autogeneration/Fixed Jurkats, Miscellaneous/Centrin2_crossday_20261222/"
+                            "H3K9me3_untreated_vs_noco5_7min/parts"),
+                "tracing": CXD / "results_crossday_H3K9me3_untreated_vs_noco5_7min_20261222" / "cell_tracing.csv",
+                "sd": str(CXD / "tests/seed_depth_H3K9me3_untreated_vs_noco5_7min_20261222/seed_depth/"
+                                "seed_depth_percell.csv"),
+                "wells": [("GbA3_h3k9me3_none_7min_", "CD3 untreated 7 min\vDec 19", ROOT19,
+                           "Jurkats_Cilio_H3K9me3_20261219_results.mat"),
+                          ("GaA2_h3k9me3_noco5um_7min_", "CD3 Noco 5μM 7 min\vDec 14", D14_ROOT,
+                           "Jurkats_Noco_H3K9me3_20261214_results.mat")]}}
+X_SD_KEYS = ("Untreated (Dec 19)", "Noco 5\u00b5M (Dec 14)")    # the study's conditions, in X_SETS well order
+
+
+def use_mark(mark: str, fam: str) -> None:
+    """The marker swapped into every slide text and tile family the H3K27me3 decks use: <mark> in slide text (title,
+    key, footer), <fam> the pipeline's name (tile families <fam>_nuc_*, <fam>/side_views, tiles *_<fam lower>.png,
+    seed-depth column <fam>_S3_f025_rel). Tile colors as H3K27me3: mark red, DNA cyan."""
+    global D14_SAMPLE_FOOT, D14_ORDER, D14_XZ, D14_MARK, H_XY, H_ORDER
+    global H3P_BZ, H3P_DEEP, H3P_SIDE_TITLE, H3P_SIDE_FOOT, H3P_ORDER, H3P_SD_METRIC
+    sw = lambda s: s.replace("H3K27me3", mark)  # noqa: E731
+    D14_SAMPLE_FOOT = sw(D14_SAMPLE_FOOT)
+    D14_XZ = (f"{fam}_nuc_xz", sw(c.H3K_XZ[1]))
+    D14_MARK = {"mark": mark, "side_sub": f"{fam}/side_views", "side_tile": fam.lower()}
+    H_XY = (f"{fam}_nuc_bz", sw(H_XY[1]), [(mark, m.RED), ("DNA", m.CYAN)])
+    D14_ORDER = ["actin_nuc_xz_nolines", "synapse", D14_XZ[0], H_XY[0]]
+    H_ORDER = ["actin_nuc_xz_nolines", "synapse", H_XY[0]]
+    H3P_BZ = (f"{fam}_nuc_3p_bz", sw(H3P_BZ[1]), sw(H3P_BZ[2]))
+    H3P_DEEP = (f"{fam}_nuc_3p", sw(H3P_DEEP[1]), sw(H3P_DEEP[2]))
+    H3P_SIDE_TITLE, H3P_SIDE_FOOT = sw(H3P_SIDE_TITLE), sw(H3P_SIDE_FOOT)
+    H3P_ORDER = [H3P_BZ[0], H3P_DEEP[0], H3P_SIDE_TAG]
+    H3P_SD_METRIC = f"{fam}_S3_f025_rel"
+
+
+def use_nup153(sd_csv: str = None) -> None:
+    """Point deck 5's settings at deck 6: NPC wells, compile, results file, tile families, and the marker swapped in
+    every slide text deck 5 uses. sd_csv: the slice-through numbers' table (None: no slice-through slides)."""
+    global D14_COMPILE, D14_RESULTS, D14_OUT, D14_3P_OUT, D14_WELLS, D14_SD_CSV, TP_CROP_SIGNAL
+    D14_COMPILE = "results_compilation_NPC_centexclnuc_20261220"
+    D14_RESULTS = "Jurkats_Noco_NPC_20261214_results.mat"
+    D14_OUT = D6_DIR / "Noco, Jurkats, Nup153, 7 and 12 min, montage slides, 20261214.pptx"
+    D14_3P_OUT = D6_DIR / "Noco, Jurkats, Nup153, 7 and 12 min, three-panel slides, 20261214, v2.pptx"   # DNA window
+    TP_CROP_SIGNAL = False
+    D14_WELLS = D6_WELLS
+    D14_SD_CSV = sd_csv
+    use_mark("Nup153", "NPC")
+
+
+def use_dec14_set(key: str) -> None:
+    """Point deck 5's settings at a D14_SETS entry: wells, compile, results file, seed-depth table (its conditions
+    are the headings without "CD3 "), part names, and the marker swapped."""
+    global D14_PROG, D14_COMPILE, D14_RESULTS, D14_OUT, D14_3P_OUT, D14_WELLS, D14_SD_CSV, D14_SD_COND, TP_BAR_H
+    s = D14_SETS[key]
+    TP_BAR_H = s["bar_h"]
+    D14_PROG = c.PROG
+    D14_COMPILE, D14_RESULTS, D14_WELLS, D14_SD_CSV = s["compile"], s["results"], s["wells"], s["sd"]
+    D14_SD_COND = {lab.removeprefix("CD3 "): lab for _, lab, _ in D14_WELLS}
+    D14_OUT = s["out"] / f"{s['name']}, montage slides, 20261214.pptx"
+    D14_3P_OUT = s["out"] / f"{s['name']}, three-panel slides, 20261214.pptx"
+    use_mark(*s["mark"])
+
+
+def use_blocks(fill_tags: set) -> None:
+    """Fewer than four wells: every block side by side at full height (one_row, same_start), as decks 3 and 4. Cells
+    per row = whichever gives the largest tiles (lowest m.packed_ppi): of 3, 2, 1 for the strip slides (fill_tags, as
+    use_two_blocks_fill), else of 4, 3, 2 (c.cells_per_row); one well: one block across the slide, of 6, 4, 3, 2."""
+    packed = m.build_packed_deck
+
+    def deck(out, tag, title, pages, *args, **kw):
+        gap = kw.get("col_gap", 0.06)
+        opts = (3, 2, 1) if tag in fill_tags else (4, 3, 2) if len(m.CONDITIONS) > 1 else (6, 4, 3, 2)
+        ppi = {k: m.packed_ppi(pages, per_shelf=k, col_gap=gap, one_row=True) for k in opts}
+        best = min(opts, key=lambda k: (ppi[k], -k))
+        print(f"[{tag}] cells per row: " + ", ".join(f"{k} -> {v:.1f} PPI" for k, v in ppi.items()) + f"; using {best}")
+        kw.update(one_row=True, same_start=True, per_shelf=best)
+        n0 = len(kw["sink"]["prs"].slides) if kw.get("sink") else 0
+        n = packed(out, tag, title, pages, *args, **kw)
+        if tag == H3P_SIDE_TAG and kw.get("sink"):
+            values_beside_strips(list(kw["sink"]["prs"].slides)[n0:])
+        return n
+    m.build_packed_deck = deck
+
+
+VALUE_GAP_IN = 0.06   # in, from a merge panel's right edge to its yellow number's ink
+
+
+def values_beside_strips(slides) -> None:
+    """Slice-through slides of the use_blocks layouts (montage session 2026-12-22: the yellow number "visibly nearer
+    its own strip than the next cell's white id"): each number moves from the right end of its strip's black value gap
+    (c.SIDE_VALUE_GAP) to VALUE_GAP_IN right of its merge panel (the picture's last column with signal), left-aligned,
+    same top as the id. The picture, the id and the layout are unchanged."""
+    import io
+    from pptx.enum.text import PP_ALIGN
+    pic = None
+    for slide in slides:
+        for sh in slide.shapes:
+            if sh.shape_type == 13:
+                pic = sh
+                continue
+            if not (sh.has_text_frame and pic is not None and sh.text_frame.paragraphs[0].runs):
+                continue
+            font = sh.text_frame.paragraphs[0].runs[0].font
+            if font.color is None or font.color.type is None or font.color.rgb != m.YELLOW:
+                continue
+            with m.Image.open(io.BytesIO(pic.image.blob)) as im:
+                cols = c.np.nonzero(c.np.asarray(im.convert("RGB")).max(axis=(0, 2)) > 10)[0]
+                frac = (cols.max() + 1) / im.width
+            inset = sh.text_frame.margin_left
+            sh.left = int(pic.left + pic.width * frac + Inches(VALUE_GAP_IN) - inset)
+            sh.width = Inches(0.8)
+            sh.text_frame.paragraphs[0].alignment = PP_ALIGN.LEFT
+
 
 
 def configure_h3k27me3() -> dict:
     """The two H3K27me3 wells: tiles from prog_fixed_cells, kept cells from the H3K27me3 compile's cell_tracing.csv
     (condition -> well, checked against its results_mat_path)."""
     import csv
-    m.EXP_ROOT = Path(c.EXP19_ROOT)
+    m.EXP_ROOT = H_ROOT
     m.CONDITIONS = [(w, lab) for w, lab, _ in H_WELLS]
     m.RESULTS_MAT = H_RESULTS
     m.COMPILE_TRACING = m.EXP_ROOT / H_COMPILE / "cell_tracing.csv"
@@ -179,6 +434,124 @@ def configure_h3k27me3() -> dict:
     return dict(m.COMPARE_SOURCES)
 
 
+def configure_dec14() -> dict:
+    """Deck 5's four wells: tiles from D14_PROG, kept cells from D14_COMPILE's cell_tracing.csv (condition -> well,
+    checked against its results_mat_path), October titles with ", Dec 14"."""
+    import csv
+    m.EXP_ROOT = D14_ROOT
+    m.CONDITIONS = [(w, lab) for w, lab, _ in D14_WELLS]
+    m.RESULTS_MAT = D14_RESULTS
+    m.COMPILE_TRACING = m.EXP_ROOT / D14_COMPILE / "cell_tracing.csv"
+    m.COMPILE_WELLS = {cond: w for w, _, cond in D14_WELLS}
+    with open(m.COMPILE_TRACING, encoding="utf-8-sig", newline="") as fh:
+        seen = {(r["condition_name"], Path(r["results_mat_path"].replace("\\", "/")).parent.name,
+                 Path(r["results_mat_path"].replace("\\", "/")).parent.parent.name) for r in csv.DictReader(fh)}
+    assert seen == {(cd, w, D14_PROG) for cd, w in m.COMPILE_WELLS.items()}, f"compile conditions/wells {seen}"
+    c.CURRENT.clear()
+    c.CURRENT["prog"] = D14_PROG      # c.side_view_dir; legend and side tiles keep the October "H3K27me3" defaults
+    c.CURRENT.update(D14_MARK)        # deck 6: "Nup153" legend, NPC side-view folder and tiles
+    m.COMPARE_SOURCES = {w: D14_PROG for w, _, _ in D14_WELLS}
+    m.COMPARE_SLIDES = []            # build_compare_decks then builds the synapse slide only
+    m.COMPARE_XY = []
+    m.COMPARE_LOW = {}
+    m.COMPARE_ALL_CELLS = set()
+    m.TILE_NOTES = {}
+    m.STRIP_FOOT_FONT_PT = 15
+    m.new_slide = b.dated_slide
+    b.date_now = D14_DATE
+    m.xy_tile = functools.partial(XY_TILE, id_box=c.XY_ID_BOX)
+    return dict(m.COMPARE_SOURCES)
+
+
+def check_dec14_seed_depth(sd_csv: str = None, sd_cond: dict = None, wells: list = None) -> None:
+    """The seed-depth table covers exactly the kept cells of each well (montage session: else stop). Default deck 5's
+    table and wells; sd_csv relative to D14_ROOT or absolute, sd_cond its condition -> heading, wells [(well, heading)]."""
+    import csv
+    sd_csv, sd_cond = sd_csv or D14_SD_CSV, sd_cond or D14_SD_COND
+    with open(D14_ROOT / sd_csv, encoding="utf-8-sig", newline="") as fh:
+        rows = list(csv.DictReader(fh))
+    for w, lab in wells or [(w, lab) for w, lab, _ in D14_WELLS]:
+        ids = {int(float(r["cell_id"])) for r in rows if sd_cond[r["condition"]] == lab}
+        kept = m.kept_ids(w)
+        assert ids == kept, f"seed-depth table vs kept cells, {lab}: only table {sorted(ids - kept)}, " \
+                            f"only kept {sorted(kept - ids)}"
+        print(f"  seed depth {lab}: {len(ids)} cells = kept cells")
+
+
+def renumbered(first: int, total: int):
+    """m.new_slide with a title's " k/n" page number read as " (first + k - 1)/total" (deck 5's XY three-panel slides:
+    montage session 2026-12-22, pages 1-2 the 7 min pair, 3-4 the 12 min pair, one 1/4-4/4 series per family)."""
+    plain = m.new_slide
+
+    def new_slide(prs, title: str, channels):
+        head, k, _ = re.fullmatch(r"(.*) (\d+)/(\d+)", title).groups()
+        return plain(prs, f"{head} {first + int(k) - 1}/{total}", channels)
+    return plain, new_slide
+
+
+def add_dec14_three_panel(sink: dict) -> None:
+    """Deck 5 part 2: the XY three-panel slides as deck 3 (add_three_panel, two blocks with use_two_blocks_fill), one
+    time point per slide pair (FF 2026-12-22: "Split by time point"), then the slice-through slides in October's 2 x 2
+    (add_side_deepest, all four conditions). One scale per family over its four slides: a first pass records the PPI
+    use_two_blocks_fill gives each pair (building nothing), the second builds both pairs at the larger of the two
+    (build_packed_deck's min_ppi), so the 7 and 12 min pages compare at one scale. Fewer than four wells (decks 7 and
+    9): deck 3's form, the wells side by side on every slide (use_blocks)."""
+    if len(m.CONDITIONS) < 4:
+        use_blocks({H3P_BZ[0], H3P_DEEP[0], H3P_SIDE_TAG})
+        add_three_panel(*H3P_BZ, sink)
+        add_three_panel(*H3P_DEEP, sink)
+        check_dec14_seed_depth()
+        add_side_deepest(sink, D14_SD_CSV, D14_SD_COND)
+        return
+    conds, packed = list(m.CONDITIONS), m.build_packed_deck
+    pairs = [conds[:2], conds[2:]]        # 7 min: DMSO, Noco; 12 min: DMSO, Noco
+    hold = {}
+
+    def record(out, tag, title, pages, *args, **kw):
+        gap = kw.get("col_gap", 0.06)
+        ppi = min(m.packed_ppi(pages, per_shelf=k, col_gap=gap, one_row=True) for k in (3, 2, 1))
+        hold[tag] = max(hold.get(tag, 0.0), ppi)
+        return 0
+
+    def held(out, tag, title, pages, *args, **kw):
+        kw["min_ppi"] = hold[tag]
+        return packed(out, tag, title, pages, *args, **kw)
+
+    try:
+        for base, target in ((record, None), (held, sink)):
+            m.build_packed_deck = base
+            use_two_blocks_fill()
+            for fam in (H3P_BZ, H3P_DEEP):
+                for k, pair in enumerate(pairs):
+                    m.CONDITIONS = pair
+                    plain, m.new_slide = renumbered(2 * k + 1, 4)
+                    try:
+                        add_three_panel(*fam, target if target is not None else {"tags": []})
+                    finally:
+                        m.new_slide = plain
+            if target is None:
+                print("[three-panel] one PPI per family (7 and 12 min pages): "
+                      + ", ".join(f"{t} {v:.1f}" for t, v in hold.items()))
+    finally:
+        m.CONDITIONS, m.build_packed_deck = conds, packed
+    if D14_SD_CSV is None:            # deck 6 until its numbers' table is confirmed: the XY slides only
+        print("[three-panel] no seed-depth table given: slice-through slides not built")
+        return
+    check_dec14_seed_depth()
+    add_side_deepest(sink, D14_SD_CSV, D14_SD_COND)
+
+
+def add_mark_samples(sources: dict, sink: dict) -> None:
+    """October Noco 43-44 (c.add_slides one page): c.xz_samples strips of the H3K27me3 + DNA side view,
+    c.SAMPLE_PER_SLIDE cells per condition on each of c.SAMPLE_SLIDES slides."""
+    combo, title = D14_XZ[:2]
+    tiles = m.xz_tiles(combo, sources, kept_only=True, results_sources=sources,
+                       min_blob=c.XZ_MIN_BLOB, min_peak=c.XZ_MIN_PEAK)
+    for lab, t in tiles.items():
+        print(f"  {combo} {lab}: {len(t)} kept cells")
+    c.add_sample_slides(OUT, combo, title, c.xz_samples(tiles), m.XZ_PPU, D14_SAMPLE_FOOT, sink, c.SIDE_LABEL_PT)
+
+
 def add_top_view(sources: dict, sink: dict) -> None:
     """October CilioD slide 29 (c.add_slides, one page): H3K27me3 broadest slice, per-cell contrast, 12 kept cells
     per condition."""
@@ -196,7 +569,7 @@ def three_panel_strip(path):
     Where the cut holds the pipeline's id digit (lower right of the DNA panel), the id box (c.XY_ID_BOX) inside the
     cut is blanked (montage session 2026-12-22: one id per cell, the deck's). Returns (strip, note)."""
     import build_h3k27me3_10292026_montage_decks as tp
-    t = tp.tp_tile(path, crop_signal=True)
+    t = tp.tp_tile(path, crop_signal=TP_CROP_SIGNAL, bar_h=TP_BAR_H)
     y0, y1, x0, x1 = t.info["tp_window"]
     with m.Image.open(m._winlong(path)) as im:
         h, pw = im.height, im.width // 3
@@ -246,7 +619,7 @@ def add_side_deepest(sink: dict, sd_csv: str = H3P_SD_CSV, sd_cond: dict = H3P_S
         return {(sd_cond[k], cid): v for (k, cid), v in vals.items()}
     c.seed_depth_values = by_label
     if cross:
-        c.side_view_dir = lambda well: Path(m.COMPARE_SOURCES[well]) / well / c.SIDE_VIEW_SUB
+        c.side_view_dir = lambda well: Path(m.COMPARE_SOURCES[well]) / well / c.CURRENT.get("side_sub", c.SIDE_VIEW_SUB)
     try:
         tiles = c.side_view_samples("deepest")
     finally:
@@ -380,6 +753,8 @@ def use_two_blocks_fill() -> None:
             f"{k} -> {m.packed_ppi(pages, per_shelf=k, col_gap=gap, one_row=True):.1f} PPI" for k in (3, 2, 1))
             + f"; using {best}")
         kw.update(one_row=True, same_start=True, per_shelf=best)
+        if tag in MIN_PPI:
+            kw["min_ppi"] = MIN_PPI[tag]
         return packed(out, tag, title, pages, *args, **kw)
     m.build_packed_deck = fill_deck
 
@@ -427,16 +802,69 @@ def main() -> int:
     global OUT, ORDER, SIDE
     cross = "--crossday-dmso" in sys.argv
     h3k = "--h3k27me3" in sys.argv
-    if "--h3k27me3-crossday" in sys.argv:      # deck 4: montage part, or with --three-panel the three-panel part
-        opt = {a: sys.argv[i + 1] for i, a in enumerate(sys.argv[:-1]) if a == "--tracing"}
+    if {"--dec14-noco", "--dec14-nup153", "--dec14-set"} & set(sys.argv):
+        # deck 5 (--dec14-noco) or deck 6 (--dec14-nup153): montage part (5 slides), or with --three-panel part 2
+        # (10 slides; deck 6 without --sd: the 8 XY slides); --dec14-set nfat|h3k27ac: decks 7 (section A) and 9,
+        # montage part 5 slides, three-panel part 6
         three = "--three-panel" in sys.argv
-        OUT, ORDER = (H4_3P_OUT, H3P_ORDER) if three else (H4_OUT, H_ORDER)
+        opt = {a: sys.argv[i + 1] for i, a in enumerate(sys.argv[:-1]) if a in ("--sd", "--dec14-set")}
+        if "--dec14-nup153" in sys.argv:
+            use_nup153(opt.get("--sd"))
+        if "--dec14-set" in sys.argv:
+            use_dec14_set(opt["--dec14-set"])
+            if not three:                 # the three-panel part sets its own (add_dec14_three_panel)
+                use_blocks({D14_XZ[0]})
+        OUT, ORDER = (D14_3P_OUT, H3P_ORDER) if three else (D14_OUT, D14_ORDER)
         SIDE = [s for s in SIDE if s[0] == "actin_nuc_xz_nolines"]     # Nuclear flattening only
-        use_two_blocks_fill() if three else use_two_blocks()
         if (OUT.parent / f"~${OUT.name}").exists():
             print(f"{OUT.name} is open in PowerPoint: not built")
             return 1
-        sources = configure_crossday(Path(opt.get("--tracing", H4_TRACING)), False, H4_WELLS)
+        sources = configure_dec14()
+        prs = Presentation()
+        fast_image_lookup(prs)
+        prs.slide_width = Inches(m.SLIDE_W)
+        prs.slide_height = Inches(m.SLIDE_H)
+        sink = {"prs": prs, "tags": []}
+        if three:
+            add_dec14_three_panel(sink)
+            return save_ordered(prs, sink, cross=False,
+                                n_want=6 if len(D14_WELLS) < 4 else 10 if D14_SD_CSV else 8)
+        m.build_compare_decks(sink)      # synapse only (COMPARE_SLIDES, COMPARE_XY empty)
+        add_side_views(sources, sink)
+        add_mark_samples(sources, sink)
+        add_top_view(sources, sink)
+        return save_ordered(prs, sink, cross=False, n_want=5)
+    if "--h3k27me3-crossday" in sys.argv or "--crossday-set" in sys.argv:
+        # deck 4 (--h3k27me3-crossday), deck 7 section B or deck 8 (--crossday-set nfat|h3k9me3): montage part, or
+        # with --three-panel the three-panel part
+        opt = {a: sys.argv[i + 1] for i, a in enumerate(sys.argv[:-1]) if a in ("--tracing", "--crossday-set", "--sd")}
+        three = "--three-panel" in sys.argv
+        wells, tracing, sd, sd_cond, suffix = H4_WELLS, opt.get("--tracing", H4_TRACING), H4_SD_CSV, H4_SD_COND, None
+        OUT = H4_3P_OUT if three else H4_OUT
+        if "--crossday-set" in sys.argv:
+            s = X_SETS[opt["--crossday-set"]]
+            use_mark(*s["mark"])
+            c.CURRENT.update(D14_MARK)    # the mark's key, side-view folder and tiles (deck 4: H3K27me3 defaults)
+            globals()["TP_BAR_H"] = s["bar_h"]
+            # --tracing / --sd re-point the compile and the study by parameter (director 2026-12-23: the _20261223
+            # recompiles); without them, the set's own
+            wells, suffix = s["wells"], s["suffix"]
+            tracing, sd = opt.get("--tracing", s["tracing"]), opt.get("--sd", s["sd"])
+            print(f"[crossday {opt['--crossday-set']}] compile {tracing}; study {sd}")
+            sd_cond = dict(zip(X_SD_KEYS, (lab for _, lab, _, _ in wells)))
+            OUT = s["out"] / f"{s['name']}, {'three-panel' if three else 'montage'} slides, 20261219 and 20261214.pptx"
+        ORDER = H3P_ORDER if three else H_ORDER
+        SIDE = [s for s in SIDE if s[0] == "actin_nuc_xz_nolines"]     # Nuclear flattening only
+        if "--crossday-set" not in sys.argv:
+            use_two_blocks_fill() if three else use_two_blocks()
+        else:     # the same layout choice, with the numbers beside their strips (values_beside_strips)
+            use_blocks({H3P_BZ[0], H3P_DEEP[0], H3P_SIDE_TAG} if three else set())
+        if (OUT.parent / f"~${OUT.name}").exists():
+            print(f"{OUT.name} is open in PowerPoint: not built")
+            return 1
+        sources = configure_crossday(Path(tracing), False, wells)
+        if suffix:                    # ", cross-day" before any k/n page number (dated_slide)
+            m.new_slide, b.date_now = b.dated_slide, suffix
         prs = Presentation()
         fast_image_lookup(prs)
         prs.slide_width = Inches(m.SLIDE_W)
@@ -445,19 +873,26 @@ def main() -> int:
         if three:
             add_three_panel(*H3P_BZ, sink)
             add_three_panel(*H3P_DEEP, sink)
-            add_side_deepest(sink, H4_SD_CSV, H4_SD_COND, cross=True)
+            if "--crossday-set" in sys.argv:
+                check_dec14_seed_depth(sd, sd_cond, [(w, lab) for w, lab, _, _ in wells])
+            add_side_deepest(sink, sd, sd_cond, cross=True)
             return save_ordered(prs, sink, cross=True, n_want=6)
         m.build_compare_decks(sink)      # synapse only (COMPARE_SLIDES, COMPARE_XY empty)
         add_side_views(sources, sink)
         add_top_view(sources, sink)
         return save_ordered(prs, sink, cross=True, n_want=3)
     if "--h3k27me3-3p" in sys.argv:
+        oct29 = "--oct29" in sys.argv
+        if oct29:
+            use_oct29()
         OUT, ORDER = H3P_OUT, H3P_ORDER
         use_two_blocks_fill()
         if (OUT.parent / f"~${OUT.name}").exists():
             print(f"{OUT.name} is open in PowerPoint: not built")
             return 1
         configure_h3k27me3()
+        if oct29:
+            m.CONDITIONS = [(w, lab) for w, lab in m.CONDITIONS if lab in OCT29_CONDITIONS]
         prs = Presentation()
         fast_image_lookup(prs)
         prs.slide_width = Inches(m.SLIDE_W)
@@ -465,6 +900,8 @@ def main() -> int:
         sink = {"prs": prs, "tags": []}
         add_three_panel(*H3P_BZ, sink)
         add_three_panel(*H3P_DEEP, sink)
+        if oct29:
+            return save_ordered(prs, sink, cross=False, n_want=6)
         add_side_deepest(sink)
         return save_ordered(prs, sink, cross=False, n_want=6)
     if h3k:
@@ -529,7 +966,7 @@ def save_ordered(prs, sink: dict, cross: bool, n_want: int) -> int:
             finish_contrast_slides(slide, statement=not cross)
         format_line_breaks(slide)
     if OUT.exists():
-        m.backup_presentation(str(OUT))
+        m.backup_presentation(str(OUT), BACKUP_BASE)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     prs.save(str(OUT))
     print(f"[bTub montages] {len(prs.slides)} slides -> {OUT}")

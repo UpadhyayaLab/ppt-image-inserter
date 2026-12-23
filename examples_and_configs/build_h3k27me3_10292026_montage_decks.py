@@ -1028,7 +1028,7 @@ def tp_arrow_box(a, pw, clear_px, near):
 
 
 def tp_tile(path, whole=False, grow_low=None, arrow_points=None, exclude=None, include=None, n_panels=3,
-            crop_signal=False, crop_also=None):
+            crop_signal=False, crop_also=None, bar_h=6):
     """The per-cell DNA | mark | merge image cut to one window around its nucleus (FF 2026-12-19: the cells were
     far too small): the DNA-panel objects (smoothed, thresholded at 25% of its robust max, holes filled, specks
     dropped), their bounding box plus 1.5 μm, the same window on all three panels. Display cropping only, at
@@ -1061,7 +1061,10 @@ def tp_tile(path, whole=False, grow_low=None, arrow_points=None, exclude=None, i
     cols x0:x1, panel px, before the margin).
     crop_also (default None; with crop_signal, --pair, montage session 2026-12-21): the path of the cell's twin image
     (its fixed-contrast or per-cell image, same size): its signal counts too (same rule), so the fixed slide and its
-    per-cell twin get the same box and neither has signal outside it."""
+    per-cell twin get the same box and neither has signal outside it.
+    bar_h (default 6 = the bar as always drawn; montage session 2026-12-22, decks 7-9 XY three-panel slides: "about
+    5 px tall on the 1920-px export"): the bar's height in native px; any other value is centred in the same
+    26 px foot (at most 22 px), so the strip's size, and with it the slide layout, does not change."""
     import numpy as np
     from PIL import Image, ImageDraw, ImageFilter
     from scipy import ndimage
@@ -1160,8 +1163,13 @@ def tp_tile(path, whole=False, grow_low=None, arrow_points=None, exclude=None, i
     out = Image.new("RGB", (n_panels * w + (n_panels - 1) * gap, (y1 - y0) + foot), (0, 0, 0))
     for q in range(n_panels):
         out.paste(im.crop((q * pw + x0, y0, q * pw + x0 + w, y1)), (q * (w + gap), 0))
-    yb = (y1 - y0) + foot - 14
-    ImageDraw.Draw(out).rectangle([2, yb, 2 + bar - 1, yb + 5], fill=(255, 255, 255))   # exactly bar px wide
+    if bar_h == 6:
+        yb = (y1 - y0) + foot - 14
+    else:
+        if not 1 <= bar_h <= foot - 4:
+            raise SystemExit(f"[ERROR] bar_h {bar_h} px does not fit the {foot} px foot (1 to {foot - 4})")
+        yb = (y1 - y0) + (foot - bar_h) // 2
+    ImageDraw.Draw(out).rectangle([2, yb, 2 + bar - 1, yb + bar_h - 1], fill=(255, 255, 255))   # exactly bar px wide
     out.info["tp_window"] = (y0, y1, x0, x0 + w)      # panel px rows y0:y1, cols x0:x0+w (read by checks; not saved)
     if sig is not None:
         out.info["tp_signal"] = sig

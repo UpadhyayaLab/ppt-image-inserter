@@ -124,10 +124,16 @@ BTUB12 = RAW / "btub12_final_tiles_20261222"
 H3K12 = RAW / "h3k12_final_tiles_20261222"
 
 
-def dec_exp(wells: list, compile_dir: str, results: str) -> dict:
+def dec_exp(wells: list, compile_dir: str, results: str, root: str = EXP19_ROOT, prog: str = PROG) -> dict:
     """configure()'s fields for a December set; (well, heading, ...) from the montage builder."""
-    return {"root": EXP19_ROOT, "results": results, "compile": compile_dir,
-            "wells": [(w[0], w[1], "", PROG) for w in wells]}
+    return {"root": str(root), "results": results, "compile": compile_dir,
+            "wells": [(w[0], w[1], "", prog) for w in wells]}
+
+
+def d14_exp(wells: str, compile_dir: str, results: str) -> dict:
+    """Decks 5 and 6 (Dec 14): the montage builder's wells, centrosome excluded from the nucleus."""
+    import build_cilio_btub_20261219_montages as mb
+    return dec_exp(getattr(mb, wells), compile_dir, results, mb.D14_ROOT, mb.D14_PROG)
 
 
 def btub1219_exp() -> dict:
@@ -175,7 +181,7 @@ BTUB_PLACE = [("hull", "after", "Nuclear flattening, side view"),
 # Output names provisional, in the parts folders as the montage parts.
 SETS["btub1219"] = {"exp": btub1219_exp, "prefixes": ["btub1219_dmso", "btub1219_cilio"], "tiles": BTUB12,
                     "deepest": BTUB12, "hull_only": None,
-                    "out": f"{EXP19_OUT}/parts/CilioD, Jurkats, bTub, mesh slides, 20261219.pptx",
+                    "out": f"{EXP19_OUT}/parts/CilioD, Jurkats, bTub, mesh slides, 20261219, v2.pptx",
                     "views": ["hull", "deepest_by_cent"], "pairs": False, "rows": False,
                     "depth": "chull_max_D_by_cent", "date": "Dec 19", "sent_footers": True,
                     "regions": REGIONS_1029, "place": BTUB_PLACE}
@@ -195,6 +201,10 @@ SETS["h3k1219"] = {"exp": h3k1219_exp, "prefixes": ["h3k1219_dmso", "h3k1219_cil
                    "place": [("hull", "after", "Nuclear flattening, side view"), ("pairs", "after", "hull"),
                              ("h3k27me3", "before", "H3K27me3 and DNA MFI"),
                              ("deepest", "before", "H3K27me3 and DNA MFI")]}
+# "layout": (one_row, per page, per row, pairs per page, pairs per row, balanced). Two-condition decks (montage session
+# 2026-12-22, provisional): full-height halves, each well spread evenly over the pages; October's 2 x 2 is the default.
+LAYOUT_1029 = (False, PER_PAGE, m.HULL_PER_SHELF, PAIR_PER_PAGE, PAIR_PER_SHELF, False)
+SETS["btub1219"]["layout"] = SETS["h3k1219"]["layout"] = SETS["btub_7v12"]["layout"] = (True, 12, 3, 12, 2, True)
 # Deck 4 (H3K27me3 DMSO 7 vs 12 min): deck 3's sheets, no date in titles (deck B's convention). The Dec 20 prefix is a
 # placeholder in the btub1220_dmso form: its render is not ordered yet.
 SETS["h3k_7v12"] = {**SETS["h3k1219"], "exp": h3k_7v12_exp, "prefixes": ["h3k1219_dmso", "h3k1220_dmso"],
@@ -202,6 +212,68 @@ SETS["h3k_7v12"] = {**SETS["h3k1219"], "exp": h3k_7v12_exp, "prefixes": ["h3k121
                            "H3K27me3_DMSO_7_vs_12min/parts/H3K27me3, DMSO, 7 vs 12 min, mesh slides, "
                            "20261219 and 20261220.pptx",
                     "date": None}
+# Decks 5 and 6, Dec 14 (director 2026-12-22; FF: deck 5 "all" four families, deck 6 hull and deepest): split by time
+# point (FF): "groups" = condition indexes per run of pages (7 min pair, then 12 min pair), page numbers running on.
+D14_PARTS = "K:/FF/PPT/PPT_autogeneration/Fixed Jurkats, Miscellaneous/Centrin2_noco_cilio_20261214"
+SETS["h3k1214"] = {**SETS["h3k1219"], "groups": [(0, 1), (2, 3)], "date": "Dec 14",
+                   "exp": lambda: d14_exp("D14_WELLS", "results_compilation_H3K27me3_centexclnuc_20261220",
+                                          "Jurkats_Noco_H3K27me3_20261214_results.mat"),
+                   "prefixes": [f"h3k1214_{c}" for c in ("control_7min", "noco10um_7min", "control_12min",
+                                                         "noco10um_12min")],
+                   "tiles": RAW / "h3k1214_final_tiles_20261222", "deepest": RAW / "h3k1214_final_tiles_20261222",
+                   "out": f"{D14_PARTS}/H3K27me3_noco_7_and_12min/parts/Noco, Jurkats, H3K27me3, 7 and 12 min, "
+                          "mesh slides, 20261214.pptx"}
+SETS["nup1214"] = {**SETS["h3k1214"], "views": ["hull", "deepest"], "pairs": False,
+                   "exp": lambda: d14_exp("D6_WELLS", "results_compilation_NPC_centexclnuc_20261220",
+                                          "Jurkats_Noco_NPC_20261214_results.mat"),
+                   "prefixes": [p.replace("h3k1214", "nup1214") for p in SETS["h3k1214"]["prefixes"]],
+                   "tiles": RAW / "nup1214_final_tiles_20261222", "deepest": RAW / "nup1214_final_tiles_20261222",
+                   "out": f"{D14_PARTS}/Nup153_noco_7_and_12min/parts/Noco, Jurkats, Nup153, 7 and 12 min, "
+                          "mesh slides, 20261214.pptx",
+                   "place": [("hull", "after", "Nuclear flattening, side view"),
+                             ("deepest", "before", "Nup153 and DNA around the Deepest Invag., 10% region")]}
+# Decks 7-9, 5 μM nocodazole (montage session 2026-12-22, provisional; tiles planned: build nothing before each well's
+# end report): hull and deepest sheets, no dot, prog_fixed_cells; deck C's footers. Places as decks 5 and 6: hull after
+# the flattening montage, deepest before the MFI slide (every one of these decks has one). Cross-day: two-row headings,
+# a tile root per prefix, titles ", cross-day" (deck 7 B) or no date (deck 8). Deck 9: the 4-per-row one-well key.
+M14, M19 = RAW / "markers1214_final_tiles_20261222", RAW / "markers1219_final_tiles_20261222"
+XD_COMPILES = "L:/FF/Nucleus_centrosome/crossday_compilations"
+PPT_XD = "K:/FF/PPT/PPT_autogeneration/Fixed Jurkats, Miscellaneous/Centrin2_crossday_20261222"
+
+
+def marker_set(tiles: dict, wells: list, compile_dir: str, out: str, date, mfi: str, layout=None) -> dict:
+    """A deck 7-9 set: tiles {prefix: root} in condition order, wells [(folder, heading)], compile (absolute or in
+    the Dec 14 experiment), deck-builder anchor mfi for the deepest sheets."""
+    def exp():
+        import build_cilio_btub_20261219_montages as mb
+        return dec_exp(wells, compile_dir, "", mb.D14_ROOT, PROG)
+    return {"exp": exp, "prefixes": list(tiles), "tiles": tiles, "deepest": tiles, "hull_only": None, "out": out,
+            "views": ["hull", "deepest"], "pairs": False, "rows": False, "depth": "chull_max_D", "date": date,
+            "footers": H3K12_FOOTERS, "layout": layout or SETS["h3k1219"]["layout"],
+            "place": [("hull", "after", "Nuclear flattening, side view"), ("deepest", "before", mfi)]}
+
+
+SETS["nfat1214"] = marker_set({"nfat1214_noco5um_7min": M14, "nfat1214_noco5um_12min": M14},
+                              [("GaB2_nfat_noco5um_7min_", "CD3 Noco 5μM 7 min"),
+                               ("GcB2_nfat_noco5um_12min_", "CD3 Noco 5μM 12 min")],
+                              "results_compilation_NFAT_20261219", f"{D14_PARTS}/NFAT_noco5_7_and_12min/parts/Noco, "
+                              "Jurkats, NFAT, 7 and 12 min, mesh slides, 20261214.pptx", "Dec 14", "NFAT and DNA MFI, Dec 14")
+SETS["nfat_xd"] = marker_set({"nfat1219_none_7min": M19, "nfat1214_noco5um_7min": M14},
+                             [("GbB3_nfat_none_7min_", "CD3 untreated 7 min\vDec 19"),
+                              ("GaB2_nfat_noco5um_7min_", "CD3 Noco 5μM 7 min\vDec 14")],
+                             f"{XD_COMPILES}/results_crossday_NFAT_untreated_vs_noco5_7min_20261223",
+                             f"{D14_PARTS}/NFAT_noco5_7_and_12min/parts/Noco, Jurkats, NFAT, untreated vs Noco, 7 min, "
+                             "mesh slides, 20261214 and 20261219.pptx", "cross-day", "NFAT and DNA MFI, cross-day")
+SETS["h3k9_xd"] = marker_set({"h3k9me3_1219_none_7min": M19, "h3k9me3_1214_noco5um_7min": M14},
+                             [("GbA3_h3k9me3_none_7min_", "CD3 untreated 7 min\vDec 19"),
+                              ("GaA2_h3k9me3_noco5um_7min_", "CD3 Noco 5μM 7 min\vDec 14")],
+                             f"{XD_COMPILES}/results_crossday_H3K9me3_untreated_vs_noco5_7min_20261223",
+                             f"{PPT_XD}/H3K9me3_untreated_vs_noco5_7min/parts/H3K9me3, untreated vs Noco, 7 min, mesh "
+                             "slides, 20261214 and 20261219.pptx", None, "H3K9me3 and DNA MFI")
+SETS["h3k27ac1214"] = marker_set({"h3k27ac_1214_noco5um_12min": M14}, [("GcA2_h3k27ac_noco5um_12min_",
+                                 "CD3 Noco 5μM 12 min")], "results_compilation_H3K27ac_20261220",
+                                 f"{D14_PARTS}/H3K27ac_noco5_12min/parts/Noco, Jurkats, H3K27ac, 12 min, mesh slides, "
+                                 "20261214.pptx", "Dec 14", "H3K27ac and DNA MFI, Dec 14", (True, 16, 4, 12, 2, True))
 
 
 def mesh_set(s) -> dict:
@@ -209,9 +281,17 @@ def mesh_set(s) -> dict:
     return SETS[s] if isinstance(s, str) else s
 
 
+def split(seqs: dict, cap: int, balanced: bool) -> list:
+    """Pages of at most cap items per condition; balanced: each condition spread evenly over the pages."""
+    n = max(-(-len(t) // cap) for t in seqs.values())
+    return [{lab: t[k * per:(k + 1) * per] for lab, t in seqs.items()
+             for per in [-(-len(t) // n) if balanced else cap]} for k in range(n)]
+
+
 def tile_dir(s: dict, prefix: str, view: str):
     """The view's finished folder, or None; see the module docstring for what counts as finished."""
     root = s["deepest"] if view == "deepest_by_cent" else s["tiles"]
+    root = root[prefix] if isinstance(root, dict) else root     # a cross-day set: {prefix: tile root}
     if os.path.isfile(m._winlong(root / prefix / "noco_strips_record.json")):
         return root / prefix / view
     return s["hull_only"] / prefix / view if s["hull_only"] else None
@@ -243,6 +323,7 @@ def set_bar(bar: tuple) -> None:
 def overview(s, sink: dict, depth: dict, pool) -> None:
     """One view at a time: 15 cells per condition per slide, in the 10/26 hull format."""
     s = mesh_set(s)
+    one_row, cap, per_row, _, _, bal = s.get("layout", LAYOUT_1029)
     labels = [lab for _, lab in m.CONDITIONS]
     for view, title, bar, footer in (v for v in VIEWS if v[0] in s["views"]):
         footer = sent_footers(s).get(view, footer)
@@ -255,20 +336,43 @@ def overview(s, sink: dict, depth: dict, pool) -> None:
             vals[lab] = [depth[lab].get(c, float("nan")) for c in cids]
             tiles[lab] = [(f"{v:.1f}" if view == "hull" else "", im)
                           for v, im in zip(vals[lab], ims)]
-        n_pages = max(-(-len(t) // PER_PAGE) for t in tiles.values())
-        pages = [{lab: t[k * PER_PAGE:(k + 1) * PER_PAGE] for lab, t in tiles.items()}
-                 for k in range(n_pages)]
         heads = {lab: lab if tiles[lab] else f"{lab}: rendering" for lab in labels}
-        notes = None
-        if view == "hull":      # mean depth beside each montage (FF 2026-10-27)
-            notes = [{lab: f"μ={np.nanmean(v):.2f} μm (all)\nμ={np.nanmean(v[k * PER_PAGE:(k + 1) * PER_PAGE]):.2f} μm (shown)"
-                      for lab, v in vals.items() if v[k * PER_PAGE:(k + 1) * PER_PAGE]} for k in range(n_pages)]
+        runs = []
+        for conds in cond_groups(s):
+            pages = split({lab: tiles[lab] for _, lab in conds}, cap, bal)
+            notes = None
+            if view == "hull":      # mean depth beside each montage (FF 2026-10-27)
+                notes = [{lab: f"μ={np.nanmean(vals[lab]):.2f} μm (all)\nμ={np.nanmean(v):.2f} μm (shown)"
+                          for lab, v in p.items() if v} for p in split({lab: vals[lab] for _, lab in conds}, cap, bal)]
+            runs.append((conds, pages, notes))
         if bar:
             set_bar(bar)
         print(f"  {view}: " + ", ".join(f"{lab} {len(t)}" for lab, t in tiles.items()))
-        m.build_packed_deck(None, view, [f"{title} {k + 1}/{n_pages}" for k in range(n_pages)], pages, heads,
-                            PPU, footer, channels=VIEW_LEGEND.get(view), colorbar=bool(bar), slide_bar=False,
-                            side_notes=notes, sink=sink, per_shelf=m.HULL_PER_SHELF, label_pt=MESH_LABEL_PT)
+        packed_runs(runs, view, title, heads, footer, channels=VIEW_LEGEND.get(view), colorbar=bool(bar),
+                    slide_bar=False, sink=sink, per_shelf=per_row, label_pt=MESH_LABEL_PT, one_row=one_row,
+                    same_start=one_row)
+
+
+def cond_groups(s: dict) -> list:
+    """The set's runs of conditions ("groups" of indexes; none = all conditions on every slide)."""
+    return [[m.CONDITIONS[i] for i in g] for g in s.get("groups", [range(len(m.CONDITIONS))])]
+
+
+def packed_runs(runs: list, tag: str, title: str, heads: dict, footer: str, **kw) -> None:
+    """build_packed_deck for each (conditions, pages, side notes) run, m.CONDITIONS set to the run's conditions; page
+    numbers run on across runs; one PPI for all of them."""
+    every, n, k0, ppi = m.CONDITIONS, sum(len(p) for _, p, _ in runs), 0, 0.0
+    try:
+        for conds, pages, notes in runs:
+            m.CONDITIONS = conds
+            ppi = max(ppi, m.packed_ppi(pages, kw["colorbar"], notes, kw["per_shelf"], one_row=kw["one_row"]))
+        for conds, pages, notes in runs:
+            m.CONDITIONS = conds
+            m.build_packed_deck(None, tag, [f"{title} {k0 + k + 1}/{n}" for k in range(len(pages))], pages, heads,
+                                PPU, footer, side_notes=notes, min_ppi=ppi, **kw)
+            k0 += len(pages)
+    finally:
+        m.CONDITIONS = every
 
 
 def crop_views(files: list) -> list:
@@ -304,11 +408,10 @@ def pairs(s, sink: dict, depth: dict, pool) -> None:
         cids = sorted(set(hull) & set(h3k))
         ims = pool.map(lambda c: pair_tile([hull[c], h3k[c]]), cids)
         tiles[lab] = [(f"{depth[lab].get(c, float('nan')):.1f}", im) for c, im in zip(cids, ims)]
-    n_pages = max(-(-len(t) // PAIR_PER_PAGE) for t in tiles.values())
-    if not n_pages:
+    one_row, _, _, cap, per_row, bal = s.get("layout", LAYOUT_1029)
+    runs = [(conds, split({lab: tiles[lab] for _, lab in conds}, cap, bal), None) for conds in cond_groups(s)]
+    if not any(p for _, p, _ in runs):
         return
-    pages = [{lab: t[k * PAIR_PER_PAGE:(k + 1) * PAIR_PER_PAGE] for lab, t in tiles.items()}
-             for k in range(n_pages)]
     heads = {lab: lab if tiles[lab] else f"{lab}: rendering" for lab in labels}
 
     def two_bars(slide) -> None:
@@ -316,9 +419,9 @@ def pairs(s, sink: dict, depth: dict, pool) -> None:
         add_small_bar(slide, H3K_BAR, 3.60)
 
     print("  pairs: " + ", ".join(f"{lab} {len(t)}" for lab, t in tiles.items()))
-    m.build_packed_deck(None, "pairs", [f"{PAIR_TITLE} {k + 1}/{n_pages}" for k in range(n_pages)], pages, heads,
-                        PPU, sent_footers(s).get("pairs", PAIR_FOOT), colorbar=two_bars, slide_bar=False,
-                        sink=sink, per_shelf=PAIR_PER_SHELF, label_pt=PAIR_LABEL_PT)
+    packed_runs(runs, "pairs", PAIR_TITLE, heads, sent_footers(s).get("pairs", PAIR_FOOT), colorbar=two_bars,
+                slide_bar=False, sink=sink, per_shelf=per_row, label_pt=PAIR_LABEL_PT, one_row=one_row,
+                same_start=one_row)
 
 
 def add_small_bar(slide, bar: tuple, top: float) -> None:
