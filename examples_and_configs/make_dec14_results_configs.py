@@ -580,7 +580,51 @@ CROSSDAY = {"nfat": {
     "from": "config_Cilio_H3K9me3_12192026_fixed_cells.yaml",
     "comparison": "untreated vs nocodazole",
     "title": "H3K9me3, untreated vs nocodazole, December 14 and 19, 2026",
-    "caveats": [t.format(m="H3K9me3") for t in CROSSDAY_CAVEATS_DEC14]}}
+    "caveats": [t.format(m="H3K9me3") for t in CROSSDAY_CAVEATS_DEC14]},
+            # Director 2026-12-22: prepare the other three (A, B, C). Wording provisional until ruled. Optional fields:
+            # "mark" (file and folder name; default DEC14_MARK), "folder" (deck folder before _crossday_<date>),
+            # "keep_cent" (keep centrosome figures), "span" (slide-1 line for a compared pair spanning two days;
+            # absent = CROSSDAY_SPAN when the wells span two days, None = no line).
+            # A: each drug against its same-day DMSO (Jurkats_crossday_H3K27me3_drugs_7min_compilation.m comps), so
+            # no compared pair spans two days.
+            "h3k27me3_drugs": {
+    "mark": "H3K27me3",
+    "compile": "results_crossday_H3K27me3_drugs_7min_20261222",
+    "suffix": "crossday_H3K27me3_drugs_7min",
+    "from": "config_Cilio_H3K27me3_12192026_fixed_cells.yaml",
+    "comparison": "nocodazole and ciliobrevin vs DMSO, 7 min",
+    "title": "H3K27me3, nocodazole and ciliobrevin vs DMSO, 7 min, December 14 and 19, 2026",
+    "span": None,
+    "caveats": [t.format(m="H3K27me3") for t in CROSSDAY_CAVEATS_DEC14]},
+            # B: DMSO 7 min (Dec 19) vs DMSO 12 min (Dec 20); no Dec 14 well, so the config's caveats 1-2 and its
+            # no-centrosome line (Jurkats_crossday_compilation_common.m report_caveats).
+            "h3k27me3_dmso": {
+    "mark": "H3K27me3",
+    "compile": "results_crossday_H3K27me3_DMSO_7_vs_12min_20261222",
+    "suffix": "crossday_H3K27me3_DMSO_7_vs_12min",
+    "from": "config_Cilio_H3K27me3_12192026_fixed_cells.yaml",
+    "comparison": "DMSO 7 vs 12 min",
+    "title": "H3K27me3, DMSO 7 vs 12 min, December 19 and 20, 2026",
+    "span": "Day and time cannot be separated",
+    "caveats": CROSSDAY_CAVEATS_DEC14[:3] + ["No centrosome metric: Dec 19 and Dec 20 wells have no centrosome channel"]},
+            # C: tubulin, DMSO 7 min and ciliobrevin 7 min (Dec 19), DMSO 12 min (Dec 20); centrosome metrics kept
+            # (montage session ruling 2026-12-22); the config's caveats 1-2 only (is_mt: no centrosome or 488 line).
+            # The 12/19 MT deck: folder bTub_20261219, file "MT, results, ...".
+            "btub": {
+    "mark": "MT",
+    "folder": "bTub",
+    "compile": "results_crossday_bTub_DMSO_7_vs_12min_20261222",
+    "suffix": "crossday_bTub_DMSO_7_vs_12min",
+    "from": "config_Cilio_MT_12192026_fixed_cells.yaml",
+    "comparison": "DMSO 7 vs 12 min and ciliobrevin",
+    "title": "MT, DMSO 7 vs 12 min and ciliobrevin, December 19 and 20, 2026",
+    "keep_cent": True,
+    # 12/19 metric -> the cross-day compile's field for it. Montage session ruling 2026-12-22, on "Incoming
+    # instructions"' word: same values and y-label as the canonical field in an MT-only dataset
+    # (unify_centrosome_synapse_dist.m lines 16-17).
+    "metric_twins": {"centrosome_center_z_rel_bottom_actin_plane": "centrosome_from_MT_z_cell_bottom_distance"},
+    "span": "DMSO 7 vs 12 min: day and time cannot be separated",
+    "caveats": CROSSDAY_CAVEATS_DEC14[:3]}}
 # Switches awaiting rulings (director 2026-12-22: "one switch changes both decks"):
 # CROSSDAY_SEED_TWINS: a 12/19 seed-run slide takes the cross-day compile's figure of the same file name (date tag
 #   dropped) where the compile draws one (the pocket-distance profile); False = every seed-run slide left out.
@@ -600,9 +644,19 @@ CROSSDAY_SPAN = "Day and treatment cannot be separated"    # director 2026-12-22
 CROSSDAY_BOX = "Cross-day wells and caveats"               # slide 1 text box name (replaced on a rerun of --finish)
 
 
+def crossday_mark(marker: str) -> str:
+    return CROSSDAY[marker].get("mark") or c.DEC14_MARK[marker]
+
+
 def crossday_out(marker: str) -> str:
-    spec, mk = CROSSDAY[marker], c.DEC14_MARK[marker]
-    return f"{CROSSDAY_DECKS}/{mk}_crossday_{CROSSDAY_DATE}/{mk}, results, {spec['comparison']}, {CROSSDAY_DATE}.pptx"
+    spec, mk = CROSSDAY[marker], crossday_mark(marker)
+    return (f"{CROSSDAY_DECKS}/{spec.get('folder', mk)}_crossday_{CROSSDAY_DATE}/"
+            f"{mk}, results, {spec['comparison']}, {CROSSDAY_DATE}.pptx")
+
+
+def crossday_config(marker: str) -> Path:
+    comp = CROSSDAY[marker]["comparison"].replace(",", "").replace(" ", "_")
+    return CONFIGS / f"config_Crossday_{crossday_mark(marker)}_{comp}_{CROSSDAY_DATE}.yaml"
 
 
 def grid_twin(src_base: str, rel: str):
@@ -660,10 +714,10 @@ def write_crossday(marker: str) -> Path:
                 if metric is None:
                     why = f"no single grid_panels twin of {p} in the 12/19 compile"
                     break
-                new_paths.append(f"grid_panels/{sfx}/{metric}.png")
+                new_paths.append(f"grid_panels/{sfx}/{spec.get('metric_twins', {}).get(metric, metric)}.png")
             else:
                 new_paths.append(p)                                          # same file name in the cross-day compile
-        if why is None and (any(k in q for q in new_paths for k in CROSSDAY_CENT)
+        if why is None and not spec.get("keep_cent") and (any(k in q for q in new_paths for k in CROSSDAY_CENT)
                             or any(Path(q).stem.endswith("_cent") for q in new_paths) or is_cent(new_paths)):
             why = "centrosome figure, Dec 14 wells only"
         if why is None:
@@ -694,8 +748,8 @@ def write_crossday(marker: str) -> Path:
                 "base_dir": base,
                 "images": images})
     Path(out).parent.mkdir(parents=True, exist_ok=True)
-    mk = c.DEC14_MARK[marker]
-    path = CONFIGS / f"config_Crossday_{mk}_{spec['comparison'].replace(' ', '_')}_{CROSSDAY_DATE}.yaml"
+    mk = crossday_mark(marker)
+    path = crossday_config(marker)
     head = (f"# Generated by examples_and_configs/make_dec14_results_configs.py {marker} --crossday from {spec['from']};\n"
             f"# edit the generator, not this file. Cross-day {mk} results deck ({sfx}), the 12/19 slide list and order.\n"
             f"# Slides left out ({len(gone_list)}):\n"
@@ -723,9 +777,10 @@ def finish_crossday(marker: str) -> int:
     with open(f"{CROSSDAY_ROOT}/{spec['compile']}/cell_counts.csv", encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
     wells = [f"{r['Label'].replace('µ', 'μ')}: n = {r['FilteredCells']} cells" for r in rows]
-    span = len({r["Condition"].split("_")[0] for r in rows}) > 1
+    span = (spec["span"] if "span" in spec else
+            CROSSDAY_SPAN if len({r["Condition"].split("_")[0] for r in rows}) > 1 else None)
     items = ([("Wells", 0)] + [(w, 1) for w in wells] + [("Caveats", 0)]
-             + [(t, 1) for t in ([CROSSDAY_SPAN] if span else []) + spec["caveats"]])
+             + [(t, 1) for t in ([span] if span else []) + spec["caveats"]])
     prs = Presentation(out)
     slide = prs.slides[0]
     for sh in [s for s in slide.shapes if s.name == CROSSDAY_BOX]:

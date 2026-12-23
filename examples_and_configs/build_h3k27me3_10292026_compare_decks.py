@@ -730,7 +730,7 @@ def seed_depth_values(field: str) -> dict:
         return {(r["condition"], int(float(r["cell_id"]))): float(r[field]) for r in csv.DictReader(fh)}
 
 
-def side_view_samples() -> dict:
+def side_view_samples(region: str = "centside") -> dict:
     """{condition label: [((cell id, SIDE_METRIC), strip), ...]}: the first kept cells in cell-id
     order, each as DNA, H3K27me3, merge of the slice through the Cent.-Prox. Reg., all three on the
     merge's crop (it holds no native bar), one 5 μm bar under the strip."""
@@ -741,7 +741,7 @@ def side_view_samples() -> dict:
         for cid in sorted(m.kept_ids(folder)):
             if len(strips) == SIDE_PER_SLIDE * SAMPLE_SLIDES:
                 break
-            paths = [side_view_dir(folder) / f"Cell_{cid}_centside_tile_{ch}.png"
+            paths = [side_view_dir(folder) / f"Cell_{cid}_{region}_tile_{ch}.png"
                      for ch in sample_channels(CURRENT)]
             if not all(os.path.isfile(m._winlong(p)) for p in paths):
                 print(f"  no Cent.-Prox. Reg. slice: {label} cell {cid}")

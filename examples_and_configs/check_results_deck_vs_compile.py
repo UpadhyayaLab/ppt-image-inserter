@@ -92,6 +92,11 @@ def crossday(argv):
     def pics(slide):
         return [H(sh.image.blob) for sh in sorted((sh for sh in slide.shapes if sh.shape_type == 13),
                                                   key=lambda sh: (sh.left, sh.top))]
+    # Named mappings, one ruling each (not a general rule): (marker, reference grid metric) -> cross-day grid metric.
+    # 2026-12-22, montage session on "Incoming instructions"' word: in an MT-only dataset the 12/19 "Centrosome-synapse
+    # distance" figure is the same values and y-label as centrosome_from_MT_z_cell_bottom_distance
+    # (unify_centrosome_synapse_dist.m lines 16-17), so that slide is kept, showing the cross-day file of that name.
+    NAMED_MAP = {("MT", "centrosome_center_z_rel_bottom_actin_plane"): "centrosome_from_MT_z_cell_bottom_distance"}
     CENT = re.compile(r"(^|[_/])cent(_|$|rosome)|near_cent|bycent|profiles/centrosome", re.I)
     MICRO, MU = chr(0xB5), chr(0x3BC)
 
@@ -118,27 +123,20 @@ def crossday(argv):
     # ---- expected table from the reference deck
     ref = list(Presentation(a.ref_deck).slides)
     rows = []   # (ref slide no, title, class, expected file rel to compile or None, ref source, expected sha)
-    for i, s in enumerate(ref[1:], 2):
-        t = title_of(s)
-        ph = pics(s)
-        if len(ph) != 1:
-            fail(f"reference slide {i}: {len(ph)} pictures (the check handles one per slide)")
-            continue
-        h = ph[0]
+    def classify(h):   # one reference picture -> (class, cross-day file, reference source, expected sha)
         if h in ref_idx:
             srcs = ref_idx[h]
             grid = [p for p in srcs if re.fullmatch(r"grid_panels/[^/]+_per_experiment_grid\.png", p)]
             src = grid[0] if grid else srcs[0]
             if src.startswith("pairwise_plots/"):
-                rows.append((i, t, "not in a cross-day compile (correlations)", None, src, None))
-                continue
+                return ("not in a cross-day compile (correlations)", None, src, None)
             if grid:
                 metric = grid[0][len("grid_panels/"):-len("_per_experiment_grid.png")]
+                metric = NAMED_MAP.get((a.marker, metric), metric)
                 want = f"grid_panels/{a.suffix}/{metric}.png"
             elif "_per_experiment_grid" in src:
-                rows.append((i, t, "missing from the compile (violin with no grid_panels twin in the reference)",
-                             None, " | ".join(srcs), None))
-                continue
+                return ("missing from the compile (violin with no grid_panels twin in the reference)",
+                        None, " | ".join(srcs), None)
             else:
                 # the same bytes sit under several names (raw family file with a date in its name, curated copy in
                 # <marker>_loc_wrto_invag/); expect the first name the cross-day compile also has, curated first
@@ -147,30 +145,39 @@ def crossday(argv):
                 want = have[0] if have else pref[0]
                 metric = os.path.basename(want)
             if not a.keep_centrosome and (CENT.search(src) or CENT.search(metric)):
-                rows.append((i, t, "dropped as centrosome", want, " | ".join(srcs), None))
-                continue
+                return ("dropped as centrosome", want, " | ".join(srcs), None)
             full = os.path.join(lp(a.compile), want.replace("/", "\\"))
             if os.path.exists(full):
-                rows.append((i, t, "kept", want, " | ".join(srcs), H(open(full, "rb").read())))
-            else:
-                rows.append((i, t, "missing from the compile", want, " | ".join(srcs), None))
-        elif h in extra_idx:
+                return ("kept", want, " | ".join(srcs), H(open(full, "rb").read()))
+            return ("missing from the compile", want, " | ".join(srcs), None)
+        if h in extra_idx:
             # ruling (a) 2026-12-22: a separate-run figure whose name, minus the date suffix, exists in the cross-day
-            # compile is kept at its reference position (the pocket-distance profile: its 12/19 CSV equals the
-            # 12/19 compile's)
+            # compile; left out by default with its own reason (later ruling), kept with --keep-separate-run
             same = [DATE.sub("", p) for p in extra_rel[h]
                     if DATE.search(p) and os.path.exists(os.path.join(lp(a.compile), DATE.sub("", p).replace("/", "\\")))]
             if same and not (not a.keep_centrosome and CENT.search(same[0])) and not a.keep_separate_run:
-                # ruling 2026-12-22 (later): left out by default, with its own reason; --keep-separate-run restores (a)
-                rows.append((i, t, f"left out: {a.separate_run_reason}", same[0], extra_idx[h][0], None))
-            elif same and not (not a.keep_centrosome and CENT.search(same[0])):
+                return (f"left out: {a.separate_run_reason}", same[0], extra_idx[h][0], None)
+            if same and not (not a.keep_centrosome and CENT.search(same[0])):
                 full = os.path.join(lp(a.compile), same[0].replace("/", "\\"))
-                rows.append((i, t, "kept (separate-run figure, same name in the compile)", same[0], extra_idx[h][0],
-                             H(open(full, "rb").read())))
-            else:
-                rows.append((i, t, "not in a cross-day compile (separate run)", None, extra_idx[h][0], None))
-        else:
-            rows.append((i, t, "not a compile figure (same bytes expected)", None, "in no compile", h))
+                return ("kept (separate-run figure, same name in the compile)", same[0], extra_idx[h][0],
+                        H(open(full, "rb").read()))
+            return ("not in a cross-day compile (separate run)", None, extra_idx[h][0], None)
+        return ("not a compile figure (same bytes expected)", None, "in no compile", h)
+
+    # a slide with several pictures takes their common class; mixed classes count as missing. Expected shas are a
+    # list, left to right as the reference slide places them
+    for i, s in enumerate(ref[1:], 2):
+        t = title_of(s)
+        cs = [classify(h) for h in pics(s)]
+        if not cs:
+            fail(f"reference slide {i}: no picture")
+            continue
+        cls = {c[0] for c in cs}
+        c0 = cs[0][0] if len(cls) == 1 else f"missing from the compile (pictures of different classes: {sorted(cls)})"
+        if len(cs) > 1:
+            say(f"reference slide {i}: {len(cs)} pictures, classes {[c[0] for c in cs]}")
+        rows.append((i, t, c0, " + ".join(c[1] for c in cs if c[1]) or None, " + ".join(c[2] for c in cs),
+                     [c[3] for c in cs]))
     say("\nEXPECTED TABLE (reference slide | class | cross-day file | reference source)")
     for i, t, c, w, src, _ in rows:
         say(f"  {i:>3} {t!r}\n        {c} | {w or '-'} | {src}")
@@ -217,7 +224,7 @@ def crossday(argv):
         else:
             if t != drop(exp[1]):
                 problems.append(f"title {t!r}, expected {drop(exp[1])!r} (12/19 {exp[1]!r})")
-            if got != [exp[5]]:
+            if got != exp[5]:
                 problems.append(f"picture {where}, expected {exp[3] or 'the reference bytes'}")
         if t in absent_titles or t in {drop(x) for x in absent_titles}:
             cls = [r[2] for r in rows if r not in kept and t in (r[1], drop(r[1]))]
@@ -259,7 +266,21 @@ def crossday(argv):
                 f"label or condition name on slide 1: {named}")
             if not ok:
                 fail(f"first slide: well {cond} n = {n} with its day and label not found")
-    if len(days) > 1:
+    spec_all = yaml.safe_load(open(a.caveat_lines, encoding="utf-8")) if a.caveat_lines else {}
+    if "separation_line" in spec_all:
+        # per deck (ruling 2026-12-22): the exact line once, or none at all ("cannot be separated" must not appear)
+        sl_ = spec_all["separation_line"]
+        if sl_:
+            k = [p.strip() for p in paras].count(sl_)
+            say(f"{'OK  ' if k == 1 else 'FAIL'} separation line {sl_!r} on slide 1: x{k}")
+            if k != 1:
+                fail(f"first slide: separation line {sl_!r} present {k} times (need 1)")
+        else:
+            k = first.count("cannot be separated")
+            say(f"{'OK  ' if not k else 'FAIL'} no separation line expected; 'cannot be separated' on slide 1: x{k}")
+            if k:
+                fail("first slide: 'cannot be separated' present, but this deck has no separation line")
+    elif len(days) > 1:
         sep = "cannot be separated" in first
         say(f"{'OK  ' if sep else 'FAIL'} wells span {len(days)} days; 'cannot be separated' stated: {sep}")
         if not sep:

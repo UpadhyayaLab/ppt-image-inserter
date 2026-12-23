@@ -18,8 +18,17 @@ the hull slides leave them out.
 
 Cells come from the tile names, depth from the compile. No by-centrosome voxel ratio is printed.
 
+December sets (director 2026-12-22, FF: "contact Render assistance agent - it will help you produce blender rendeers
+to put into these as we did for 1029 decks"): SETS below, one entry per deck. A well's tiles are read only once its
+noco_strips_record.json exists (no gallery fallback). Kept cells and depth come from the set's compile; wells and
+headings from build_cilio_btub_20261219_montages.py (the decks' montage builder). Titles carry the set's date as
+October's sent slides (", Oct 29" there), footers are October's sent forms (HULL_FOOT_NEW, PAIR_FOOT_NEW).
+bTub decks (FF): Hull Surf. Dist. and Deepest region near centrosome only, plus October's two regions slides.
+H3K27me3 deck (FF, 2026-12-22): number = depth over the full nucleus, footers without "Dot = centrosome",
+"Deepest Invag. region" sheets. Each set's "place" says where its slides go in the deck (the deck builder's job).
+
 Usage (base miniforge python):
-    python examples_and_configs/build_h3k27me3_10292026_mesh_decks.py [noco|cilio|all]
+    python examples_and_configs/build_h3k27me3_10292026_mesh_decks.py [noco|cilio|all|btub1219|btub_7v12|h3k1219]
 """
 
 import os
@@ -33,7 +42,8 @@ from pptx import Presentation
 from pptx.util import Inches, Pt
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_h3k27me3_10292026_compare_decks import EXPS, OUT_ROOT, configure, excluded_cells, m  # noqa: E402
+from build_h3k27me3_10292026_compare_decks import EXP19_DECKS, EXP19_OUT, EXP19_ROOT, EXPS, OUT_ROOT, PROG  # noqa: E402
+from build_h3k27me3_10292026_compare_decks import configure, excluded_cells, m  # noqa: E402
 from build_h3k27me3_10292026_side_view_deck import partial_cells, side_cells  # noqa: E402
 from insert_noco_10262026_montage_slides import GRAY, WHITE  # noqa: E402
 
@@ -73,6 +83,7 @@ VIEWS = [("hull", "Hull Surf. Dist.", HULL_BAR,
           "Dot = centrosome. Bars = 5 μm.")]
 # Colored legend, upper left, for the views with no colorbar (FF 2026-11-01). Green as rendered.
 VIEW_LEGEND = {"deepest_by_cent": [("Deepest region", m.YELLOW), ("Away", m.RGBColor(0x00, 0xB8, 0x00))]}
+OCT_VIEWS = [v for v, _, _, _ in VIEWS]   # the October sets' views, before the December ones below
 PAIR_TITLE = "Hull Surf. Dist. (left), Relative H3K27me3 (right)"
 PAIR_FOOT = "Number = Invag. Depth in Cent.-Prox. Reg. (μm). Dot = centrosome. Bars = 5 μm."
 PAIR_PER_SHELF = 4
@@ -80,6 +91,26 @@ PAIR_PER_PAGE = m.PACK_SHELVES * PAIR_PER_SHELF
 PAIR_GAP = 16         # px between the two meshes of a pair
 ROW_HEADS = ("Hull Surf. Dist.", "Relative H3K27me3", "Cent.-Prox. Reg.")
 ROW_VIEWS = [v for v, _, _, _ in VIEWS[:3]]   # the deepest-region tiles stay on the overview slides
+# H3K27me3 wells, no centrosome (FF 2026-12-22: "Yes: "Deepest Invag. region, Dec 19""; tiles in folder "deepest", no
+# dot). Footer: the montage session's, provisional. Legend as October's deepest-region sheets.
+VIEWS.append(("deepest", "Deepest Invag. region", None,
+              "Yellow = region around the deepest invagination, green = away. Bars = 5 μm."))
+VIEW_LEGEND["deepest"] = VIEW_LEGEND["deepest_by_cent"]
+# FF 2026-12-22 "Depth over the full nucleus": the H3K27me3 deck's number is chull_max_D; footers October's with only
+# the untrue parts changed (the montage session's, provisional).
+H3K12_FOOTERS = {
+    "hull": ("Number = invagination depth over the full nucleus (μm); each nucleus rotated to best show the deepest "
+             "invagination. Bars = 5 μm."),
+    "pairs": "Number = invagination depth over the full nucleus (μm). Bars = 5 μm.",
+    "h3k27me3": ("Density within 0.25 μm of the nuclear surface, per face / the cell's area-weighted mean. "
+                 "Bars = 5 μm."),
+}
+# October's two regions slides in the bTub decks (FF 2026-12-22: "Reuse the Oct 29 sheets", "Add the experiment"):
+# (title, second line, picture), as October's plot_slide.
+REGION_DIR = Path("L:/FF/Nucleus_centrosome/nocodazole_fixed/10292026_jurkats_noco_h3k27me3640LP45_p549LP45_"
+                  "egfpcentrin2488LP45_h405LP40_/tests/region_sheets_20261101")
+REGIONS_1029 = [(f"The regions measured, CD3 DMSO cell {c} (Oct 29 experiment)", "Cyan = away. Bars = 5 μm.",
+                 REGION_DIR / f"cell_{c}_regions.png") for c in (10, 34)]
 ROWS_PER_SLIDE = 3
 ROW_TOP = 1.10
 ROW_H = 1.95
@@ -88,23 +119,112 @@ ROW_GAP = 0.08
 ROW_BAR_W = 1.20
 ROW_FOOT = "Yellow = Cent.-Prox. Reg., cyan = away. Dot = centrosome. Bar = 5 μm."
 
+# December tiles ("Render assistance", 2026-12-22): <root>/<prefix>/<view>/<prefix>_cell_<id>_<view>.png, 56 px/μm.
+BTUB12 = RAW / "btub12_final_tiles_20261222"
+H3K12 = RAW / "h3k12_final_tiles_20261222"
 
-def tile_dir(prefix: str, view: str) -> Path:
-    """The view's finished folder; see the module docstring for what counts as finished."""
-    root = DEEPEST if view == "deepest_by_cent" else TILES
+
+def dec_exp(wells: list, compile_dir: str, results: str) -> dict:
+    """configure()'s fields for a December set; (well, heading, ...) from the montage builder."""
+    return {"root": EXP19_ROOT, "results": results, "compile": compile_dir,
+            "wells": [(w[0], w[1], "", PROG) for w in wells]}
+
+
+def btub1219_exp() -> dict:
+    import build_cilio_btub_20261219_montages as mb
+    return dec_exp(mb.WELLS, mb.COMPILE, "Jurkats_Cilio_bTub_20261219_results.mat")
+
+
+# Deck 4's numbers and kept cells: its cross-day recompile (director 2026-12-22: done).
+H3K_7V12_COMPILE = "L:/FF/Nucleus_centrosome/crossday_compilations/results_crossday_H3K27me3_DMSO_7_vs_12min_20261222"
+# Deck B's numbers and kept cells: the two-well compile its results slides come from (montage session 2026-12-22).
+B_COMPILE = "L:/FF/Nucleus_centrosome/crossday_compilations/results_crossday_bTub_DMSO7_vs_DMSO12_20261222"
+
+
+def btub_7v12_exp() -> dict:
+    import build_cilio_btub_20261219_montages as mb
+    return dec_exp(mb.X_WELLS, B_COMPILE, mb.X_WELLS[0][3])
+
+
+def h3k_7v12_exp() -> dict:
+    """Deck 4: GbB1 (Dec 19, 7 min) and GdA2 (Dec 20, 12 min), headings in deck B's two-row form (provisional)."""
+    import build_cilio_btub_20261219_montages as mb
+    if not H3K_7V12_COMPILE:
+        sys.exit("[ERROR] h3k_7v12: cross-day compile folder not set (recompile not run yet)")
+    wells = [(mb.H_WELLS[0][0], "CD3 DMSO 7 min\vDec 19"), ("GdA2_h3k27me3_dmso_12min_", "CD3 DMSO 12 min\vDec 20")]
+    return dec_exp(wells, H3K_7V12_COMPILE, mb.H_RESULTS)
+
+
+def h3k1219_exp() -> dict:
+    import build_cilio_btub_20261219_montages as mb
+    return dec_exp(mb.H_WELLS, mb.H_COMPILE, mb.H_RESULTS)
+
+
+# One entry per mesh deck: exp() for configure(), tile prefixes in condition order, tile roots (hull_only None = no
+# gallery fallback), output, views (keys of VIEWS), pair and per-cell-row slides, depth field (None = October's
+# cent_depths), title date, October's sent footers. The October entries are the constants above, unchanged.
+SETS = {name: {"exp": (lambda n=name: EXPS[n]), "prefixes": PREFIX[name], "tiles": TILES, "deepest": DEEPEST,
+               "hull_only": HULL_ONLY, "out": OUT[name], "views": OCT_VIEWS, "pairs": True,
+               "rows": True, "depth": None, "date": None, "sent_footers": False} for name in ("noco", "cilio")}
+# "place": (slides, "after" | "before", deck slide title) in deck order; slides at one anchor go in list order.
+# Montage session 2026-12-22: Hull Surf. Dist. right after the nuclear flattening montage; FF 2026-12-22 "Before depth
+# near centrosome": the regions slides, then the deepest-region sheets, right before that results slide.
+BTUB_PLACE = [("hull", "after", "Nuclear flattening, side view"),
+              ("regions", "before", "Invagination depth near centrosome"),
+              ("deepest_by_cent", "before", "Invagination depth near centrosome")]
+# Output names provisional, in the parts folders as the montage parts.
+SETS["btub1219"] = {"exp": btub1219_exp, "prefixes": ["btub1219_dmso", "btub1219_cilio"], "tiles": BTUB12,
+                    "deepest": BTUB12, "hull_only": None,
+                    "out": f"{EXP19_OUT}/parts/CilioD, Jurkats, bTub, mesh slides, 20261219.pptx",
+                    "views": ["hull", "deepest_by_cent"], "pairs": False, "rows": False,
+                    "depth": "chull_max_D_by_cent", "date": "Dec 19", "sent_footers": True,
+                    "regions": REGIONS_1029, "place": BTUB_PLACE}
+# No date in B's titles: its two-row headings carry the dates (montage session 2026-12-22).
+SETS["btub_7v12"] = {**SETS["btub1219"], "exp": btub_7v12_exp, "prefixes": ["btub1219_dmso", "btub1220_dmso"],
+                     "out": "K:/FF/PPT/PPT_autogeneration/Fixed Jurkats, Miscellaneous/Centrin2_crossday_20261222/"
+                            "bTub_DMSO_7_vs_12min/parts/bTub, DMSO, 7 vs 12 min, mesh slides, 20261219 and 20261220.pptx",
+                     "date": None}
+# H3K27me3 wells (FF: "Yes, change the tool"): hull, relative H3K27me3, pairs, deepest tile (folder "deepest", no dot).
+# Place (montage session 2026-12-22): hull and pairs after the nuclear flattening montage; density sheets after the
+# broadest-slice montage and its single-channel slides; deepest-region sheets after them, before the MFI results.
+SETS["h3k1219"] = {"exp": h3k1219_exp, "prefixes": ["h3k1219_dmso", "h3k1219_cilio"], "tiles": H3K12,
+                   "deepest": H3K12, "hull_only": None,
+                   "out": f"{EXP19_DECKS}/H3K27me3_20261219/parts/CilioD, Jurkats, H3K27me3, mesh slides, 20261219.pptx",
+                   "views": ["hull", "h3k27me3", "deepest"], "pairs": True, "rows": False, "depth": "chull_max_D",
+                   "date": "Dec 19", "footers": H3K12_FOOTERS,
+                   "place": [("hull", "after", "Nuclear flattening, side view"), ("pairs", "after", "hull"),
+                             ("h3k27me3", "before", "H3K27me3 and DNA MFI"),
+                             ("deepest", "before", "H3K27me3 and DNA MFI")]}
+# Deck 4 (H3K27me3 DMSO 7 vs 12 min): deck 3's sheets, no date in titles (deck B's convention). The Dec 20 prefix is a
+# placeholder in the btub1220_dmso form: its render is not ordered yet.
+SETS["h3k_7v12"] = {**SETS["h3k1219"], "exp": h3k_7v12_exp, "prefixes": ["h3k1219_dmso", "h3k1220_dmso"],
+                    "out": "K:/FF/PPT/PPT_autogeneration/Fixed Jurkats, Miscellaneous/Centrin2_crossday_20261222/"
+                           "H3K27me3_DMSO_7_vs_12min/parts/H3K27me3, DMSO, 7 vs 12 min, mesh slides, "
+                           "20261219 and 20261220.pptx",
+                    "date": None}
+
+
+def mesh_set(s) -> dict:
+    """A SETS entry; callers that pass a set name (build_noco_two_experiment_montages) get the October one."""
+    return SETS[s] if isinstance(s, str) else s
+
+
+def tile_dir(s: dict, prefix: str, view: str):
+    """The view's finished folder, or None; see the module docstring for what counts as finished."""
+    root = s["deepest"] if view == "deepest_by_cent" else s["tiles"]
     if os.path.isfile(m._winlong(root / prefix / "noco_strips_record.json")):
         return root / prefix / view
-    return HULL_ONLY / prefix / view
+    return s["hull_only"] / prefix / view if s["hull_only"] else None
 
 
-def tile_files(prefix: str, view: str) -> dict:
+def tile_files(s: dict, prefix: str, view: str) -> dict:
     """{cell id: path} of the shown cells; _EXCLUDED and _PARTIAL cells are left out."""
-    d = tile_dir(prefix, view)
-    if not os.path.isdir(m._winlong(d)):
+    d = tile_dir(s, prefix, view)
+    if d is None or not os.path.isdir(m._winlong(d)):
         return {}
     pat = re.compile(rf"^{re.escape(prefix)}_cell_(\d+)(_EXCLUDED|_PARTIAL)?_{view}\.png$")
     hits = [pat.match(name) for name in os.listdir(m._winlong(d))]
-    well = dict(zip(PREFIX["noco"] + PREFIX["cilio"], (w[0] for n in ("noco", "cilio") for w in EXPS[n]["wells"])))[prefix]
+    well = dict(zip(s["prefixes"], (w for w, _ in m.CONDITIONS)))[prefix]
     return {int(h.group(1)): d / h.group(0)
             for h in hits if h and not h.group(2) and (well, int(h.group(1))) not in HIDDEN}
 
@@ -120,13 +240,15 @@ def set_bar(bar: tuple) -> None:
     m.CBAR_TICKS = TICKS
 
 
-def overview(name: str, sink: dict, depth: dict, pool) -> None:
+def overview(s, sink: dict, depth: dict, pool) -> None:
     """One view at a time: 15 cells per condition per slide, in the 10/26 hull format."""
+    s = mesh_set(s)
     labels = [lab for _, lab in m.CONDITIONS]
-    for view, title, bar, footer in VIEWS:
+    for view, title, bar, footer in (v for v in VIEWS if v[0] in s["views"]):
+        footer = sent_footers(s).get(view, footer)
         tiles, vals = {}, {}
-        for prefix, lab in zip(PREFIX[name], labels):
-            files = tile_files(prefix, view)
+        for prefix, lab in zip(s["prefixes"], labels):
+            files = tile_files(s, prefix, view)
             cids = sorted(files)
             ims = pool.map(lambda c: m.with_scalebar(m.content_crop(load(files[c])), PPU, thick=TILE_BAR_THICK),
                            cids)
@@ -172,12 +294,13 @@ def pair_tile(files: list):
     return m.with_scalebar(joined, PPU, thick=TILE_BAR_THICK)
 
 
-def pairs(name: str, sink: dict, depth: dict, pool) -> None:
+def pairs(s, sink: dict, depth: dict, pool) -> None:
     """Compact slides: hull and H3K27me3 of each cell as one tile, all conditions on a slide."""
+    s = mesh_set(s)
     labels = [lab for _, lab in m.CONDITIONS]
     tiles = {}
-    for prefix, lab in zip(PREFIX[name], labels):
-        hull, h3k = tile_files(prefix, "hull"), tile_files(prefix, "h3k27me3")
+    for prefix, lab in zip(s["prefixes"], labels):
+        hull, h3k = tile_files(s, prefix, "hull"), tile_files(s, prefix, "h3k27me3")
         cids = sorted(set(hull) & set(h3k))
         ims = pool.map(lambda c: pair_tile([hull[c], h3k[c]]), cids)
         tiles[lab] = [(f"{depth[lab].get(c, float('nan')):.1f}", im) for c, im in zip(cids, ims)]
@@ -194,7 +317,7 @@ def pairs(name: str, sink: dict, depth: dict, pool) -> None:
 
     print("  pairs: " + ", ".join(f"{lab} {len(t)}" for lab, t in tiles.items()))
     m.build_packed_deck(None, "pairs", [f"{PAIR_TITLE} {k + 1}/{n_pages}" for k in range(n_pages)], pages, heads,
-                        PPU, PAIR_FOOT, colorbar=two_bars, slide_bar=False,
+                        PPU, sent_footers(s).get("pairs", PAIR_FOOT), colorbar=two_bars, slide_bar=False,
                         sink=sink, per_shelf=PAIR_PER_SHELF, label_pt=PAIR_LABEL_PT)
 
 
@@ -214,12 +337,13 @@ def add_small_bar(slide, bar: tuple, top: float) -> None:
                       color=WHITE, bold=True)
 
 
-def cell_rows(name: str, prs, pool) -> int:
+def cell_rows(s, prs, pool) -> int:
     """Per-cell rows for the conditions with all three views on disk."""
+    s = mesh_set(s)
     labels = [lab for _, lab in m.CONDITIONS]
     conds = []
-    for prefix, lab in zip(PREFIX[name], labels):
-        files = {v: tile_files(prefix, v) for v in ROW_VIEWS}
+    for prefix, lab in zip(s["prefixes"], labels):
+        files = {v: tile_files(s, prefix, v) for v in ROW_VIEWS}
         cids = sorted(set.intersection(*(set(f) for f in files.values())))
         if not cids:
             continue
@@ -263,19 +387,74 @@ def cent_depths(name: str) -> dict:
             for w, lab, _, _ in EXPS[name]["wells"]}
 
 
+def sent_footers(s: dict) -> dict:
+    """{view or "pairs": footer} of October's sent slides (build_noco_shared_deck_two_experiments swaps them in
+    there); {} = the VIEWS / PAIR_FOOT wording, as the October mesh decks."""
+    if not s.get("sent_footers"):
+        return dict(s.get("footers", {}))
+    import build_noco_shared_deck_two_experiments as n
+    return {"hull": n.HULL_FOOT_NEW, "pairs": n.PAIR_FOOT_NEW, **s.get("footers", {})}
+
+
+def compile_depths(exp: dict, field: str) -> dict:
+    """{heading: {cell id: field}} from a December set's compile; condition -> well by the well folder of
+    cell_tracing.csv's results_mat_path."""
+    import csv
+    import h5py
+    compile_dir = Path(exp["root"]) / exp["compile"]
+    with open(m._winlong(compile_dir / "cell_tracing.csv"), encoding="utf-8-sig", newline="") as fh:
+        tracing = list(csv.DictReader(fh))
+    labels = {w: lab for w, lab, _, _ in exp["wells"]}
+    out = {lab: {} for lab in labels.values()}
+    with h5py.File(m._winlong(compile_dir / "all_data.mat"), "r") as f:
+        conds = f["all_data_cell_found"]
+        for idx in sorted({int(r["condition_idx"]) for r in tracing}):
+            rows = [r for r in tracing if int(r["condition_idx"]) == idx]
+            wells = {Path(r["results_mat_path"].replace("\\", "/")).parent.name for r in rows}
+            if len(wells) != 1:
+                sys.exit(f"[ERROR] {rows[0]['condition_name']}: wells {sorted(wells)}")
+            well = wells.pop()
+            v = f[conds[idx - 1, 0]][field][()].ravel()
+            if len(v) != len(rows):
+                sys.exit(f"[ERROR] {rows[0]['condition_name']} {field}: {len(v)} values, {len(rows)} cells")
+            if well in labels:
+                out[labels[well]] = {int(float(r["local_cell_idx"])): float(x) for r, x in zip(rows, v)}
+    return out
+
+
 def build(name: str) -> int:
-    configure(EXPS[name])
+    s = SETS[name]
+    exp = s["exp"]()
+    configure(exp)
     m.STRIP_FOOT_FONT_PT = 15   # one line under the montage
-    depth = cent_depths(name)
+    depth = cent_depths(name) if s["depth"] is None else compile_depths(exp, s["depth"])
     prs = Presentation()
     prs.slide_width = Inches(m.SLIDE_W)
     prs.slide_height = Inches(m.SLIDE_H)
     sink = {"prs": prs, "tags": []}
-    with ThreadPoolExecutor(WORKERS) as pool:
-        overview(name, sink, depth, pool)
-        pairs(name, sink, depth, pool)
-        rows = cell_rows(name, prs, pool)
-    out = Path(OUT[name])
+    rows = 0
+    plain, label_h = m.new_slide, m.LABEL_H
+    if s["date"]:       # the date before any k/n page number, as October's sent slides
+        import build_noco_two_experiment_montages as two
+        two.date_now = s["date"]
+        m.new_slide = two.dated_slide
+    two_rows = any("\v" in lab for _, lab in m.CONDITIONS)
+    if two_rows:        # deck B's two-row headings (condition over date): as its montage slides
+        import build_cilio_btub_20261219_montages as mb
+        m.LABEL_H = m.LABEL_H + mb.HEADING_LINE_IN
+    try:
+        with ThreadPoolExecutor(WORKERS) as pool:
+            overview(s, sink, depth, pool)
+            if s["pairs"]:
+                pairs(s, sink, depth, pool)
+            if s["rows"]:
+                rows = cell_rows(s, prs, pool)
+    finally:
+        m.new_slide, m.LABEL_H = plain, label_h
+    if two_rows:
+        for slide in prs.slides:
+            mb.format_line_breaks(slide)
+    out = Path(s["out"])
     if out.exists():
         m.backup_presentation(str(out))
     prs.save(str(out))
@@ -286,4 +465,6 @@ def build(name: str) -> int:
 if __name__ == "__main__":
     which = sys.argv[1] if len(sys.argv) > 1 else "all"
     names = list(EXPS) if which == "all" else [which]
+    if any(n not in SETS for n in names):
+        sys.exit(f"[ERROR] sets: all, {', '.join(SETS)}")
     sys.exit(0 if all(build(n) for n in names) else 1)
