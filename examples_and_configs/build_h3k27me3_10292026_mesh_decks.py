@@ -65,9 +65,17 @@ m.SIDE_NOTE_W = 1.9   # in; fits the hull side notes at MESH_LABEL_PT, clear of 
 PER_PAGE = m.PACK_SHELVES * m.HULL_PER_SHELF
 WORKERS = 8
 HIDDEN = excluded_cells() | {(well, int(cid)) for well, cid in partial_cells()}
+# {condition label: cell ids} of the set's compile (December sets, set in build()): a tile shows only if its cell is
+# kept, so a recompile that drops a cell drops its tiles with no hand edit (director 2026-12-23). None = tile names
+# only (the October sets).
+KEPT = None
 TICKS = ["≥2", "1", "0"]
 HULL_BAR = (BARS / "hull_invag_depth_colorbar_light.png", "Hull Surf.\nDist. (μm)")
 H3K_BAR = (BARS / "h3k27me3_crimson_teal_colorbar_light.png", "Relative\nH3K27me3")
+# Nup153 and NFAT density tiles: the same crimson_teal LUT, [0, 2] pinned at 1 (Render assistance 2026-12-23), so the
+# same ramp PNG; title the montage session's (2026-12-23, provisional, not FF-confirmed).
+NPC_BAR = (H3K_BAR[0], "Relative\nNup153")
+NFAT_BAR = (H3K_BAR[0], "Relative\nNFAT")
 # (view, slide title, colorbar or None, footer: one line, so about 130 characters at most)
 VIEWS = [("hull", "Hull Surf. Dist.", HULL_BAR,
           "Number = Invag. Depth in Cent.-Prox. Reg. (μm). Nucleus rotated to show it. "
@@ -96,6 +104,18 @@ ROW_VIEWS = [v for v, _, _, _ in VIEWS[:3]]   # the deepest-region tiles stay on
 VIEWS.append(("deepest", "Deepest Invag. region", None,
               "Yellow = region around the deepest invagination, green = away. Bars = 5 μm."))
 VIEW_LEGEND["deepest"] = VIEW_LEGEND["deepest_by_cent"]
+# Density sheets for decks 6 and 7 (FF 2026-12-23 "renders of npc density over srface as we did for h3k27me3", "for nfat
+# we need to visualize dist in perinuclear region too"): deck 5's H3K27me3 sheets with the mark and shell swapped.
+# Wording and placement: FF 2026-12-23 "4. ok" (sheets as H3K27me3's, mark swapped, before the deepest-region
+# sheets, no pair slides); definitions confirmed from code by Render assistance (NFAT) and by the montage session
+# (boundary_face_density.m:32-47, NPC).
+# Before "deepest", so a part runs hull, density, deepest, as deck 5.
+VIEWS[-1:-1] = [("npc", "Relative Nup153 density", NPC_BAR,
+           "Density at the nuclear envelope, per face / the cell's area-weighted mean. Bars = 5 μm."),
+          ("nfat_inperinuc025", "Relative NFAT density, inside the nucleus", NFAT_BAR,
+           "Density within 0.25 μm inside the nuclear surface, per face / the cell's area-weighted mean. Bars = 5 μm."),
+          ("nfat_perinuc05", "Relative NFAT density, outside the nucleus", NFAT_BAR,
+           "Density within 0.5 μm outside the nuclear surface, per face / the cell's area-weighted mean. Bars = 5 μm.")]
 # FF 2026-12-22 "Depth over the full nucleus": the H3K27me3 deck's number is chull_max_D; footers October's with only
 # the untrue parts changed (the montage session's, provisional).
 H3K12_FOOTERS = {
@@ -216,21 +236,24 @@ SETS["h3k_7v12"] = {**SETS["h3k1219"], "exp": h3k_7v12_exp, "prefixes": ["h3k121
 # point (FF): "groups" = condition indexes per run of pages (7 min pair, then 12 min pair), page numbers running on.
 D14_PARTS = "K:/FF/PPT/PPT_autogeneration/Fixed Jurkats, Miscellaneous/Centrin2_noco_cilio_20261214"
 SETS["h3k1214"] = {**SETS["h3k1219"], "groups": [(0, 1), (2, 3)], "date": "Dec 14",
-                   "exp": lambda: d14_exp("D14_WELLS", "results_compilation_H3K27me3_centexclnuc_20261220",
+                   "exp": lambda: d14_exp("D14_WELLS", "results_compilation/H3K27me3_centexclnuc_20261223",
                                           "Jurkats_Noco_H3K27me3_20261214_results.mat"),
                    "prefixes": [f"h3k1214_{c}" for c in ("control_7min", "noco10um_7min", "control_12min",
                                                          "noco10um_12min")],
                    "tiles": RAW / "h3k1214_final_tiles_20261222", "deepest": RAW / "h3k1214_final_tiles_20261222",
                    "out": f"{D14_PARTS}/H3K27me3_noco_7_and_12min/parts/Noco, Jurkats, H3K27me3, 7 and 12 min, "
                           "mesh slides, 20261214.pptx"}
-SETS["nup1214"] = {**SETS["h3k1214"], "views": ["hull", "deepest"], "pairs": False,
-                   "exp": lambda: d14_exp("D6_WELLS", "results_compilation_NPC_centexclnuc_20261220",
+SETS["nup1214"] = {**SETS["h3k1214"], "views": ["hull", "npc", "deepest"], "pairs": False,
+                   "exp": lambda: d14_exp("D6_WELLS", "results_compilation/NPC_centexclnuc_20261223",
                                           "Jurkats_Noco_NPC_20261214_results.mat"),
                    "prefixes": [p.replace("h3k1214", "nup1214") for p in SETS["h3k1214"]["prefixes"]],
-                   "tiles": RAW / "nup1214_final_tiles_20261222", "deepest": RAW / "nup1214_final_tiles_20261222",
+                   "tiles": RAW / "nup1214_npc_tiles_20261223", "deepest": RAW / "nup1214_npc_tiles_20261223",
                    "out": f"{D14_PARTS}/Nup153_noco_7_and_12min/parts/Noco, Jurkats, Nup153, 7 and 12 min, "
                           "mesh slides, 20261214.pptx",
+                   # Density sheets directly before the deepest-region sheets (director 2026-12-23); hull and
+                   # deepest tiles of the 12/23 root are pixel-identical to the 12/22 ones (Render assistance).
                    "place": [("hull", "after", "Nuclear flattening, side view"),
+                             ("npc", "before", "Nup153 and DNA around the Deepest Invag., 10% region"),
                              ("deepest", "before", "Nup153 and DNA around the Deepest Invag., 10% region")]}
 # Decks 7-9, 5 μM nocodazole (montage session 2026-12-22, provisional; tiles planned: build nothing before each well's
 # end report): hull and deepest sheets, no dot, prog_fixed_cells; deck C's footers. Places as decks 5 and 6: hull after
@@ -256,7 +279,7 @@ def marker_set(tiles: dict, wells: list, compile_dir: str, out: str, date, mfi: 
 SETS["nfat1214"] = marker_set({"nfat1214_noco5um_7min": M14, "nfat1214_noco5um_12min": M14},
                               [("GaB2_nfat_noco5um_7min_", "CD3 Noco 5μM 7 min"),
                                ("GcB2_nfat_noco5um_12min_", "CD3 Noco 5μM 12 min")],
-                              "results_compilation_NFAT_20261219", f"{D14_PARTS}/NFAT_noco5_7_and_12min/parts/Noco, "
+                              "results_compilation/NFAT_20261223", f"{D14_PARTS}/NFAT_noco5_7_and_12min/parts/Noco, "
                               "Jurkats, NFAT, 7 and 12 min, mesh slides, 20261214.pptx", "Dec 14", "NFAT and DNA MFI, Dec 14")
 SETS["nfat_xd"] = marker_set({"nfat1219_none_7min": M19, "nfat1214_noco5um_7min": M14},
                              [("GbB3_nfat_none_7min_", "CD3 untreated 7 min\vDec 19"),
@@ -264,6 +287,17 @@ SETS["nfat_xd"] = marker_set({"nfat1219_none_7min": M19, "nfat1214_noco5um_7min"
                              f"{XD_COMPILES}/results_crossday_NFAT_untreated_vs_noco5_7min_20261223",
                              f"{D14_PARTS}/NFAT_noco5_7_and_12min/parts/Noco, Jurkats, NFAT, untreated vs Noco, 7 min, "
                              "mesh slides, 20261214 and 20261219.pptx", "cross-day", "NFAT and DNA MFI, cross-day")
+# Deck 7 density sheets (FF 2026-12-23 "for nfat we need to visualize dist in perinuclear region too", "4. ok"):
+# inside and outside shells between hull and deepest, every view from the 12/23 shell tiles (Render assistance).
+N14S, N19S = RAW / "nfat1214_shell_tiles_20261223", RAW / "nfat1219_shell_tiles_20261223"
+for _k, _roots in (("nfat1214", {"nfat1214_noco5um_7min": N14S, "nfat1214_noco5um_12min": N14S}),
+                   ("nfat_xd", {"nfat1219_none_7min": N19S, "nfat1214_noco5um_7min": N14S})):
+    assert list(_roots) == SETS[_k]["prefixes"]
+    _mfi = SETS[_k]["place"][-1][2]
+    SETS[_k].update({"tiles": _roots, "deepest": _roots,
+                     "views": ["hull", "nfat_inperinuc025", "nfat_perinuc05", "deepest"],
+                     "place": [("hull", "after", "Nuclear flattening, side view"), ("nfat_inperinuc025", "before", _mfi),
+                               ("nfat_perinuc05", "before", _mfi), ("deepest", "before", _mfi)]})
 SETS["h3k9_xd"] = marker_set({"h3k9me3_1219_none_7min": M19, "h3k9me3_1214_noco5um_7min": M14},
                              [("GbA3_h3k9me3_none_7min_", "CD3 untreated 7 min\vDec 19"),
                               ("GaA2_h3k9me3_noco5um_7min_", "CD3 Noco 5μM 7 min\vDec 14")],
@@ -271,7 +305,7 @@ SETS["h3k9_xd"] = marker_set({"h3k9me3_1219_none_7min": M19, "h3k9me3_1214_noco5
                              f"{PPT_XD}/H3K9me3_untreated_vs_noco5_7min/parts/H3K9me3, untreated vs Noco, 7 min, mesh "
                              "slides, 20261214 and 20261219.pptx", None, "H3K9me3 and DNA MFI")
 SETS["h3k27ac1214"] = marker_set({"h3k27ac_1214_noco5um_12min": M14}, [("GcA2_h3k27ac_noco5um_12min_",
-                                 "CD3 Noco 5μM 12 min")], "results_compilation_H3K27ac_20261220",
+                                 "CD3 Noco 5μM 12 min")], "results_compilation/H3K27ac_20261223",
                                  f"{D14_PARTS}/H3K27ac_noco5_12min/parts/Noco, Jurkats, H3K27ac, 12 min, mesh slides, "
                                  "20261214.pptx", "Dec 14", "H3K27ac and DNA MFI, Dec 14", (True, 16, 4, 12, 2, True))
 
@@ -305,8 +339,17 @@ def tile_files(s: dict, prefix: str, view: str) -> dict:
     pat = re.compile(rf"^{re.escape(prefix)}_cell_(\d+)(_EXCLUDED|_PARTIAL)?_{view}\.png$")
     hits = [pat.match(name) for name in os.listdir(m._winlong(d))]
     well = dict(zip(s["prefixes"], (w for w, _ in m.CONDITIONS)))[prefix]
-    return {int(h.group(1)): d / h.group(0)
-            for h in hits if h and not h.group(2) and (well, int(h.group(1))) not in HIDDEN}
+    files = {int(h.group(1)): d / h.group(0)
+             for h in hits if h and not h.group(2) and (well, int(h.group(1))) not in HIDDEN}
+    if KEPT is not None:
+        lab = dict(zip(s["prefixes"], (lab for _, lab in m.CONDITIONS)))[prefix]
+        kept = KEPT[lab]
+        gone, missing = sorted(set(files) - kept), sorted(kept - set(files))
+        if gone or missing:
+            print(f"  [kept] {prefix} {view}: tiles of cells not in the compile, not shown: {gone}; "
+                  f"compile cells with no tile: {missing}")
+        files = {c: p for c, p in files.items() if c in kept}
+    return files
 
 
 def load(path: Path):
@@ -531,6 +574,8 @@ def build(name: str) -> int:
     configure(exp)
     m.STRIP_FOOT_FONT_PT = 15   # one line under the montage
     depth = cent_depths(name) if s["depth"] is None else compile_depths(exp, s["depth"])
+    global KEPT
+    KEPT = None if s["depth"] is None else {lab: set(cells) for lab, cells in depth.items()}
     prs = Presentation()
     prs.slide_width = Inches(m.SLIDE_W)
     prs.slide_height = Inches(m.SLIDE_H)

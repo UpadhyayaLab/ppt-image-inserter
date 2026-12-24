@@ -54,6 +54,7 @@ from build_h3k27me3_10292026_full_decks import copy_slide  # noqa: E402
 from build_h3k27me3_10292026_mesh_decks import PAIR_FOOT, PAIR_TITLE  # noqa: E402
 from ppt_image_inserter.backup import backup_presentation  # noqa: E402
 from ppt_image_inserter.slide_utils import fast_image_lookup  # noqa: E402
+from ppt_image_inserter.workflow import _to_open_path  # noqa: E402  (\\?\ above 240 characters)
 
 m = b.m
 CILIO = Path("K:/FF/PPT/PPT_autogeneration/Fixed Jurkats, Miscellaneous/CilioD")
@@ -119,7 +120,7 @@ XD_FIXED = "7 min (Dec 19) or 12 min (Dec 20) post-drop."
 # 50 μM), no centrosome; the reference is the deepest invagination. (slide title, picture, subtitle); a relative
 # picture path is in the compile H3K_BASE, an absolute one in the seed-depth output H3K_SD.
 H3K_BASE = ("L:/FF/Nucleus_centrosome/ciliobrevin_fixed/12192026_cilioTreatmentJurkats_"
-            "/results_compilation_H3K27me3_20261221")
+            "/results_compilation/H3K27me3_20261221")
 H3K_SD = "L:/FF/Nucleus_centrosome/ciliobrevin_fixed/12192026_cilioTreatmentJurkats_/tests/seed_depth_H3K27me3_20261221"
 H3K_DATE = ", Dec 19"          # after each H3K27me3 plot title, as October's ", Oct 29" (provisional)
 H3K_REL_SUB = "1 = the cell's surface average"
@@ -184,8 +185,8 @@ H3K_XD_RESULTS = ([(title, h3k_xd(path), sub) for title, path, sub in H3K_GENERA
 # montage session's ruling, provisional). Deck 3's slides and titles with ", Dec 14"; general panels in grid_panels.
 N14_ROOT = ("L:/FF/Nucleus_centrosome/12142026_egfpCentrin2jurkats_nocoAndCilio_aCD3_7and12min_p561LP45_"
             "abAndCentrin488LP45_h405LP40_")
-N14_BASE = f"{N14_ROOT}/results_compilation_H3K27me3_centexclnuc_20261220"
-N14_SD = f"{N14_ROOT}/tests/seed_depth_20261220"
+N14_BASE = f"{N14_ROOT}/results_compilation/H3K27me3_centexclnuc_20261223"   # recompile with FF's 12/23 exclusions
+N14_SD = f"{N14_ROOT}/tests/seed_depth_H3K27me3_centexclnuc_20261223"
 N14_DATE = ", Dec 14"
 N14_RESULTS = ([(title, "grid_panels/" + h3k_xd(path).rsplit("/", 1)[-1].replace(".png", "_per_experiment_grid.png"), sub)
                 for title, path, sub in H3K_GENERAL]
@@ -202,14 +203,14 @@ N14_AFTER_BROADEST = f"H3K27me3, broadest slice of nucleus{N14_DATE}"
 N14_AFTER_25 = f"H3K27me3 and DNA around the Deepest Invag., 25% region{N14_DATE}"
 # Deck 6, Dec 14 nocodazole Nup153 (FF 2026-12-22, via the director): deck 5's structure with Nup153 in the slide text
 # only (the figures stay as the pipeline drew them, "NPC"); the compile with the centrosome excluded from the nucleus.
-N6_BASE = f"{N14_ROOT}/results_compilation_NPC_centexclnuc_20261220"
+N6_BASE = f"{N14_ROOT}/results_compilation/NPC_centexclnuc_20261223"   # recompile with FF's 12/23 exclusions
 N6_THREE_PANEL = [t.replace("H3K27me3", "Nup153") for t in N14_THREE_PANEL]
 N6_SLICES = [t.replace("H3K27me3", "Nup153") for t in N14_SLICES]
 N6_AFTER_BROADEST = N14_AFTER_BROADEST.replace("H3K27me3", "Nup153")
 N6_AFTER_25 = N14_AFTER_25.replace("H3K27me3", "Nup153")
 # The results: deck 5's list with Nup153 in titles and subtitles, the
 # NPC files, the NPC study on the centexclnuc compile; the MFI slide left out (FF 2026-12-22: "Leave slide 26 out").
-N6_SD = f"{N14_ROOT}/tests/seed_depth_NPC_centexclnuc_20261222"
+N6_SD = f"{N14_ROOT}/tests/seed_depth_NPC_centexclnuc_20261223"
 N6_RESULTS = [(title.replace("H3K27me3", "Nup153"),
                path.replace(N14_SD, N6_SD).replace("H3K27me3_x_DNA", "NPC_x_DNA")
                    .replace("H3K27me3_loc_wrto_invag/", "NPC_loc_wrto_invag/").replace("_H3K27me3.tiff", "_NPC.tiff"),
@@ -258,24 +259,24 @@ NFAT_TOTAL = ("NFAT total signal", "NFAT_total_sig")
 NFAT_SCATTER3 = "NFAT fraction within nucleus vs. relative NFAT near invag."   # long form 26 pt, not 32/27 as 16/17
 # {slide title: (picture path, sha256)} of the redrawn panels, as relayed; None = not relayed yet (deck 7 stops).
 # Relayed by the director 2026-12-23; scatters from the new tests folder ("do not use the 12/21 ones").
-D7_GRID = f"{N14_ROOT}/results_compilation_NFAT_20261219/grid_panels"
+D7_GRID = f"{N14_ROOT}/results_compilation/NFAT_20261223/grid_panels"   # 12/23 recompile
 D7_SC = f"{N14_ROOT}/tests/nfat_pairwise_20261223/pairwise_plots/Dec_14,_2026/scatters_nfat"
 D7_REDRAWN = {
     "NFAT fraction within nucleus": (f"{D7_GRID}/NFAT_nuc_fraction_per_experiment_grid.png",
-                                     "ae2b64c87f97a330fe79413249480051ff1fe17f7301cade4398437cc3331ebc"),
+                                     "2291b98defb31cfe6a24549bc0eae9d1eee61bc7dcb50bc559c81f1beaecdce0"),
     NFAT_SCATTERS[0][0]: (f"{D7_SC}/chull_max_D_VS_NFAT_nuc_fraction.png",
-                          "1fb8ec35aea50390647f94954ef31b2e567051649781086f5be8798387823722"),
+                          "350435020fbec190bbfd21e3612aafffd1f5426e13571b71644ba04b3825ee18"),
     NFAT_SCATTERS[1][0]: (f"{D7_SC}/deepest_invag_volume_VS_NFAT_nuc_fraction.png",
-                          "f557fde91987f7248c0ef877511bd125a4ea73677741c3f928d0cf5a4e98251a"),
+                          "0f6da7d8261b2f065ff0c57f487d523f0a19be4c2d83d677800ff86f8246cb3b"),
     NFAT_SCATTER3: (f"{D7_SC}/NFAT_deepest_region_periph_ratio_025um_VS_NFAT_nuc_fraction.png",
-                    "dea53d2c633fe40f219d9eb220b2232f04b0dc23727f8250d49f7da774ec51d1"),
+                    "99ab00e6f66ff6e0b8569553e897eb960f02c6f3e62d3c6d7cb568a8f8512cde"),
     NFAT_TOTAL[0]: (f"{D7_GRID}/NFAT_total_sig_per_experiment_grid.png",
-                    "443eb75baea24ce124bb4b8fdef49823e3b0f40a96bb00e413773be9e1296b2f"),
+                    "76cf85e1ceb2c2a4479d64845340516d96db655718103694ff7a560fb38bab91"),
     "NFAT fraction within nucleus, cross-day": (
         f"{XD_ROOT}/results_crossday_NFAT_untreated_vs_noco5_7min_20261223/grid_panels/"
         "crossday_NFAT_untreated_vs_noco5_7min/NFAT_nuc_fraction.png",
-        "00789ced9716daabfe1698fae3652023d919519538c4fe8f2f42aae79bb1ce67")}
-D7A_RESULTS = d14_results("NFAT", "results_compilation_NFAT_20261219", "seed_depth_NFAT_20261220",
+        "113411ff658a525127790d90e5ec678a6c4e3c277e8da35f8ca8701fe238eeb0")}
+D7A_RESULTS = d14_results("NFAT", "results_compilation/NFAT_20261223", "seed_depth_NFAT_20261223",
                           NFAT_EXTRA + [NFAT_TOTAL])
 D7A_RESULTS[len(H3K_GENERAL) + len(NFAT_EXTRA):len(H3K_GENERAL) + len(NFAT_EXTRA)] = (
     NFAT_SCATTERS + [(NFAT_SCATTER3, "(not relayed)", None)])
@@ -286,9 +287,9 @@ D7_OUT_VIOLINS = f"{N14_ROOT}/tests/seed_depth_NFAT_perinuc05_20261223/seed_dept
 D7_OUT_SUB = "Region mean / surface mean, within 0.5 μm outside the nuclear surface. 1 = the cell's surface average."
 D7_OUTSIDE = {q: (f"NFAT outside the nucleus, Deepest Invag., {q}% region, Dec 14",
                   f"{D7_OUT_VIOLINS}/S3_f{q:03d}_rel_CHANPANEL_violin_Dec_14,_2026.png", h) for q, h in (
-    (10, "308a82d48d96cb9ed7747108b45ce93e7440a3fb1bef756cf53e2fa277be90ba"),
-    (25, "174b5b88faaa2767491f315aca9663fce75c42381e5a9ba3b3aeb8d49420bddd"),
-    (50, "3bbad45d598af80f1817e7975e95b539b8cd8827b942796b7761af68dc14785d"))}
+    (10, "9899142838065426b05f098a2e5a81814150dbd250d35bb020ef2805a2f78e33"),
+    (25, "a296d116f07e1aa3d1f29fd970ac73e58c44bdb1427193bd5d88cbfb488d6499"),
+    (50, "9f9aa946a36cad2f30a67d9fcdf14dc874fcbeb94dc871f25d91ef20d700c5de"))}
 _k = [k for k, (t, _, _) in enumerate(D7A_RESULTS) if t.startswith("NFAT / DNA around the Deepest Invag., 50% region")]
 assert len(_k) == 1 and _k[0] >= D7A_SPLIT
 D7A_RESULTS[_k[0] + 1:_k[0] + 1] = [(t, f, D7_OUT_SUB) for t, f, _ in D7_OUTSIDE.values()]
@@ -297,38 +298,38 @@ D7A_RESULTS[_k[0] + 1:_k[0] + 1] = [(t, f, D7_OUT_SUB) for t, f, _ in D7_OUTSIDE
 D7B_SC = f"{XD_ROOT}/tests/nfat_pairwise_crossday_20261223/pairwise_plots/scatters_nfat"
 D7_REDRAWN.update({f"{t}, cross-day": (f"{D7B_SC}/{f}", h) for t, f, h in (
     (NFAT_SCATTERS[0][0], "chull_max_D_VS_NFAT_nuc_fraction.png",
-     "29f6990ee474b49c4bd67ed816aae5d182c71ef5e52e4c0d1d4b1ea866b62314"),
+     "631410cdfa7e3409956d959af3caf349589180cc03a78c9a46a685aba60c4a4a"),
     (NFAT_SCATTERS[1][0], "deepest_invag_volume_VS_NFAT_nuc_fraction.png",
-     "a571c8c8bb57975d4873672ba826ef81477064dae3522d4ee681cd4394a22e05"),
+     "4c11ad9f140cbc9c8cb96e5b6666b658403ca9743dfe3f880cd94d578d1259d2"),
     (NFAT_SCATTER3, "NFAT_deepest_region_periph_ratio_025um_VS_NFAT_nuc_fraction.png",
-     "f646f0e55d2108b8c86a79384882f3f332f75bfb204c3bd7c7af2f1a42abf7a8"))})
+     "8e6577f25f45d8eafd39cd4a869f0dff626afd8d07b2e305a40fa2866059449c"))})
 D7B_RESULTS = xd_noco5_results("NFAT", NFAT_EXTRA, ", cross-day")
 D7B_RESULTS[len(H3K_GENERAL) + len(NFAT_EXTRA):len(H3K_GENERAL) + len(NFAT_EXTRA)] = [
     (f"{t}, cross-day", "(not relayed)", None) for t in (NFAT_SCATTERS[0][0], NFAT_SCATTERS[1][0], NFAT_SCATTER3)]
 D7_RESULTS = [(t, D7_REDRAWN[t][0] if D7_REDRAWN.get(t) else p, s) for t, p, s in D7A_RESULTS + D7B_RESULTS]
 # Redrawn panels: {results slide title: sha256 relayed by the director}, checked at build time ("sha256" in an entry).
-D7A_SHA256 = {"Deepest invagination volume": "b8b965d694f2c8fd4f37551dd4cd08310ad661638c8f80477d751e4bc145b093",
+D7A_SHA256 = {"Deepest invagination volume": "b5dd8addce5e0177b97c4ea33776339f90724cac81f3085b412fb010991985a6",
               "Deepest invag: frac of convex hull volume":
-                  "51780260f9efb8b3ba775b6121b790c4ac8e37f02b4441433e8bd0349b161dff",
+                  "fc67ce0347ac4c0895263517b27f438bc2226470e350a95261ba1d0bc74dada5",
               NFAT_SCATTERS[0][0]: "d5b195b2846282241be3e4b4b39540979e48da6ea8bd687e73899df796c3c1d6",
               NFAT_SCATTERS[1][0]: "7f2f25a0d78eada425567dc79a785b77e86adaea3b75f1855ed24de06c6496e9"}
 # Cross-day _20261223 compiles (director 2026-12-23): section B and deck 8's redrawn deepest-invag panels.
 D7_SHA256 = {**D7A_SHA256,
-             "Deepest invagination volume, cross-day": "c631ffaf2ad40b56bc1ff32d41eb45c57c6fc611c5b27901182873d38fe48a85",
+             "Deepest invagination volume, cross-day": "b0e3703b61a0f3edad25bc775aac5f123f2c79a0670ded16d2a1814ec0ffcfef",
              "Deepest invag: frac of convex hull volume, cross-day":
-                 "e5d4dd0e1c9dc609ab42879cc641d07a82684af0beb5c2ae34d7bc5f53ce29da",
+                 "8c1d13574f011e54ca4e93bec5e203981e876be4a2f6f0e6f2cf45dee88220eb",
              **{t: v[1] for t, v in D7_REDRAWN.items() if v},
              **{t: h for t, _, h in D7_OUTSIDE.values()}}
 D8_RESULTS = xd_noco5_results("H3K9me3")
 D8_SHA256 = {"Deepest invagination volume": "bd088b2cf5e3f15b5a03f76d65ab3cbc1b8d17c5e637ef31e2d07b8b6ca3cc36",
              "Deepest invag: frac of convex hull volume":
                  "2fca33c52a44fd67899647f6e8ce7a81d1319840f9b5a6627d8f42242e4cd74f"}
-D9_RESULTS = d14_results("H3K27ac", "results_compilation_H3K27ac_20261220", "seed_depth_H3K27ac_20261220")
-D9_SHA256 = {"Deepest invagination volume": "47a0f92a097819b56bd3b0e55646eb25e25e6f649126909ee10f5d21344c6684",
+D9_RESULTS = d14_results("H3K27ac", "results_compilation/H3K27ac_20261223", "seed_depth_H3K27ac_20261223")
+D9_SHA256 = {"Deepest invagination volume": "efa597e920cfba109238fb03582dd3ff594f7d3cd0185a52f64824f8368760fe",
              "Deepest invag: frac of convex hull volume":
-                 "8674fc8f6ab6f41043d9eba8eab62fc79f86fc87fde5db0e403c61ca117f37c3",
-             "Nuclear aspect ratio": "5b7178c7f6a662bc9b844991b65077d50e0f41fc587516543322bfe62b962bf0",
-             "Actin inner/outer synapse ratio": "61d542faf2a699218752b48b8a136aa1a7b26e2ce55e0c15c95a0b64723382dd"}
+                 "196fddcbdfe96eee81351f1f749635fcda2cc6c5dfb81a25700d678028c20f71",
+             "Nuclear aspect ratio": "47353d72c5a6363d9378df9d2d1cde8fd701851536279d53df399a897f0f79e2",
+             "Actin inner/outer synapse ratio": "5edc533676b081ec463a2ac8d89b91fe0f454cedbb80d91487aaf26ad5e31c30"}
 
 
 def build_montages() -> int:
@@ -643,13 +644,13 @@ BTUB_DECKS = {
 SOLIDITY = {"--btub-dmso-7-vs-12": {"": "ba8770989da6ecd1b33848163a9df4bb7b5e0735a2cf77644e862dd693c54753"},
             "--h3k27me3-20261219": {"": "1a4f05833bb2c45bac56b1946a8ac6b31844410dc900bb13cfac17e31e54495e"},
             "--h3k27me3-dmso-7-vs-12": {"": "32543164ad6e1300c80c838b97124d8115bd32ad4714b67c43cc22fa7c99a205"},
-            "--noco-h3k27me3-20261214": {"": "893880a0b5ad0d4b2cc4f011d53ce7e9fd72c1030dfa1231acc42056eb21da72"},
-            "--noco-nup153-20261214": {"": "988957db53ad84f198d907d6f2f95fc766a26a268d769be946f1de8606000525"},
-            "--noco5-nfat": {"": "d8ead874f4407fb9e7787bd1112dca52105a6b875360176112852925d8cef858",   # redrawn
-                             ", cross-day": "8e241886b462fa9be8d9bba1967c62cbd5eeb22300714c4ba92cb36b9a347be5"},
+            "--noco-h3k27me3-20261214": {"": "e60b2b3c452a7b1dc344a64c34677dff87ff1fa074d72e4e5df5df208a8227f7"},   # 12/23 recompile
+            "--noco-nup153-20261214": {"": "09f2faf0c97b2ee3487946b90f8a6826b1133e3be60d8155596cc062c734a163"},   # 12/23 recompile
+            "--noco5-nfat": {"": "ff9d54e54d29c07c9dd2ea89fc10b083d8e0bf33beb70a32a0341ecc42371672",   # 12/23 recompile
+                             ", cross-day": "5557ab7fd29064e6cf7f78d39f5aa72becf2f90dd2f83b49babd570399151767"},
             # Redrawn (FF 07:44 "go. up to you", via the director 2026-12-23):
             "--noco5-h3k9me3-crossday": {"": "13520dc2b3ca11572793320b686c433b7b934bf3c699b352332962c352661316"},
-            "--noco5-h3k27ac": {"": "bacfc737aa68c91b6f948bf248cdf32d95c91f796e130cdcbd53d027c5a87d25"}}
+            "--noco5-h3k27ac": {"": "885525f24a5f3e246d877d182a0c272e7791596b362cb8aae406aa9e1aca94ad"}}   # 12/23 recompile
 for _flag, _sha in SOLIDITY.items():
     BTUB_DECKS[_flag]["solidity"] = _sha
 
@@ -736,6 +737,8 @@ def place_blocks(prs, order: list, blocks: list) -> list:
 
 
 ALL_DECKS = Path("K:/FF/PPT/PPT_autogeneration/Fixed Jurkats, Miscellaneous/Noco_CilioD_Dec2026_all_decks")
+# The all-decks folder holds decks only: the copy it replaces is backed up beside it (montage session 2026-12-23).
+ALL_DECKS_BACKUPS = ALL_DECKS.with_name(ALL_DECKS.name + "_backups")
 
 
 def copy_to_all_decks(out: Path) -> None:
@@ -748,6 +751,8 @@ def copy_to_all_decks(out: Path) -> None:
     try:
         if lock.exists():
             raise PermissionError
+        if dest.exists():   # the copy being replaced goes to ALL_DECKS_BACKUPS first; a locked copy backs up nothing
+            backup_presentation(str(dest), backup_base=str(ALL_DECKS_BACKUPS))
         shutil.copyfile(out, dest)
     except PermissionError:
         print(f"COPY NOT WRITTEN: {out.name.upper()} IS OPEN ({lock.name.upper()}) IN {str(ALL_DECKS).upper()}")
@@ -786,7 +791,7 @@ def build_btub(montages: Path, out: Path, overrides: dict = None, spec: dict = N
         assert "nuc_SA_mesh" in paths[k], paths[k]
         results_spec.insert(k + 1, (f"Nuclear solidity{sfx}", None, None))
         paths.insert(k + 1, paths[k].replace("nuc_SA_mesh", "nuc_solidity"))
-        if hashlib.sha256(Path(paths[k + 1]).read_bytes()).hexdigest() != want:
+        if hashlib.sha256(Path(_to_open_path(paths[k + 1])).read_bytes()).hexdigest() != want:
             print(f"[STOP] Nuclear solidity{sfx}: {paths[k + 1]} is not the relayed {want[:8]}")
             return 1
         split = split and (split[0], split[1] + (k < split[1]))
@@ -797,13 +802,13 @@ def build_btub(montages: Path, out: Path, overrides: dict = None, spec: dict = N
     panels = [[overrides[title]] if title in overrides else [path]
               for (title, _, _), path in zip(results_spec, paths)]
     kept = [k for k, (title, _, _) in enumerate(results_spec) if title not in omit]
-    missing = [results_spec[k][0] for k in kept if not Path(panels[k][0]).exists()]
+    missing = [results_spec[k][0] for k in kept if not Path(_to_open_path(panels[k][0])).exists()]
     if missing:
         print("[MISSING] no plot on disk for:", missing)
         return 1
     for k, (title, _, _) in enumerate(results_spec):     # redrawn panels: the relayed sha256
         want = spec.get("sha256", {}).get(title)
-        got = want and hashlib.sha256(Path(panels[k][0]).read_bytes()).hexdigest()
+        got = want and hashlib.sha256(Path(_to_open_path(panels[k][0])).read_bytes()).hexdigest()
         if got != want:
             print(f"[STOP] {title}: sha256 {got[:8]} on disk, {want[:8]} relayed")
             return 1

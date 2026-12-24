@@ -35,7 +35,7 @@ trim_whitespace: true
 label_side: left
 add_label: false
 remove_template_slide: true
-base_dir: L:/FF/Nucleus_centrosome/12142026_egfpCentrin2jurkats_nocoAndCilio_aCD3_7and12min_p561LP45_abAndCentrin488LP45_h405LP40_/results_compilation_H3K27me3_20261219
+base_dir: L:/FF/Nucleus_centrosome/12142026_egfpCentrin2jurkats_nocoAndCilio_aCD3_7and12min_p561LP45_abAndCentrin488LP45_h405LP40_/results_compilation/H3K27me3_20261219
 images:
 - path: grid_panels/chull_max_D_per_experiment_grid.png
   title: Invagination depth

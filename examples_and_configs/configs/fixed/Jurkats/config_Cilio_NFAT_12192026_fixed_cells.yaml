@@ -92,7 +92,7 @@ trim_whitespace: true
 label_side: left
 add_label: false
 remove_template_slide: true
-base_dir: L:\FF\Nucleus_centrosome\ciliobrevin_fixed\12192026_cilioTreatmentJurkats_\results_compilation_NFAT_20261221
+base_dir: L:\FF\Nucleus_centrosome\ciliobrevin_fixed\12192026_cilioTreatmentJurkats_\results_compilation\NFAT_20261221
 images:
 - path: grid_panels/chull_max_D_per_experiment_grid.png
   title: Invagination depth

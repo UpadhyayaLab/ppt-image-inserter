@@ -32,7 +32,7 @@ Ciliobrevin H3K27me3 deck, Dec 19 (montage session 2026-12-22, FF: "go on 1"):
     python examples_and_configs/build_cilio_btub_20261219_montages.py --h3k27me3
 Three slides (deck slides 3, 4, 15), as October CilioD slides 5, 12 and 29: Nuclear flattening side view, Synapse,
 H3K27me3 broadest slice; wells GbB1 (CD3 DMSO) and GbB4 (CD3 Cilio 50 μM), 7 min, kept cells from
-results_compilation_H3K27me3_20261221; two blocks, headings and footers as the bTub deck, no finding sentence.
+results_compilation/H3K27me3_20261221; two blocks, headings and footers as the bTub deck, no finding sentence.
 
 Deck 3 three-panel slides (director 2026-12-22, FF: "DNA, H3K27me3 and merge at both broadest and deepest invag slice"):
     python examples_and_configs/build_cilio_btub_20261219_montages.py --h3k27me3-3p
@@ -79,8 +79,8 @@ Deck 6, Dec 14 Noco Nup153, 7 and 12 min (montage session 2026-12-22, FF: "All f
     python examples_and_configs/build_cilio_btub_20261219_montages.py --dec14-nup153 [--three-panel [--sd <csv>]]
 Deck 5's slides, layouts and checks with the NPC wells (GaA1, GaA3, GcA1, GcA3), the NPC centexclnuc compile and the
 NPC tile families; "Nup153" for "H3K27me3" in titles, keys and footers (use_nup153). The slice-through slides need the
-yellow numbers' table: --sd <csv, relative to the experiment folder>; without it the three-panel part has its 8 XY
-slides only. The XY three-panel strips are cut to tp_tile's DNA-object window, not the signal box (TP_CROP_SIGNAL;
+yellow numbers' table: by default the NPC_centexclnuc_20261223 study (use_nup153), or --sd <csv, relative to the
+experiment folder>. The XY three-panel strips are cut to tp_tile's DNA-object window, not the signal box (TP_CROP_SIGNAL;
 montage session 2026-12-22, provisional), saved as "..., v2.pptx".
 
 Decks 7-9, Noco 5 μM wells (montage session 2026-12-22, FF: "also untreatedvs noco", "H3K9me3, cross-day vs untreated",
@@ -91,6 +91,10 @@ Decks 7-9, Noco 5 μM wells (montage session 2026-12-22, FF: "also untreatedvs n
 (D14_SETS: prog_fixed_cells, the marker's compile and per-day seed-depth study); the wells side by side, or one block
 across the slide (use_blocks). --crossday-set: deck 4's parts for deck 7 section B (NFAT, titles end ", cross-day") or
 deck 8 (H3K9me3), untreated Dec 19 vs Noco 5 μM Dec 14 (X_SETS). Every XY strip on the signal box.
+
+--tracing <cell_tracing.csv> in every mode (montage session 2026-12-23): the kept cells from that file in place of the
+mode's own compile, with the same well/condition check; --sd <csv> in --dec14-noco and --dec14-set as in
+--dec14-nup153. Without them every mode reads what it read before.
 """
 
 import functools
@@ -111,7 +115,7 @@ m = c.m
 XY_TILE = m.xy_tile
 # Part files go to "parts" of the bTub folder (montage session 2026-12-22), never the deck folder itself.
 OUT = Path(c.EXP19_OUT) / "parts" / "CilioD, Jurkats, bTub, montage slides 3-8, 20261219.pptx"
-COMPILE = "results_compilation_20261221"
+COMPILE = "results_compilation/bTub_20261221"
 DATE = "Dec 19"
 # October CilioD labels, with the time in the 12/14 decks' form ("CD3 DMSO 7 min", "H3K27me3, conditions side by
 # side, 20261214.pptx"; FF 2026-12-22: "for sure indicate 7 min in the condition headings").
@@ -138,7 +142,8 @@ ROOT19 = Path(c.EXP19_ROOT)
 ROOT20 = Path("L:/FF/Nucleus_centrosome/ciliobrevin_fixed/12202026_cilioTreatmentJurkats_")
 X_OUT_DIR = Path("K:/FF/PPT/PPT_autogeneration/Fixed Jurkats, Miscellaneous/Centrin2_crossday_20261222/"
                  "bTub_DMSO_7_vs_12min/parts")
-X_TRACING = Path("L:/FF/Nucleus_centrosome/crossday_compilations/results_crossday_bTub_DMSO_7_vs_12min_20261222/"
+# Decks 2, 4, 7B, 8: the compile folder the deck's results and mesh slides read (montage session 2026-12-23).
+X_TRACING = Path("L:/FF/Nucleus_centrosome/crossday_compilations/results_crossday_bTub_DMSO7_vs_DMSO12_20261222/"
                  "cell_tracing.csv")
 # (well, heading: condition over date, experiment folder, results.mat)
 X_WELLS = [("GbA1_btub_dmso_7min_", "CD3 DMSO 7 min\vDec 19", ROOT19, "Jurkats_Cilio_bTub_20261219_results.mat"),
@@ -157,7 +162,7 @@ H4_SD_CSV = ("L:/FF/Nucleus_centrosome/crossday_compilations/tests/seed_depth_H3
              "seed_depth/seed_depth_percell.csv")
 H4_SD_COND = {"CD3 DMSO 7 min (Dec 19)": "CD3 DMSO 7 min\vDec 19", "CD3 DMSO 12 min (Dec 20)": "CD3 DMSO 12 min\vDec 20"}
 H4_TRACING = Path("L:/FF/Nucleus_centrosome/crossday_compilations/"
-                  "results_crossday_H3K27me3_DMSO_7_vs_12min_20261222_longlabels/cell_tracing.csv")
+                  "results_crossday_H3K27me3_DMSO_7_vs_12min_20261222/cell_tracing.csv")
 H4_WELLS = [("GbB1_h3k27me3_dmso_7min_", "CD3 DMSO 7 min\vDec 19", ROOT19, "Jurkats_Cilio_H3K27me3_20261219_results.mat"),
             ("GdA2_h3k27me3_dmso_12min_", "CD3 DMSO 12 min\vDec 20", ROOT20, "Jurkats_Cilio_H3K27me3_20261220_results.mat")]
 
@@ -167,7 +172,7 @@ H4_WELLS = [("GbB1_h3k27me3_dmso_7min_", "CD3 DMSO 7 min\vDec 19", ROOT19, "Jurk
 H_OUT = (Path(c.EXP19_DECKS) / "H3K27me3_20261219" / "parts"
          / "CilioD, Jurkats, H3K27me3, montage slides, 20261219.pptx")   # name agreed with the builder
 H_ROOT = Path(c.EXP19_ROOT)
-H_COMPILE = "results_compilation_H3K27me3_20261221"
+H_COMPILE = "results_compilation/H3K27me3_20261221"
 H_RESULTS = "Jurkats_Cilio_H3K27me3_20261219_results.mat"
 H_WELLS = [("GbB1_h3k27me3_dmso_7min_", "CD3 DMSO 7 min", "CD3_DMSO"),
            ("GbB4_h3k27me3_cilio_7min_", "CD3 Cilio 50μM 7 min", "CD3_Cilio50uM")]
@@ -206,6 +211,10 @@ OCT29_3P_OUT = Path("K:/FF/PPT/PPT_autogeneration/Fixed Jurkats, Miscellaneous/N
 OCT29_CONDITIONS = ("CD3 DMSO", "CD3 Cilio 50μM")              # ruling (b2): PLL DMSO not shown
 OCT29_MIN_PPI = {"H3K27me3_nuc_3p_bz": 335.6, "H3K27me3_nuc_3p": 324.8}   # deck 3 3c5ef8ad slides 25-28, measured
 MIN_PPI = {}        # {packed-deck tag: min_ppi} for use_two_blocks_fill; empty except --oct29
+# --tracing <cell_tracing.csv> in the modes that read a fixed compile (configure, configure_h3k27me3, configure_dec14):
+# the kept cells from that file, e.g. a recompile under a new folder name (montage session 2026-12-23). None: the
+# mode's own compile, as before. The cross-day modes read --tracing themselves (configure_crossday).
+TRACING = None
 # Montage session 2026-12-23: backups of all-decks files go to the sibling folder, never a backups\ inside the deck folder.
 OCT29_BACKUP_BASE = "K:/FF/PPT/PPT_autogeneration/Fixed Jurkats, Miscellaneous/Noco_CilioD_Dec2026_all_decks_backups"
 BACKUP_BASE = None  # None: backups\ beside OUT (every other deck); --oct29: OCT29_BACKUP_BASE
@@ -228,12 +237,13 @@ def use_oct29() -> None:
 # Deck 5, Dec 14 Noco H3K27me3, 7 and 12 min in one deck (montage session 2026-12-22, FF: "Both in one deck", "Marker
 # montages as October", "Flattening + synapse", no centrin): four conditions in October's 2 x 2 blocks
 # (build_packed_deck one_row=False, its default), nothing centrosome-based. Ruling: "build from
-# results_compilation_H3K27me3_centexclnuc_20261220 and its tiles in prog_fixed_cells_centexclnuc"; yellow numbers
+# results_compilation/H3K27me3_centexclnuc_20261220 and its tiles in prog_fixed_cells_centexclnuc"; yellow numbers
 # from tests/seed_depth_20261220, S3 only. Names agreed with the builder (deck folder H3K27me3_noco_7_and_12min).
 D14_ROOT = Path("L:/FF/Nucleus_centrosome/"
                 "12142026_egfpCentrin2jurkats_nocoAndCilio_aCD3_7and12min_p561LP45_abAndCentrin488LP45_h405LP40_")
 D14_PROG = "prog_fixed_cells_centexclnuc"
-D14_COMPILE = "results_compilation_H3K27me3_centexclnuc_20261220"
+# FF's 28 exclusions (2026-12-23, director): the recompile and its study (were _20261220 and tests/seed_depth_20261220).
+D14_COMPILE = "results_compilation/H3K27me3_centexclnuc_20261223"
 D14_RESULTS = "Jurkats_Noco_H3K27me3_20261214_results.mat"
 D14_DIR = Path("K:/FF/PPT/PPT_autogeneration/Fixed Jurkats, Miscellaneous/Centrin2_noco_cilio_20261214/"
                "H3K27me3_noco_7_and_12min/parts")
@@ -245,7 +255,8 @@ D14_WELLS = [("GaB1_h3k27me3_control_7min_", "CD3 DMSO 7 min", "CD3_DMSO_7min"),
              ("GaB3_h3k27me3_noco10um_7min_", "CD3 Noco 10μM 7 min", "CD3_Noco10uM_7min"),
              ("GcB1_h3k27me3_control_12min_", "CD3 DMSO 12 min", "CD3_DMSO_12min"),
              ("GcB3_h3k27me3_noco10um_12min_", "CD3 Noco 10μM 12 min", "CD3_Noco10uM_12min")]
-D14_SD_CSV = "tests/seed_depth_20261220/seed_depth/seed_depth_percell_Dec_14,_2026.csv"   # relative to D14_ROOT
+D14_SD_CSV = ("tests/seed_depth_H3K27me3_centexclnuc_20261223/seed_depth/"
+              "seed_depth_percell_Dec_14,_2026.csv")   # relative to D14_ROOT
 D14_SD_COND = {"DMSO 7 min": "CD3 DMSO 7 min", "Noco 7 min": "CD3 Noco 10μM 7 min",
                "DMSO 12 min": "CD3 DMSO 12 min", "Noco 12 min": "CD3 Noco 10μM 12 min"}
 # October Noco 43-44 (c.add_slides, one page): DNA | H3K27me3 | merge strips of the H3K27me3 + DNA side view.
@@ -271,16 +282,16 @@ D6_WELLS = [("GaA1_nup153_control_7min_", "CD3 DMSO 7 min", "CD3_DMSO_7min"),
 PPT14 = Path("K:/FF/PPT/PPT_autogeneration/Fixed Jurkats, Miscellaneous/Centrin2_noco_cilio_20261214")
 D14_SETS = {
     "nfat": {"mark": ("NFAT", "NFAT"), "out": PPT14 / "NFAT_noco5_7_and_12min" / "parts",
-             "name": "Noco, Jurkats, NFAT, 7 and 12 min", "compile": "results_compilation_NFAT_20261219",
+             "name": "Noco, Jurkats, NFAT, 7 and 12 min", "compile": "results_compilation/NFAT_20261223",   # FF's exclusions
              "results": "Jurkats_Noco_NFAT_20261214_results.mat",
              "wells": [("GaB2_nfat_noco5um_7min_", "CD3 Noco 5μM 7 min", "CD3_Noco5uM_7min"),
                        ("GcB2_nfat_noco5um_12min_", "CD3 Noco 5μM 12 min", "CD3_Noco5uM_12min")],
-             "sd": "tests/seed_depth_NFAT_20261220/seed_depth/seed_depth_percell_Dec_14,_2026.csv", "bar_h": 22},
+             "sd": "tests/seed_depth_NFAT_20261223/seed_depth/seed_depth_percell_Dec_14,_2026.csv", "bar_h": 22},
     "h3k27ac": {"mark": ("H3K27ac", "H3K27ac"), "out": PPT14 / "H3K27ac_noco5_12min" / "parts",
-                "name": "Noco, Jurkats, H3K27ac, 12 min", "compile": "results_compilation_H3K27ac_20261220",
+                "name": "Noco, Jurkats, H3K27ac, 12 min", "compile": "results_compilation/H3K27ac_20261223",   # FF's exclusions
                 "results": "Jurkats_Noco_H3K27ac_20261214_results.mat",
                 "wells": [("GcA2_h3k27ac_noco5um_12min_", "CD3 Noco 5μM 12 min", "CD3_Noco5uM_12min")],
-                "sd": "tests/seed_depth_H3K27ac_20261220/seed_depth/seed_depth_percell_Dec_14,_2026.csv",
+                "sd": "tests/seed_depth_H3K27ac_20261223/seed_depth/seed_depth_percell_Dec_14,_2026.csv",
                 "bar_h": 7}}
 # Deck 7 section B (NFAT) and deck 8 (H3K9me3): untreated Dec 19 vs Noco 5 μM Dec 14, 7 min, in deck 4's form (montage
 # session 2026-12-22): two-row headings, untreated first; section B's titles end ", cross-day" (no title repeats in deck
@@ -289,8 +300,8 @@ CXD = Path("L:/FF/Nucleus_centrosome/crossday_compilations")
 X_SETS = {
     "nfat": {"mark": ("NFAT", "NFAT"), "out": D14_SETS["nfat"]["out"], "suffix": "cross-day", "bar_h": 20,
              "name": "NFAT, untreated vs Noco, 7 min",
-             "tracing": CXD / "results_crossday_NFAT_untreated_vs_noco5_7min_20261222" / "cell_tracing.csv",
-             "sd": str(CXD / "tests/seed_depth_NFAT_untreated_vs_noco5_7min_20261222/seed_depth/seed_depth_percell.csv"),
+             "tracing": CXD / "results_crossday_NFAT_untreated_vs_noco5_7min_20261223" / "cell_tracing.csv",
+             "sd": str(CXD / "tests/seed_depth_NFAT_untreated_vs_noco5_7min_20261223/seed_depth/seed_depth_percell.csv"),
              "wells": [("GbB3_nfat_none_7min_", "CD3 untreated 7 min\vDec 19", ROOT19,
                         "Jurkats_Cilio_NFAT_20261219_results.mat"),
                        ("GaB2_nfat_noco5um_7min_", "CD3 Noco 5μM 7 min\vDec 14", D14_ROOT,
@@ -298,8 +309,8 @@ X_SETS = {
     "h3k9me3": {"mark": ("H3K9me3", "H3K9me3"), "suffix": None, "name": "H3K9me3, untreated vs Noco, 7 min", "bar_h": 15,
                 "out": Path("K:/FF/PPT/PPT_autogeneration/Fixed Jurkats, Miscellaneous/Centrin2_crossday_20261222/"
                             "H3K9me3_untreated_vs_noco5_7min/parts"),
-                "tracing": CXD / "results_crossday_H3K9me3_untreated_vs_noco5_7min_20261222" / "cell_tracing.csv",
-                "sd": str(CXD / "tests/seed_depth_H3K9me3_untreated_vs_noco5_7min_20261222/seed_depth/"
+                "tracing": CXD / "results_crossday_H3K9me3_untreated_vs_noco5_7min_20261223" / "cell_tracing.csv",
+                "sd": str(CXD / "tests/seed_depth_H3K9me3_untreated_vs_noco5_7min_20261223/seed_depth/"
                                 "seed_depth_percell.csv"),
                 "wells": [("GbA3_h3k9me3_none_7min_", "CD3 untreated 7 min\vDec 19", ROOT19,
                            "Jurkats_Cilio_H3K9me3_20261219_results.mat"),
@@ -330,9 +341,11 @@ def use_mark(mark: str, fam: str) -> None:
 
 def use_nup153(sd_csv: str = None) -> None:
     """Point deck 5's settings at deck 6: NPC wells, compile, results file, tile families, and the marker swapped in
-    every slide text deck 5 uses. sd_csv: the slice-through numbers' table (None: no slice-through slides)."""
+    every slide text deck 5 uses. sd_csv: the slice-through numbers' table (None: the study below)."""
     global D14_COMPILE, D14_RESULTS, D14_OUT, D14_3P_OUT, D14_WELLS, D14_SD_CSV, TP_CROP_SIGNAL
-    D14_COMPILE = "results_compilation_NPC_centexclnuc_20261220"
+    # FF's 28 exclusions (2026-12-23, director): the recompile and its seed-depth study; --sd still overrides the study.
+    D14_COMPILE = "results_compilation/NPC_centexclnuc_20261223"
+    sd_csv = sd_csv or "tests/seed_depth_NPC_centexclnuc_20261223/seed_depth/seed_depth_percell_Dec_14,_2026.csv"
     D14_RESULTS = "Jurkats_Noco_NPC_20261214_results.mat"
     D14_OUT = D6_DIR / "Noco, Jurkats, Nup153, 7 and 12 min, montage slides, 20261214.pptx"
     D14_3P_OUT = D6_DIR / "Noco, Jurkats, Nup153, 7 and 12 min, three-panel slides, 20261214, v2.pptx"   # DNA window
@@ -415,7 +428,7 @@ def configure_h3k27me3() -> dict:
     m.EXP_ROOT = H_ROOT
     m.CONDITIONS = [(w, lab) for w, lab, _ in H_WELLS]
     m.RESULTS_MAT = H_RESULTS
-    m.COMPILE_TRACING = m.EXP_ROOT / H_COMPILE / "cell_tracing.csv"
+    m.COMPILE_TRACING = Path(TRACING) if TRACING else m.EXP_ROOT / H_COMPILE / "cell_tracing.csv"
     m.COMPILE_WELLS = {cond: w for w, _, cond in H_WELLS}
     with open(m.COMPILE_TRACING, encoding="utf-8-sig", newline="") as fh:
         seen = {(r["condition_name"], Path(r["results_mat_path"].replace("\\", "/")).parent.name)
@@ -441,7 +454,7 @@ def configure_dec14() -> dict:
     m.EXP_ROOT = D14_ROOT
     m.CONDITIONS = [(w, lab) for w, lab, _ in D14_WELLS]
     m.RESULTS_MAT = D14_RESULTS
-    m.COMPILE_TRACING = m.EXP_ROOT / D14_COMPILE / "cell_tracing.csv"
+    m.COMPILE_TRACING = Path(TRACING) if TRACING else m.EXP_ROOT / D14_COMPILE / "cell_tracing.csv"
     m.COMPILE_WELLS = {cond: w for w, _, cond in D14_WELLS}
     with open(m.COMPILE_TRACING, encoding="utf-8-sig", newline="") as fh:
         seen = {(r["condition_name"], Path(r["results_mat_path"].replace("\\", "/")).parent.name,
@@ -634,7 +647,7 @@ def configure() -> dict:
     m.EXP_ROOT = Path(c.EXP19_ROOT)
     m.CONDITIONS = [(w, lab) for w, lab, _ in WELLS]
     m.RESULTS_MAT = "Jurkats_Cilio_bTub_20261219_results.mat"
-    m.COMPILE_TRACING = m.EXP_ROOT / COMPILE / "cell_tracing.csv"
+    m.COMPILE_TRACING = Path(TRACING) if TRACING else m.EXP_ROOT / COMPILE / "cell_tracing.csv"
     m.COMPILE_WELLS = {cond: w for w, _, cond in WELLS}
     m.COMPARE_SOURCES = {w: c.PROG for w, _, _ in WELLS}
     m.COMPARE_SLIDES = [MT_XZ]
@@ -799,7 +812,9 @@ def finish_contrast_slides(slide, statement: bool = True) -> None:
 
 
 def main() -> int:
-    global OUT, ORDER, SIDE
+    global OUT, ORDER, SIDE, TRACING, D14_SD_CSV
+    if "--tracing" in sys.argv[:-1]:      # the fixed-compile modes (configure*); the cross-day modes read it below
+        TRACING = sys.argv[sys.argv.index("--tracing") + 1]
     cross = "--crossday-dmso" in sys.argv
     h3k = "--h3k27me3" in sys.argv
     if {"--dec14-noco", "--dec14-nup153", "--dec14-set"} & set(sys.argv):
@@ -814,6 +829,8 @@ def main() -> int:
             use_dec14_set(opt["--dec14-set"])
             if not three:                 # the three-panel part sets its own (add_dec14_three_panel)
                 use_blocks({D14_XZ[0]})
+        if "--sd" in opt and "--dec14-nup153" not in sys.argv:     # --dec14-noco / --dec14-set: the study's table
+            D14_SD_CSV = opt["--sd"]
         OUT, ORDER = (D14_3P_OUT, H3P_ORDER) if three else (D14_OUT, D14_ORDER)
         SIDE = [s for s in SIDE if s[0] == "actin_nuc_xz_nolines"]     # Nuclear flattening only
         if (OUT.parent / f"~${OUT.name}").exists():

@@ -99,16 +99,16 @@ DEC14_MARK = {"nup153": "NPC", "h3k27me3": "H3K27me3", "nfat": "NFAT", "h3k9me3"
 # found. A marker left at None stops its build.
 DEC14_NAMES = {k: None for k in DEC14_MARK}
 # Seen on disk 2026-12-18 in EXP/tests/npc_smoke_env_20261218/GaA1_nup153_control_7min_ (2-cell smoke) and the real
-# GaA1 folders; field names seen in results_compilation_NPC_20261219/all_data.mat (2026-12-19).
+# GaA1 folders; field names seen in results_compilation/NPC_20261219/all_data.mat (2026-12-19).
 DEC14_NAMES["nup153"] = {"xz": "NPC_nuc_xz", "xy": "NPC_nuc_bz", "side_sub": "NPC/side_views", "side_tile": "npc",
-                         "field": "NPC", "compile": "results_compilation_NPC_20261219"}
+                         "field": "NPC", "compile": "results_compilation/NPC_20261219"}
 # Seen on disk 2026-12-19 in GaB1_h3k27me3_control_7min_ (analysis running); compile folder set when it lands.
 DEC14_NAMES["h3k27me3"] = {"xz": "H3K27me3_nuc_xz", "xy": "H3K27me3_nuc_bz", "side_sub": "H3K27me3/side_views",
-                           "side_tile": "h3k27me3", "field": "H3K27me3", "compile": "results_compilation_H3K27me3_20261219"}
+                           "side_tile": "h3k27me3", "field": "H3K27me3", "compile": "results_compilation/H3K27me3_20261219"}
 # Seen on disk 2026-12-19 in GaB2_nfat_noco5um_7min_ (NFAT_nuc_xz, NFAT_nuc_bz, NFAT/side_views/*_tile_nfat.png);
 # Compile folder from the NFAT compile of 2026-12-19 18:04 (conformance PASS, per the director).
 DEC14_NAMES["nfat"] = {"xz": "NFAT_nuc_xz", "xy": "NFAT_nuc_bz", "side_sub": "NFAT/side_views", "side_tile": "nfat",
-                       "field": "NFAT", "compile": "results_compilation_NFAT_20261219"}
+                       "field": "NFAT", "compile": "results_compilation/NFAT_20261219"}
 # One-well markers (GaA2 H3K9me3 Noco 5 μM 7 min, GcA2 H3K27ac Noco 5 μM 12 min): names as the pipeline code writes
 # them (dec14_pipeline_names), not yet seen on disk; compile folder set when it lands (None stops the build).
 for _key, _mark in (("h3k9me3", "H3K9me3"), ("h3k27ac", "H3K27ac")):
@@ -116,10 +116,10 @@ for _key, _mark in (("h3k9me3", "H3K9me3"), ("h3k27ac", "H3K27ac")):
                          "side_tile": _mark.lower(), "field": _mark, "compile": None}
 # H3K9me3 names seen on disk 2026-12-20 in prog_fixed_cells/GaA2_h3k9me3_noco5um_7min_ (H3K9me3_nuc_xz, H3K9me3_nuc_bz,
 # H3K9me3/side_views/*_tile_h3k9me3.png); compile of 2026-12-20 05:25:42 (conformance PASS, per the director).
-DEC14_NAMES["h3k9me3"]["compile"] = "results_compilation_H3K9me3_20261220"
+DEC14_NAMES["h3k9me3"]["compile"] = "results_compilation/H3K9me3_20261220"
 # H3K27ac names seen on disk 2026-12-20 in prog_fixed_cells/GcA2_h3k27ac_noco5um_12min_ (H3K27ac_nuc_xz, H3K27ac_nuc_bz,
 # H3K27ac/side_views/*_tile_h3k27ac.png); compile of 2026-12-20 09:32:45 (conformance PASS, per the director).
-DEC14_NAMES["h3k27ac"]["compile"] = "results_compilation_H3K27ac_20261220"
+DEC14_NAMES["h3k27ac"]["compile"] = "results_compilation/H3K27ac_20261220"
 CURRENT = {}          # the set configure() last pointed the 10/26 module at
 # 12/14: the 488 channel holds centrin AND the marker. Legend of that channel on the October side-view families,
 # applied by extension of FF's approval (2026-12-18 side-view legend "centrin + <marker> (magenta)").

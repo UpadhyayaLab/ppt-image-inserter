@@ -20,7 +20,7 @@ position:
 trim_whitespace: true
 label_side: left
 add_label: false
-base_dir: L:\FF\Nucleus_centrosome\ciliobrevin_fixed\12192026_cilioTreatmentJurkats_\results_compilation_20261221
+base_dir: L:\FF\Nucleus_centrosome\ciliobrevin_fixed\12192026_cilioTreatmentJurkats_\results_compilation\bTub_20261221
 images:
 - path: grid_panels/MT_total_sig_per_experiment_grid.png
   title: Microtubule total signal
