@@ -133,6 +133,7 @@ images:
 # Optional fields
 preserve_slides: [0, 1]              # Default: [0, template_slide]
 backup_dir: "custom/backup/location" # Default: backups/ folder next to the presentation file
+backups: true                        # Default: true; false makes no backup and no backups folder (batch_insert_images.py)
 output_path: "output/new.pptx"       # Template preservation mode (see below)
 auto_position: true                   # Default: true (auto-detect from template image)
 trim_whitespace: false               # Default: false; true crops each image's white margin so it fills its box
@@ -239,7 +240,7 @@ shows the current slide, marked "not rendered". figure-reviewer checks the slide
 
 ### Backup System
 
-- **ALWAYS** create backups before destructive operations (slide deletion, image replacement)
+- Create backups before destructive operations (slide deletion, image replacement), unless the deck's config sets `backups: false`
 - Backups are stored in a `backups/` folder beside the deck (default) or the given `backup_base`
 - Backup tiers: latest, previous (the latest copy it replaced), 5min, 10min, 30min, hourly
 - Users trust the backup system - don't skip it to "save time"

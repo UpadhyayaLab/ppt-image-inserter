@@ -1,0 +1,68 @@
+# Centrosome-nucleus distance (nuc_cent_closest_dist) in LLS data: CTL-B16-OVA conjugates, non-killing vs killing.
+# FF via "Centrosome-nucleus distance assembly", 2027-01-01: "pls have new implementers look into centrosome-nucleus
+# distance in lls data and present this in new ppt"; "the first, easiest thing will be violins aswe are preesenting in
+# figure 6 of paper (overthe same time span) but we will later show more too likely"; on the panel: "1. keep" (dots as
+# in Figure 6 D). On the first page: "is not good we need to explain whichframes are considered check figure captions
+# and/or results text for description"; then, to the new subtitle and under-figure line: "go and make formattingclean".
+# FF 2027-01-01: "o remove that from these pltos" (killing conjugate WB2j_ROI5, centrosome inside the nuclear mask):
+# the figure is the no_WB2j_ROI5 redraw (10 + 9), under-figure line approved ("yes").
+# Wording from the Figure 6 caption (figure_creation/papers/centrosome_nuclear_invagination/coculture/coculture.txt,
+# lines 5 and 9). Every line is in the approved_text file.
+# Settings copied from config_centrosome_nucleus_distance_live_cells_20261231.yaml (same template).
+# Figure inserted as it is (nothing re-rendered); it passed the data owner's figure-reviewer.
+# Clean formatting (FF: "make formattingclean"), with the builder's existing options only:
+# - Title slide: non-breaking hyphens (U+2011) in "CTL‑B16‑OVA" so the title never breaks inside it; the approved-text
+#   check reads them as "-" (approved_text_normalize: true).
+# - The line under the figure is the slide's bottom_text, centered (bottom_text_align: center); a one-item list so it
+#   is anchored to the bottom and wraps upward, never off the slide.
+# - The figure has its own box between the subtitle and the bottom line; trim_whitespace centers it in the box.
+# More figure slides (FF: "we will later show more too likely"): add entries under images: in the same form.
+# Build: C:/Users/Upadhyaya_Lab/miniforge3/python.exe examples_and_configs/batch_insert_images.py <this file>
+
+presentation: "K:/FF/PPT/PPT_autogeneration/Centrosome_nucleus_distance/Effects of Noco, Fixed Cells_MT_template.pptx"
+output_path: "K:/FF/PPT/PPT_autogeneration/Centrosome_nucleus_distance/LLS/Centrosome-nucleus distance, LLS, 20270101.pptx"
+backups: false   # no backups folder (FF 2026-12-31: "change builder tool to allow none")
+
+template_slide: 1
+preserve_slides: [0, 1]
+remove_template_slide: true
+title_slide_text: "Centrosome-nucleus distance: LLS CTL‑B16‑OVA conjugates"   # U+2011 hyphens, see above
+title_size: 32
+approved_text: "approved_text_centrosome_nucleus_distance_LLS_20270101.yaml"
+approved_text_normalize: true
+
+auto_position: false
+position: {left: 0.3, top: 1.17, width: 12.73, height: 6.15}
+trim_whitespace: true   # FF 2026-12-31, relayed: "ok go on all" (ink centered on the slide)
+add_label: false
+bottom_text_align: center
+bottom_text_size: 16
+
+base_dir: "F:/FF/LLS/nuc_cent_CellMask_CTL_B16_20260617/analysis/logs/kill_compare_allcells_j_20261023/tests/cent_nuc_dist_deck_20270101/panels"
+
+images:
+  - images:
+      - "F:/FF/LLS/nuc_cent_CellMask_CTL_B16_20260617/analysis/logs/kill_compare_allcells_j_20261023/tests/cent_nuc_dist_deck_20270101/no_WB2j_ROI5/panels/cent_nuc_dist_v.png"
+    positions:
+      - {left: 0.3, top: 1.5, width: 12.73, height: 5.0}
+    title: "Centrosome-nucleus distance"
+    subtitle: "CTL-B16-OVA conjugates: per-conjugate means over the frames when the centrosome was within 2 μm of its own closest approach to the target and, for killing conjugates, before the target began to round up"
+    bottom_text:
+    # Text after "permutation test" joined by no-break spaces (U+00A0) so the line wraps there into two even lines
+    # (FF: "make formattingclean"); approved_text_normalize reads them as spaces.
+      - "n = 10 non-killing and 9 killing conjugates, pooled across imaging days; two-sided exact permutation test of the difference in means, p = 0.59. One killing conjugate (WB2j_ROI5) is left out: its centrosome lies inside the nuclear mask."
+  # Slide 3: per-cell curves (FF: "3. accept. yes": regular-weight shared axis labels accepted, subtitle approved).
+  # Own box below the 3-line subtitle; ticks must stay >= 14 px at 1500 px slide width.
+  - images:
+      - "F:/FF/LLS/nuc_cent_CellMask_CTL_B16_20260617/analysis/logs/kill_compare_allcells_j_20261023/tests/cent_nuc_dist_deck_20270101/no_WB2j_ROI5/percell_curves_v3/percell_nucdist.png"
+    positions:
+      - {left: 0.3, top: 1.62, width: 12.73, height: 5.85}
+    title: "Centrosome-nucleus distance"
+    # Subtitle wraps in 3 even lines: the 2nd and 3rd line are each joined by no-break spaces (U+00A0).
+    subtitle: "Centrosome-nucleus distance per frame, one tile per conjugate, over each conjugate's analyzed window (killing conjugates to target death); 10 non-killing and 9 killing conjugates; WB2j_ROI5 left out (centrosome inside the nuclear mask)."
+  # Slide 4: centrosome inside the nuclear mask, WA1_ROI1 only (FF: "also 5 and make itclean"; later: forget
+  # WB2j_ROI5's stills; short subtitle, FF "1. ok"). HELD: leave this entry out of any published build until the
+  # director's go (the data owner is checking one point on the distance strip). Standard box, figure at about 1:1.
+  - path: "F:/FF/LLS/nuc_cent_CellMask_CTL_B16_20260617/analysis/logs/kill_compare_allcells_j_20261023/tests/cent_nuc_dist_deck_20270101/cent_inside_mask_slide_WA1_ROI1_v3.png"
+    title: "Centrosome-nucleus distance"
+    subtitle: "Killing CTL WA1_ROI1: centrosome inside the nuclear mask on 14 of 17 frames, down to -0.85 μm"

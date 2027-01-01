@@ -1,0 +1,13 @@
+# Approved slide text for config_centrosome_nucleus_distance_live_cells_20261231.yaml.
+# Lines go here only after FF's OK, each with its source. Every line of the deck is approved (2027-01-01).
+exact:
+- text: "anti-CD3, 0–12 min. Jurkat n = 21 (202203 + 04142022 pooled), CTL n = 17 (20220614)"
+  source: 'FF 2026-12-31, "Yes, approve", to "Approve the perturbation and live deck subtitles as listed?" (relayed by "Centrosome-nucleus distance assembly")'
+- text: "anti-CD3, 0 vs 12 min, paired. Jurkat n = 21, CTL n = 17"
+  source: 'FF 2026-12-31, "Yes, approve", to "Approve the perturbation and live deck subtitles as listed?" (relayed by "Centrosome-nucleus distance assembly")'
+- text: "Centrosome-nucleus distance: live cells"
+  source: 'FF, "go", to "NEEDED FROM FF: yes or changes to the three remaining deck text lines: ..." (relayed by "Centrosome-nucleus distance assembly" on 2027-01-01)'
+- text: "Centrosome-nucleus distance, live cells"
+  source: 'FF, "go", to "NEEDED FROM FF: yes or changes to the three remaining deck text lines: ..." (relayed by "Centrosome-nucleus distance assembly" on 2027-01-01)'
+title_prefixes: []
+title_labels: []

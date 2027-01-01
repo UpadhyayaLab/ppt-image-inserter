@@ -30,11 +30,13 @@ def flatten(lines: Iterable[Line], level: int = 0, sub_under: str = None, sub: S
 
 
 def add_bullets(slide, items: Sequence[Tuple[str, int]], left: float, top: float, width: float, height: float,
-                size: int = 24, color: RGBColor = RGBColor(0, 0, 0), sub_char: str = "–", main_bold: bool = False):
+                size: int = 24, color: RGBColor = RGBColor(0, 0, 0), sub_char: str = "–", main_bold: bool = False,
+                markup: bool = False):
     """Draw (text, level) items as one text box of real bullets (positions in inches). Returns the text box.
     sub_char: the mark of levels 1 and deeper; main_bold: level-0 lines bold. The defaults keep the earlier look;
     sub_char="•", main_bold=True give the build-decks form (FF 2026-11-23: "use subbullets not -"; "bold stuff in
-    main bllets -but not in subbelets")."""
+    main bllets -but not in subbelets"). markup=True: **text** inside a line is drawn bold (the ** are not drawn;
+    FF 2027-01-01: "use bold to make key things")."""
     tb = slide.shapes.add_textbox(Inches(left), Inches(top), Inches(width), Inches(height))
     tf = tb.text_frame
     tf.word_wrap = True
@@ -46,10 +48,16 @@ def add_bullets(slide, items: Sequence[Tuple[str, int]], left: float, top: float
         pPr.set("marL", str(Inches(0.4 + 0.5 * level)))
         pPr.set("indent", str(-Inches(0.4)))
         pPr.append(pPr.makeelement(qn("a:buChar"), {"char": "•" if level == 0 else sub_char}))
-        r = p.add_run()
-        r.text = t
-        r.font.size = Pt(size - 2 * level)
-        if main_bold and level == 0:
-            r.font.bold = True
-        r.font.color.rgb = color
+        parts = t.split("**") if markup else [t]
+        if len(parts) % 2 == 0:
+            raise ValueError(f"unpaired ** in bullet: {t!r}")
+        for k, seg in enumerate(parts):
+            if not seg:
+                continue
+            r = p.add_run()
+            r.text = seg
+            r.font.size = Pt(size - 2 * level)
+            if (main_bold and level == 0) or k % 2 == 1:
+                r.font.bold = True
+            r.font.color.rgb = color
     return tb

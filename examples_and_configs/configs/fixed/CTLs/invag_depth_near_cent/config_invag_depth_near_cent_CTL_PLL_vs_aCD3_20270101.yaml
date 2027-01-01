@@ -1,0 +1,42 @@
+# Invagination depth near centrosome (chull_max_D_by_cent), CTL fixed (PLL vs anti-CD3 and anti-CD3 timecourses).
+# Copy of fixed/CTLs/centrosome_nucleus_distance/config_centrosome_nucleus_distance_CTL_PLL_vs_aCD3_20261231.yaml
+# (same slides, order, boxes and subtitles); changed: figure paths, base_dir, output_path, titles, approved_text.
+# FF 2027-01-01, typed in "Centrosome-nucleus distance assembly", relayed: "start new implementers to assemble (n adifferent
+# folder, invag_depth_near_cent) results for these metrics in exactly the same format otherwise"; asked "Is invagination
+# depth near the centrosome the only metric you meant?": "Yes, only that".
+# Slide title "Invagination depth near centrosome" approved by FF 2027-01-01 ("7. yes", relayed); title-slide line
+# "Invagination depth near centrosome: CTL fixed" approved by FF 2027-01-01 ("3. ok", relayed). Y-label kept
+# canonical (FF 2027-01-01, "8 keep", relayed). The subtitles are the distance deck's
+# approved lines, copied with their sources. The CTL_fixed output subfolder is the assembly session's choice.
+# Build: C:/Users/Upadhyaya_Lab/miniforge3/python.exe examples_and_configs/batch_insert_images.py <this file>
+
+presentation: "K:/FF/PPT/PPT_autogeneration/Centrosome_nucleus_distance/Effects of Noco, Fixed Cells_MT_template.pptx"
+output_path: "K:/FF/PPT/PPT_autogeneration/invag_depth_near_cent/CTL_fixed/Invagination depth near centrosome, CTL fixed, 20270101.pptx"
+backups: false   # no backups folder (FF 2026-12-31: "change builder tool to allow none")
+
+template_slide: 1
+preserve_slides: [0, 1]
+remove_template_slide: true
+title_slide_text: "Invagination depth near centrosome: CTL fixed"
+title_size: 32
+approved_text: "approved_text_invag_depth_near_cent_CTL_20270101.yaml"
+
+auto_position: false
+position: {left: 0.3, top: 1.17, width: 12.73, height: 6.15}
+trim_whitespace: true   # FF 2026-12-31, relayed: "ok go on all" (ink centered on the slide)
+add_label: false
+
+base_dir: "Q:/FF/Nucleus_Data/CTL/Fixed/compiled_results/CTL_PLL_aCD3_cent_nuc_dist_allexp_20261231/tests/master_slide_pieces_invag_depth_near_cent/ctl_pll_acd3/grid_panels"
+
+images:
+  - path: "Q:/FF/Nucleus_Data/CTL/Fixed/compiled_results/CTL_PLL_aCD3_cent_nuc_dist_allexp_20261231/tests/master_slide_pieces_invag_depth_near_cent/ctl_pll_acd3/grid_panels/chull_max_D_by_cent_per_experiment_grid.png"
+    title: "Invagination depth near centrosome"
+    subtitle: "CTL 20230524 and 20230529, PLL vs anti-CD3, 5 min"
+  # CTL anti-CD3 timecourses: MTOC from the microtubule channel, not Centrin. Own box as in the distance deck
+  # (bottom stays 7.32 in), images + positions form, one image.
+  - images:
+      - "L:/FF/Nucleus_granules/CTL_fixed/compiled_results/CTL_aCD3_timecourse_cent_nuc_dist_20261231/tests/master_slide_pieces_invag_depth_near_cent/ctl_acd3_timecourse/grid_panels/chull_max_D_by_cent_per_experiment_grid.png"
+    positions:
+      - {left: 0.3, top: 1.27, width: 12.73, height: 6.05}
+    title: "Invagination depth near centrosome"
+    subtitle: "CTL 20260617 (3, 12 min) and 20260716 (3, 5, 12 min), anti-CD3 + ICAM1. MTOC from microtubule channel"

@@ -1,0 +1,14 @@
+# Approved slide text for config_invag_depth_near_cent_live_cells_20270101.yaml.
+# The two subtitle lines, copied 2027-01-01 with their sources unchanged from
+# ../centrosome_nucleus_distance/approved_text_centrosome_nucleus_distance_live_cells_20261231.yaml (FF: "exactly the same format otherwise"),
+# the title-slide line after FF's "3. ok", and the slide title after FF's "ok and ok" (2027-01-01).
+# Lines go here only after FF's OK, each with its source.
+exact:
+- text: 'Invagination depth near centrosome, live cells'
+  source: 'FF 2027-01-01, "ok and ok", to ''2. Live slide title: "Invagination depth near centrosome, live cells". Yes, or your wording?'' (relayed by "Centrosome-nucleus distance assembly")'
+- text: "anti-CD3, 0–12 min. Jurkat n = 21 (202203 + 04142022 pooled), CTL n = 17 (20220614)"
+  source: 'FF 2026-12-31, "Yes, approve", to "Approve the perturbation and live deck subtitles as listed?" (relayed by "Centrosome-nucleus distance assembly")'
+- text: "anti-CD3, 0 vs 12 min, paired. Jurkat n = 21, CTL n = 17"
+  source: 'FF 2026-12-31, "Yes, approve", to "Approve the perturbation and live deck subtitles as listed?" (relayed by "Centrosome-nucleus distance assembly")'
+- text: 'Invagination depth near centrosome: live cells'
+  source: 'FF 2027-01-01, "3. ok", to "Title-slide lines for the new decks: "Invagination depth near centrosome: Jurkat fixed", and the same with "CTL fixed", "live cells" and "perturbations". Yes, or your wording?" (relayed by "Centrosome-nucleus distance assembly")'

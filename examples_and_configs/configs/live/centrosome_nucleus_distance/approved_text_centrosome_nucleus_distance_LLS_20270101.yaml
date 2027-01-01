@@ -1,0 +1,21 @@
+# Approved slide text for config_centrosome_nucleus_distance_LLS_20270101.yaml.
+# Lines go here only after FF's OK, each with its source. Every line of the deck is approved (2027-01-01).
+# The slide title is copied with its source from
+# configs/fixed/Jurkats/centrosome_nucleus_distance/approved_text_centrosome_nucleus_distance_allexp_20261231.yaml.
+# Removed (replaced by FF 2027-01-01): the old subtitle ("CTL-B16-OVA, Figure 6 cells and frames, ...") and the old
+# under-figure line ("n = 10 non-killing and 10 killing conjugates, ... p = 0.33").
+exact:
+- text: Centrosome-nucleus distance
+  source: FF 2026-12-31, "2. ok" on the slide text and "leave out "signed" in titles", relayed by the assembly session
+- text: "Centrosome-nucleus distance: LLS CTL-B16-OVA conjugates"
+  source: 'FF 2027-01-01, "2. ok", to "2. Yes, or your wording: title "Centrosome-nucleus distance: LLS CTL-B16-OVA conjugates" (wraps at "CTL-B16-/OVA" on the title slide), subtitle "CTL-B16-OVA, Figure 6 cells and frames, 10 non-killing and 10 killing conjugates, 3 imaging days"" (relayed by "Centrosome-nucleus distance assembly")'
+- text: "CTL-B16-OVA conjugates: per-conjugate means over the frames when the centrosome was within 2 μm of its own closest approach to the target and, for killing conjugates, before the target began to round up"
+  source: 'FF 2027-01-01, "go and make formattingclean", to "NEEDED FROM FF: yes, or your wording, for the LLS slide subtitle and the line under the figure above." (relayed by "Centrosome-nucleus distance assembly"; wording from the Figure 6 caption, figure_creation/papers/centrosome_nuclear_invagination/coculture/coculture.txt lines 5 and 9)'
+- text: "n = 10 non-killing and 9 killing conjugates, pooled across imaging days; two-sided exact permutation test of the difference in means, p = 0.59. One killing conjugate (WB2j_ROI5) is left out: its centrosome lies inside the nuclear mask."
+  source: 'FF 2027-01-01, "yes", to "NEEDED FROM FF: ... 2. Yes, or your wording, for the under-figure line above." (relayed by "Centrosome-nucleus distance assembly")'
+- text: "Centrosome-nucleus distance per frame, one tile per conjugate, over each conjugate's analyzed window (killing conjugates to target death); 10 non-killing and 9 killing conjugates; WB2j_ROI5 left out (centrosome inside the nuclear mask)."
+  source: 'FF 2027-01-01, "3. accept. yes", to "3. LLS curves: accept regular-weight axis labels or bold; and yes or your wording for the curves subtitle." (relayed by "Centrosome-nucleus distance assembly")'
+- text: "Killing CTL WA1_ROI1: centrosome inside the nuclear mask on 14 of 17 frames, down to -0.85 μm"
+  source: 'FF 2027-01-01, "1. ok", to "1. Inside-the-mask subtitle: the long one, the short one above, or your wording." (relayed by "Centrosome-nucleus distance assembly"; short version chosen by that director)'
+title_prefixes: []
+title_labels: []

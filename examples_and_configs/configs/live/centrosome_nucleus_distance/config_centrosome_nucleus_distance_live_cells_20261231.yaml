@@ -1,0 +1,42 @@
+# Centrosome-nucleus distance (nuc_cent_closest_dist): live cells, Jurkat and CTL, anti-CD3, one deck.
+# FF via "Centrosome-nucleus distance assembly", 2026-12-31: "actually one ppt for live cells for both is fine";
+# "show the live-cell results as in figure 1 of centrosme-nucleus paper. how it evolves over time"; "yes pool";
+# "also note sample sizes for live cell data."; "for live decks pls also include violins at 0 and 12 min".
+# The two figure slides are copied from slides 4 and 5 of the CTL deck
+# (configs/fixed/CTLs/centrosome_nucleus_distance/config_centrosome_nucleus_distance_CTL_PLL_vs_aCD3_20261231.yaml).
+# Figures inserted as they are (uncropped, nothing re-rendered). Cells below -0.5 removed (0 live cells removed).
+# Superseded, not used: ...\tests\signed_cent_nuc_dist_redraw_20261231\.
+# Slide text not yet approved: the approved_text file is empty on purpose, so the build lists every slide line.
+# Build: C:/Users/Upadhyaya_Lab/miniforge3/python.exe examples_and_configs/batch_insert_images.py <this file>
+
+presentation: "K:/FF/PPT/PPT_autogeneration/Centrosome_nucleus_distance/Effects of Noco, Fixed Cells_MT_template.pptx"
+output_path: "K:/FF/PPT/PPT_autogeneration/Centrosome_nucleus_distance/live_cells/Centrosome-nucleus distance, live cells, 20261231.pptx"
+backups: false   # no backups folder (FF 2026-12-31: "change builder tool to allow none")
+
+template_slide: 1
+preserve_slides: [0, 1]
+remove_template_slide: true
+title_slide_text: "Centrosome-nucleus distance: live cells"
+title_size: 32
+approved_text: "approved_text_centrosome_nucleus_distance_live_cells_20261231.yaml"
+
+auto_position: false
+position: {left: 0.3, top: 1.17, width: 12.73, height: 6.15}
+trim_whitespace: true   # FF 2026-12-31, relayed: "ok go on all" (ink centered on the slide)
+add_label: false
+
+base_dir: "F:/FF/nucleus_live_cell/results_live_cells_Jurkats_CTLs_CD3_12min_for_paper_20260923/tests"
+
+images:
+  # Mean ± SE left, every cell right: two images on one slide, own positions on the one-picture template.
+  - images:
+      - "F:/FF/nucleus_live_cell/results_live_cells_Jurkats_CTLs_CD3_12min_for_paper_20260923/tests/cent_nuc_dist_redraw_min_ge_neg0p5_20261231/nuc_cent_closest_dist.png"
+      - "F:/FF/nucleus_live_cell/results_live_cells_Jurkats_CTLs_CD3_12min_for_paper_20260923/tests/cent_nuc_dist_redraw_min_ge_neg0p5_20261231/nuc_cent_closest_dist_all_cells.png"
+    positions:
+      - {left: 0.3, top: 1.17, width: 6.3, height: 6.15}
+      - {left: 6.73, top: 1.17, width: 6.3, height: 6.15}
+    title: "Centrosome-nucleus distance, live cells"
+    subtitle: "anti-CD3, 0–12 min. Jurkat n = 21 (202203 + 04142022 pooled), CTL n = 17 (20220614)"
+  - path: "F:/FF/nucleus_live_cell/results_live_cells_Jurkats_CTLs_CD3_12min_for_paper_20260923/tests/cent_nuc_dist_violins_min_ge_neg0p5_20261231/nuc_cent_closest_dist_0_vs_12min.png"
+    title: "Centrosome-nucleus distance, live cells"
+    subtitle: "anti-CD3, 0 vs 12 min, paired. Jurkat n = 21, CTL n = 17"

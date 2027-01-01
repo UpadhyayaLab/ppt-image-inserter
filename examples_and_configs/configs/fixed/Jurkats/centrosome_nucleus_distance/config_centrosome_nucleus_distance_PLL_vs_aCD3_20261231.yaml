@@ -1,0 +1,53 @@
+# Centrosome-nucleus distance (nuc_cent_closest_dist), Jurkat PLL vs anti-CD3: existing figures, inserted as they are
+# (FF via "Centrosome-nucleus distance assembly", 2026-12-31: "show me both floorated and signed(signedfirst)";
+# "3. show what exists now."). One figure per slide, one experiment (or one existing two-experiment grid) per slide.
+# Slide text shown to FF in chat by the ppt agent, not yet approved: approved_text_...yaml is empty on purpose, so the
+# build lists every slide line as unapproved.
+# Build: C:/Users/Upadhyaya_Lab/miniforge3/python.exe examples_and_configs/batch_insert_images.py <this file>
+
+# RETIRED first deck (FF retired it 2026-12-31). Folders moved 2026-12-31 (FF, relayed: "There should be a Centrosome_nucleus subdir and then stuff within them"):
+# folder was K:/FF/PPT/PPT_autogeneration/Centrosome_nucleus_distance_Jurkat_PLL_vs_aCD3, now
+# K:/FF/PPT/PPT_autogeneration/Centrosome_nucleus_distance/Jurkat_fixed/backups/first_version_20261231. Do not rebuild.
+presentation: "K:/FF/PPT/PPT_autogeneration/Centrosome_nucleus_distance/Effects of Noco, Fixed Cells_MT_template.pptx"
+output_path: "K:/FF/PPT/PPT_autogeneration/Centrosome_nucleus_distance/Jurkat_fixed/backups/first_version_20261231/Centrosome-nucleus distance, Jurkat PLL vs anti-CD3, 20261231.pptx"
+backup_dir: "K:/FF/PPT/PPT_autogeneration/Centrosome_nucleus_distance/Jurkat_fixed/backups/first_version_20261231/backups"
+
+template_slide: 1
+preserve_slides: [0, 1]
+remove_template_slide: true
+title_slide_text: "Centrosome-nucleus distance: Jurkat PLL vs anti-CD3"
+title_size: 32
+approved_text: "approved_text_centrosome_nucleus_distance_20261231.yaml"
+
+auto_position: false
+position: {left: 0.3, top: 1.17, width: 12.73, height: 6.15}
+trim_whitespace: false
+add_label: false
+
+base_dir: "L:/FF/Nucleus_centrosome"
+
+# Signed figures first, then the rest; chronological inside each group (FF via the assembly session, 2026-12-31:
+# "show them in chronological order", then "alsoshow all thesigned ones and then floored at th ened").
+# DZNep and Vimentin MG have no signed version; whether they are floored is unverified, so their titles say neither.
+# Timepoint in every subtitle (FF via the assembly session, 2026-12-31: "btw: we need timepoints stated in every slide
+# for every experiment"). Ciliobrevin 7 min is stated in its compilation config; Noco and DZNep 7 min rest on FF's words
+# "i think all 7 min" and are in no config. Vimentin MG already states 3 and 12 min.
+images:
+  - path: "L:/FF/Nucleus_centrosome/nocodazole_fixed/10292026_jurkats_noco_h3k27me3640LP45_p549LP45_egfpcentrin2488LP45_h405LP40_/results_two_noco_experiments_20261101/grid_panels/nuc_cent_closest_dist_unfloored_per_experiment_grid.png"
+    title: "Centrosome-nucleus distance, signed"
+    subtitle: "Noco MT 20261026 + Noco H3K27me3 20261029, 7 min"
+  - path: "L:/FF/Nucleus_centrosome/ciliobrevin_fixed/10292026_jurkats_ciliobrevin_h3k27me3640LP45_p549LP45_egfpcentrin2488LP45_h405LP40_/results_compilation_20261101/grid_panels/nuc_cent_closest_dist_unfloored_per_experiment_grid.png"
+    title: "Centrosome-nucleus distance, signed"
+    subtitle: "Ciliobrevin H3K27me3 20261029, 7 min"
+  - path: "K:/FF/Nucleus_Project/Nucleus deformations analysis/Nucleus - Fixed Cell Data/results_compilation/Jurkats_DZNep_CD3vsPLL_20220422_20260729/grid_panels/substrate_Ctrl/nuc_cent_closest_dist.png"
+    title: "Centrosome-nucleus distance"
+    subtitle: "DZNep 20220422, control arms, 7 min"
+  - path: "J:/FF/vim_data/20240318_MG_E6-1_Vimentin/results/compiled_PLL_aCD3_3_12min_for_paper_20260906/grid_panels/PLL_vs_aCD3_by_timepoint/nuc_cent_closest_dist.png"
+    title: "Centrosome-nucleus distance"
+    subtitle: "Vimentin MG 20240318, PLL and anti-CD3, 3 and 12 min"
+  - path: "L:/FF/Nucleus_centrosome/nocodazole_fixed/10292026_jurkats_noco_h3k27me3640LP45_p549LP45_egfpcentrin2488LP45_h405LP40_/results_two_noco_experiments_20261101/grid_panels/nuc_cent_closest_dist_per_experiment_grid.png"
+    title: "Centrosome-nucleus distance, floored"
+    subtitle: "Noco MT 20261026 + Noco H3K27me3 20261029, 7 min"
+  - path: "L:/FF/Nucleus_centrosome/ciliobrevin_fixed/10292026_jurkats_ciliobrevin_h3k27me3640LP45_p549LP45_egfpcentrin2488LP45_h405LP40_/results_compilation_20261101/grid_panels/nuc_cent_closest_dist_per_experiment_grid.png"
+    title: "Centrosome-nucleus distance, floored"
+    subtitle: "Ciliobrevin H3K27me3 20261029, 7 min"

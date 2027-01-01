@@ -1,0 +1,52 @@
+# Centrosome-nucleus distance (nuc_cent_closest_dist): substrate stiffness, Jurkat then CTL, one figure slide each.
+# Format of the Jurkat fixed distance deck (config_centrosome_nucleus_distance_PLL_vs_aCD3_allexp_20261231.yaml).
+# FF 2027-01-01, typed in "Centrosome-nucleus distance assembly", relayed: "for ctls we also have 1.5 kPa 12 kPa data.
+# for jurkats also 1.5 12 glass as in figure 1 of cent-nuc paper / pls have new implementer create fiftth ppt for
+# substrate stiffness". Figures inserted as they are (not re-rendered). Jurkat and CTL keep their own y-scales on purpose.
+# CTL: two slides, (a) no drug and (b) DMSO (FF 2027-01-01: "1 and 2 up to you / 3 leave out"; layout and wording chosen
+# by "Centrosome-nucleus distance assembly"). 20230523 left out ("3 leave out"). 20240109 is 12 kPa only, so its tile
+# has no bracket (intended). The earlier five-tile CTL PNG (CTL_Gels_stiffness_cent_nuc_dist_20270101/.../a_ctl_gels_all)
+# is superseded and must never be used.
+# Text: every slide line is approved and in the approved_text file (deck title "Yes", Jurkat subtitle "yes", CTL
+# subtitles "1 and 2 up to you").
+# Build: C:/Users/Upadhyaya_Lab/miniforge3/python.exe examples_and_configs/batch_insert_images.py <this file>
+
+presentation: "K:/FF/PPT/PPT_autogeneration/Centrosome_nucleus_distance/Effects of Noco, Fixed Cells_MT_template.pptx"
+output_path: "K:/FF/PPT/PPT_autogeneration/Centrosome_nucleus_distance/Substrate_stiffness/Centrosome-nucleus distance, substrate stiffness, 20270101.pptx"
+backups: false   # no backups folder (FF 2026-12-31: "change builder tool to allow none")
+
+template_slide: 1
+preserve_slides: [0, 1]
+remove_template_slide: true
+title_slide_text: "Centrosome-nucleus distance: substrate stiffness"
+title_size: 32
+approved_text: "approved_text_centrosome_nucleus_distance_substrate_stiffness_20270101.yaml"
+
+auto_position: false
+position: {left: 0.3, top: 1.17, width: 12.73, height: 6.15}
+trim_whitespace: true   # FF 2026-12-31, on "shift figures so the ink is centered on the slide (all decks)?": "ok go on all"
+add_label: false
+
+base_dir: "J:/FF/fixed_cell/results_across_experiments/Jurkats_Gels_20230116_cent_nuc_dist_20270101/tests/master_slide_pieces"
+
+images:
+  - path: "J:/FF/fixed_cell/results_across_experiments/Jurkats_Gels_20230116_cent_nuc_dist_20270101/tests/master_slide_pieces/a_gels_glass/grid_panels/nuc_cent_closest_dist_unfloored_per_experiment_grid.png"
+    title: "Centrosome-nucleus distance"
+    subtitle: "Jurkat, 20230116, 1.5 kPa and 12 kPa gels and glass, 10 min"
+  # CTL (a) no drug and (b) DMSO (paths from "Centrosome-nucleus distance assembly", 2027-01-01; redrawn with y -1 to
+  # 4.5 μm, md5 bff7d573... and a0d1867d...). The two CTL slides share one y-scale and are drawn at ONE common scale (same inches per trimmed source
+  # px) so text sizes match, as for the Ciliobrevin 7 / 12 min pair in config_centrosome_nucleus_distance_perturbations_20261231.yaml.
+  # Both PNGs trim to 1502 x 1143 px; the standard box's height binds: 6.15 / 1143 = 0.0053806 in per source px ->
+  # 8.0817 x 6.1500 in, centered on the 13.333 in slide (left 2.6258), top 1.17.
+  - images:
+      - "Q:/FF/Nucleus_Data/CTL/Fixed/compiled_results/CTL_Gels_stiffness_6exp_cent_nuc_dist_20270101/tests/master_slide_pieces/a_ctl_gels_nodrug/grid_panels/nuc_cent_closest_dist_unfloored_per_experiment_grid.png"
+    positions:
+      - {left: 2.6258, top: 1.17, width: 8.0817, height: 6.15}
+    title: "Centrosome-nucleus distance"
+    subtitle: "CTL, 20230504 (6 min), 20231221 (10 min), 1.5, 6 and 12 kPa gels; 20240109 (10 min), 12 kPa gel"
+  - images:
+      - "Q:/FF/Nucleus_Data/CTL/Fixed/compiled_results/CTL_Gels_stiffness_6exp_cent_nuc_dist_20270101/tests/master_slide_pieces/b_ctl_gels_dmso/grid_panels/nuc_cent_closest_dist_unfloored_per_experiment_grid.png"
+    positions:
+      - {left: 2.6258, top: 1.17, width: 8.0817, height: 6.15}
+    title: "Centrosome-nucleus distance"
+    subtitle: "CTL, 20240322, 20240419 and 20240530, DMSO, 1.5 and 12 kPa gels, 10 min"

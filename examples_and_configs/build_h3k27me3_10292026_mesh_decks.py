@@ -258,7 +258,8 @@ SETS["nup1214"] = {**SETS["h3k1214"], "views": ["hull", "npc", "deepest"], "pair
 # Decks 7-9, 5 μM nocodazole (montage session 2026-12-22, provisional; tiles planned: build nothing before each well's
 # end report): hull and deepest sheets, no dot, prog_fixed_cells; deck C's footers. Places as decks 5 and 6: hull after
 # the flattening montage, deepest before the MFI slide (every one of these decks has one). Cross-day: two-row headings,
-# a tile root per prefix, titles ", cross-day" (deck 7 B) or no date (deck 8). Deck 9: the 4-per-row one-well key.
+# a tile root per prefix, no date in titles (decks 8 and 10; deck 7 B's ", cross-day" set became deck 10 on 12/28).
+# Deck 9: the 4-per-row one-well key.
 M14, M19 = RAW / "markers1214_final_tiles_20261222", RAW / "markers1219_final_tiles_20261222"
 XD_COMPILES = "L:/FF/Nucleus_centrosome/crossday_compilations"
 PPT_XD = "K:/FF/PPT/PPT_autogeneration/Fixed Jurkats, Miscellaneous/Centrin2_crossday_20261222"
@@ -285,8 +286,8 @@ SETS["nfat_xd"] = marker_set({"nfat1219_none_7min": M19, "nfat1214_noco5um_7min"
                              [("GbB3_nfat_none_7min_", "CD3 untreated 7 min\vDec 19"),
                               ("GaB2_nfat_noco5um_7min_", "CD3 Noco 5μM 7 min\vDec 14")],
                              f"{XD_COMPILES}/results_crossday_NFAT_untreated_vs_noco5_7min_20261223",
-                             f"{D14_PARTS}/NFAT_noco5_7_and_12min/parts/Noco, Jurkats, NFAT, untreated vs Noco, 7 min, "
-                             "mesh slides, 20261214 and 20261219.pptx", "cross-day", "NFAT and DNA MFI, cross-day")
+                             f"{PPT_XD}/NFAT_untreated_vs_noco5_7min/parts/NFAT, untreated vs Noco, 7 min, mesh "
+                             "slides, 20261214 and 20261219.pptx", None, "NFAT and DNA MFI")   # deck 10 since 12/28
 # Deck 7 density sheets (FF 2026-12-23 "for nfat we need to visualize dist in perinuclear region too", "4. ok"):
 # inside and outside shells between hull and deepest, every view from the 12/23 shell tiles (Render assistance).
 N14S, N19S = RAW / "nfat1214_shell_tiles_20261223", RAW / "nfat1219_shell_tiles_20261223"

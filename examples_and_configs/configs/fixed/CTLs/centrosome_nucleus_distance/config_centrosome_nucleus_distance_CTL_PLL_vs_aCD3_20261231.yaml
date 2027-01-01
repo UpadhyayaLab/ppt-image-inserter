@@ -1,0 +1,53 @@
+# Centrosome-nucleus distance (nuc_cent_closest_dist): CTL fixed only (PLL vs anti-CD3 and anti-CD3 timecourses).
+# FF 2026-12-31: "how about one ppt for jurkats one for ctls - with both fixed and live", then "actually one ppt for
+# live cells for both is fine": the live slides left this deck.
+# Existing figures inserted as they are (uncropped, nothing re-rendered). Unfloored grids only, no "signed" in titles
+# (FF 2026-12-31, relayed: "1. yes but just leave out floored everywhere (there is no point in having it) and leave out
+# "signed" in titles"); the floored grids and the commented-out live entries were deleted (live: see
+# configs/live/centrosome_nucleus_distance/).
+# FF via "Centrosome-nucleus distance assembly", 2026-12-31: "live and fixed can share a deck"; "alsoshow all thesigned
+# ones and then floored at th ened"; "btw: we need timepoints stated in every slide for every experiment"; on live:
+# "signed to start is fine"; "also note sample sizes for live cell data." More CTL slides (anti-CD3 timecourses) later.
+# Slide text approved by FF 2026-12-31 ("2. ok"); every line is in the approved_text file. Before that the file was
+# empty on purpose. Not used: the non-per-experiment *_grid.png siblings, older live figures.
+# The live slide holds two images from the one-picture template: its own `positions` (two side-by-side boxes).
+# Build: C:/Users/Upadhyaya_Lab/miniforge3/python.exe examples_and_configs/batch_insert_images.py <this file>
+
+presentation: "K:/FF/PPT/PPT_autogeneration/Centrosome_nucleus_distance/Effects of Noco, Fixed Cells_MT_template.pptx"
+output_path: "K:/FF/PPT/PPT_autogeneration/Centrosome_nucleus_distance/CTL_fixed/Centrosome-nucleus distance, CTL fixed, 20261231.pptx"
+backups: false   # no backups folder (FF 2026-12-31: "change builder tool to allow none")
+
+template_slide: 1
+preserve_slides: [0, 1]
+remove_template_slide: true
+title_slide_text: "Centrosome-nucleus distance: CTL fixed"
+title_size: 32
+approved_text: "approved_text_centrosome_nucleus_distance_CTL_20261231.yaml"
+
+auto_position: false
+position: {left: 0.3, top: 1.17, width: 12.73, height: 6.15}
+trim_whitespace: true   # FF 2026-12-31, relayed: "ok go on all" (ink centered on the slide)
+add_label: false
+
+base_dir: "Q:/FF/Nucleus_Data/CTL/Fixed/compiled_results/CTL_PLL_aCD3_cent_nuc_dist_allexp_20261231/tests/master_slide_pieces/ctl_pll_acd3/grid_panels"
+
+# CTL fixed PLL vs anti-CD3: _ncdn05 versions (2026-12-31), no "Signed" y-label and cells below -0.5 removed (FF, on
+# the fixed signed grids: "3. yes"); the folder without "_ncdn05" is superseded.
+# figure-reviewer 2026-12-31 flagged [FONT] on the two grids (then slides 2 and 6): y-tick digits 13.3 px at 1500 px width (floor 14 px),
+# from the source PNGs. FF accepted it for this deck, no re-render (asked "Publish the CTL deck page as is, or wait for
+# a re-render of the two grids?", answered "Publish as is"; to the assembly session: "1-3 go and up to you").
+images:
+  - path: "Q:/FF/Nucleus_Data/CTL/Fixed/compiled_results/CTL_PLL_aCD3_cent_nuc_dist_allexp_20261231/tests/master_slide_pieces/ctl_pll_acd3/grid_panels/nuc_cent_closest_dist_unfloored_per_experiment_grid.png"
+    title: "Centrosome-nucleus distance"
+    subtitle: "CTL 20230524 and 20230529, PLL vs anti-CD3, 5 min"
+  # CTL anti-CD3 timecourses: MTOC from the microtubule channel, not Centrin (FF: "yes - but note that this in PPT").
+  # Per-experiment grid only; not the per-experiment single PNGs in that folder tree. v2 (2026-12-31): redrawn with no
+  # "Signed" in the y-label and cells below -0.5 removed (FF, on whether this applies to the fixed signed grids: "3. yes").
+  # Own box, 0.1 in lower (bottom stays 7.32 in): with the trim, the panel titles crowded the wrapped subtitle
+  # (reviewer 2026-12-31: 13.5 px gap, limit 20). Director's layout choice; images + positions form, one image.
+  - images:
+      - "L:/FF/Nucleus_granules/CTL_fixed/compiled_results/CTL_aCD3_timecourse_cent_nuc_dist_20261231/tests/master_slide_pieces/ctl_acd3_timecourse/grid_panels/nuc_cent_closest_dist_unfloored_per_experiment_grid.png"
+    positions:
+      - {left: 0.3, top: 1.27, width: 12.73, height: 6.05}
+    title: "Centrosome-nucleus distance"
+    subtitle: "CTL 20260617 (3, 12 min) and 20260716 (3, 5, 12 min), anti-CD3 + ICAM1. MTOC from microtubule channel"

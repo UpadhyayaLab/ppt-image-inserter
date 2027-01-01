@@ -1,0 +1,67 @@
+# Approved slide text for config_invag_depth_near_cent_perturbations_20270101.yaml.
+# 2027-01-01: the 15 subtitles copied with their sources unchanged from
+# ../centrosome_nucleus_distance/approved_text_centrosome_nucleus_distance_perturbations_20261231.yaml (Ciliobrevin line
+# left out with its slide). Slide title added after FF's "7. yes"; title-slide line added after FF's "3. ok".
+# Lines go here only after FF's OK, each with its source.
+exact:
+- text: 'Invagination depth near centrosome: perturbations'
+  source: 'FF 2027-01-01, "3. ok", to "Title-slide lines for the new decks: "Invagination depth near centrosome: Jurkat
+    fixed", and the same with "CTL fixed", "live cells" and "perturbations". Yes, or your wording?" (relayed by "Centrosome-nucleus
+    distance assembly")'
+- text: Invagination depth near centrosome
+  source: 'FF 2027-01-01, "7. yes", to "7. Slide title for the new decks: "Invagination depth near centrosome", yes or your
+    wording?" (relayed by "Centrosome-nucleus distance assembly")'
+- text: Nocodazole 1 μM, 20220429 and 20240123 MT wells, 7 min
+  source: FF 2026-12-31, "Yes, approve", to "Approve the perturbation and live deck subtitles as listed?" (relayed by "Centrosome-nucleus
+    distance assembly")
+- text: Nocodazole 1 μM, 20240123 Vim wells and 20240227, 7 min
+  source: FF 2026-12-31, "Yes, approve", to "Approve the perturbation and live deck subtitles as listed?" (relayed by "Centrosome-nucleus
+    distance assembly")
+- text: Nocodazole 5 and 10 μM, 20261026 and 20261029, 7 min
+  source: FF 2026-12-31, "Yes, approve", to "Approve the perturbation and live deck subtitles as listed?" (relayed by "Centrosome-nucleus
+    distance assembly")
+- text: Nocodazole 1 μM washout, 20240203, 7 min. Pre-washout, 4 and 15 min after washout
+  source: FF 2026-12-31, "Yes, approve", to "Approve the perturbation and live deck subtitles as listed?" (relayed by "Centrosome-nucleus
+    distance assembly")
+- text: LatA 100 and 250 nM, 202303, anti-CD3, 7 min
+  source: FF 2026-12-31, "Yes, approve", to "Approve the perturbation and live deck subtitles as listed?" (relayed by "Centrosome-nucleus
+    distance assembly")
+- text: LatA 100 and 250 nM, 20231107, anti-CD3, 7 min
+  source: FF 2026-12-31, "Yes, approve", to "Approve the perturbation and live deck subtitles as listed?" (relayed by "Centrosome-nucleus
+    distance assembly")
+- text: LatA 50 and 100 nM, 20240509, PLL and anti-CD3, 7 min
+  source: FF 2026-12-31, "Yes, approve", to "Approve the perturbation and live deck subtitles as listed?" (relayed by "Centrosome-nucleus
+    distance assembly")
+- text: LatA 50 nM, 20240614, PLL and anti-CD3, 7 min
+  source: FF 2026-12-31, "Yes, approve", to "Approve the perturbation and live deck subtitles as listed?" (relayed by "Centrosome-nucleus
+    distance assembly")
+- text: 'Ciliobrevin D, 20230604, 20260612, 20260613, 20261029 and 20261219, anti-CD3, 7 min. 20261219: MTOC from microtubule
+    channel'
+  source: FF 2026-12-31, "Yes, approve", to "Approve the perturbation and live deck subtitles as listed?" (relayed by "Centrosome-nucleus
+    distance assembly")
+- text: Ciliobrevin D, 20230604 and 20260613, anti-CD3, 12 min
+  source: 'FF 2027-01-01, "ok and ok", to ''1. 12 min Ciliobrevin subtitle: "Ciliobrevin D, 20230604 and 20260613, anti-CD3, 12 min". Yes, or
+    your wording?'' (relayed by "Centrosome-nucleus distance assembly")'
+- text: DZNep, 20220308 and 20220422, PLL and anti-CD3, 7 min
+  source: FF 2026-12-31, "Yes, approve", to "Approve the perturbation and live deck subtitles as listed?" (relayed by "Centrosome-nucleus
+    distance assembly")
+- text: DZNep, 20220331, 1 kPa and 12 kPa gels, 7 min
+  source: FF 2026-12-31, "Yes, approve", to "Approve the perturbation and live deck subtitles as listed?" (relayed by "Centrosome-nucleus
+    distance assembly")
+- text: DZNep, 20260203, 4 and 8 min. MTOC from microtubule channel
+  source: FF 2026-12-31, "Yes, approve", to "Approve the perturbation and live deck subtitles as listed?" (relayed by "Centrosome-nucleus
+    distance assembly")
+- text: DZNep, 20260204 (15 min) and 20260203 (30 min). MTOC from microtubule channel
+  source: FF 2026-12-31, "Yes, approve", to "Approve the perturbation and live deck subtitles as listed?" (relayed by "Centrosome-nucleus
+    distance assembly")
+- text: DZNep, 20260203, 60 min. MTOC from microtubule channel
+  source: FF 2026-12-31, "Yes, approve", to "Approve the perturbation and live deck subtitles as listed?" (relayed by "Centrosome-nucleus
+    distance assembly")
+- text: Blebbistatin 50 μM, 20240123, anti-CD3, 7 min
+  source: FF 2026-12-31, "Yes, approve", to "Approve the perturbation and live deck subtitles as listed?" (relayed by "Centrosome-nucleus
+    distance assembly")
+- text: SUN1 knockdown, 20220531, anti-CD3, 7 min
+  source: FF 2026-12-31, "Yes, approve", to "Approve the perturbation and live deck subtitles as listed?" (relayed by "Centrosome-nucleus
+    distance assembly")
+title_prefixes: []
+title_labels: []

@@ -1,0 +1,6 @@
+# Approved slide text for config_centrosome_nucleus_distance_LatA_20261231.yaml.
+# Empty on purpose (2026-12-31): the ppt agent said to leave it empty, so the build lists every line as unapproved.
+# Lines go here only after FF's OK, each with its source.
+exact: []
+title_prefixes: []
+title_labels: []

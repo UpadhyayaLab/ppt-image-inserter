@@ -1,0 +1,13 @@
+# Approved slide text for config_centrosome_nucleus_distance_substrate_stiffness_20270101.yaml.
+# Lines go here only after FF's OK, each with its source.
+exact:
+- text: 'Centrosome-nucleus distance: substrate stiffness'
+  source: 'FF 2027-01-01, "Yes", to ''Gel deck title: "Centrosome-nucleus distance: substrate stiffness"?'' (relayed by "Centrosome-nucleus distance assembly")'
+- text: 'Jurkat, 20230116, 1.5 kPa and 12 kPa gels and glass, 10 min'
+  source: 'FF 2027-01-01, "yes", to ''subtitle for the Jurkat stiffness slide: "Jurkat, 20230116, 1.5 kPa and 12 kPa gels and glass, 10 min". Yes, or your wording?'' (relayed by "Centrosome-nucleus distance assembly")'
+- text: Centrosome-nucleus distance
+  source: FF 2026-12-31, "2. ok" on the slide text and "leave out "signed" in titles", relayed by the assembly session
+- text: 'CTL, 20230504 (6 min), 20231221 (10 min), 1.5, 6 and 12 kPa gels; 20240109 (10 min), 12 kPa gel'
+  source: 'FF 2027-01-01, "1 and 2 up to you / 3 leave out", to "1. Two slides as above, or all six experiments on one slide? 2. Subtitles (a) and (b): yes, or your wording? 3. 20230523: leave out, or will you run analyze_fixed_cells on it?" (relayed by "Centrosome-nucleus distance assembly"; wording chosen by that director)'
+- text: 'CTL, 20240322, 20240419 and 20240530, DMSO, 1.5 and 12 kPa gels, 10 min'
+  source: 'FF 2027-01-01, "1 and 2 up to you / 3 leave out", to "1. Two slides as above, or all six experiments on one slide? 2. Subtitles (a) and (b): yes, or your wording? 3. 20230523: leave out, or will you run analyze_fixed_cells on it?" (relayed by "Centrosome-nucleus distance assembly"; wording chosen by that director)'

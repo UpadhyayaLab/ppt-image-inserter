@@ -1,0 +1,34 @@
+# RETIRED 2026-12-31 (FF: "retire per-drug decks."). Do not rebuild. Deck moved to K:/FF/PPT/PPT_autogeneration/Centrosome_nucleus_distance/Perturbations/backups/retired_per_drug_20261231/Blebbistatin/Centrosome-nucleus distance, Blebbistatin, 20261231.pptx.
+# Centrosome-nucleus distance (nuc_cent_closest_dist), Jurkat Blebbistatin: the unfloored per-experiment grid,
+# inserted as it is (uncropped, nothing re-rendered), one slide.
+# Figures and slide text, word for word, from the ppt agent "Centrosome-nucleus distance assembly PPT", 2026-12-31.
+# FF's scope ruling via the assembly session: "drugs and KD only", one deck per perturbation.
+# The approved_text file is empty on purpose, so the build lists every slide line as unapproved.
+# Build: C:/Users/Upadhyaya_Lab/miniforge3/python.exe examples_and_configs/batch_insert_images.py <this file>
+
+presentation: "K:/FF/PPT/PPT_autogeneration/Centrosome_nucleus_distance/Effects of Noco, Fixed Cells_MT_template.pptx"
+# Moved 2026-12-31 from .../Centrosome_nucleus_distance_Blebbistatin (FF via the assembly session: "There should be a
+# Centrosome_nucleus subdir and then stuff within them"). Slide PNG export: .../Centrosome_nucleus/Blebbistatin/deck_png_20261231
+output_path: "K:/FF/PPT/PPT_autogeneration/Centrosome_nucleus_distance/Perturbations/backups/retired_per_drug_20261231/Blebbistatin/Centrosome-nucleus distance, Blebbistatin, 20261231.pptx"
+backup_dir: "K:/FF/PPT/PPT_autogeneration/Centrosome_nucleus_distance/Perturbations/backups/retired_per_drug_20261231/Blebbistatin/backups"
+
+template_slide: 1
+preserve_slides: [0, 1]
+remove_template_slide: true
+title_slide_text: "Centrosome-nucleus distance: Blebbistatin"
+title_size: 32
+approved_text: "approved_text_centrosome_nucleus_distance_Blebbistatin_20261231.yaml"
+
+auto_position: false
+position: {left: 0.3, top: 1.17, width: 12.73, height: 6.15}
+trim_whitespace: false
+add_label: false
+
+base_dir: "Q:/FF/Nucleus_Data/3D_Nucleus/Fixed/Blebbistatin/20240123_Fixed_E6-1_blebbistatin_Vimentin/results_compilation/Jurkats_Blebb_cent_nuc_dist_titled_20261231/grid_panels"
+
+# Unfloored grid only. FF via the assembly session, 2026-12-31: "1. yes but just leave out floored everywhere (there
+# is no point in having it) and leave out "signed" in titles".
+images:
+  - path: "Q:/FF/Nucleus_Data/3D_Nucleus/Fixed/Blebbistatin/20240123_Fixed_E6-1_blebbistatin_Vimentin/results_compilation/Jurkats_Blebb_cent_nuc_dist_titled_20261231/grid_panels/nuc_cent_closest_dist_unfloored_per_experiment_grid.png"
+    title: "Centrosome-nucleus distance"
+    subtitle: "Blebbistatin 50 μM, 20240123, anti-CD3, 7 min"

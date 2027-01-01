@@ -64,7 +64,7 @@ pip install -r requirements.txt
 - **Incremental rebuilds of movie decks** - Change a few slides of a big movie deck without rebuilding it: see "Fast rebuilds of movie decks" below.
 - **Stage times** - Builders that use `ppt_image_inserter.stage_timer.StageTimer` print one `STAGE` line per stage and a `STAGE TIMES` table, and flag a stage far over its expected time.
 - **Metadata tracking** - Displays image filenames on slides and stores paths in alt text
-- **Automatic backups** - Creates timestamped backups before modifications
+- **Automatic backups** - Creates timestamped backups before modifications. `backups: false` in the config turns them off for that deck: `batch_insert_images.py` then makes no backup and creates no `backups` folder (default `true`).
 - **Image pre-validation** - Checks all images exist before making any changes
 
 ## Fast rebuilds of movie decks

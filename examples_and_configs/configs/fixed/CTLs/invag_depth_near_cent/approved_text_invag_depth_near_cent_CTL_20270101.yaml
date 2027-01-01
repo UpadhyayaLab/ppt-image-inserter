@@ -1,0 +1,16 @@
+# Approved slide text for config_invag_depth_near_cent_CTL_PLL_vs_aCD3_20270101.yaml.
+# The two subtitle lines, copied 2027-01-01 with their sources unchanged from
+# ../centrosome_nucleus_distance/approved_text_centrosome_nucleus_distance_CTL_20261231.yaml (FF: "exactly the same format otherwise").
+# Slide title added 2027-01-01 after FF's "7. yes"; title-slide line added 2027-01-01 after FF's "3. ok".
+# Lines go here only after FF's OK, each with its source.
+exact:
+- text: 'Invagination depth near centrosome: CTL fixed'
+  source: 'FF 2027-01-01, "3. ok", to "Title-slide lines for the new decks: "Invagination depth near centrosome: Jurkat fixed", and the same with "CTL fixed", "live cells" and "perturbations". Yes, or your wording?" (relayed by "Centrosome-nucleus distance assembly")'
+- text: Invagination depth near centrosome
+  source: 'FF 2027-01-01, "7. yes", to "7. Slide title for the new decks: "Invagination depth near centrosome", yes or your wording?" (relayed by "Centrosome-nucleus distance assembly")'
+- text: CTL 20230524 and 20230529, PLL vs anti-CD3, 5 min
+  source: 'FF 2026-12-31, "2. ok", to the question: "Slide text: titles read "Centrosome-nucleus distance, signed" or "…, floored", with a subtitle naming experiments and time points. OK as built, or change?",
+    relayed by the assembly session'
+- text: CTL 20260617 (3, 12 min) and 20260716 (3, 5, 12 min), anti-CD3 + ICAM1. MTOC from microtubule channel
+  source: 'FF 2026-12-31, "2. ok", to the question: "Slide text: titles read "Centrosome-nucleus distance, signed" or "…, floored", with a subtitle naming experiments and time points. OK as built, or change?",
+    relayed by the assembly session'

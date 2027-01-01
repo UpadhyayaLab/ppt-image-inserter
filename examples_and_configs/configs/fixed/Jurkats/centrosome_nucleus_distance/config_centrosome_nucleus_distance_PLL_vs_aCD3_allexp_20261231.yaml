@@ -1,0 +1,49 @@
+# Centrosome-nucleus distance (nuc_cent_closest_dist), Jurkat PLL vs anti-CD3, all experiments (the Jurkat fixed deck): three
+# master-slide figures, inserted as they are (uncropped, nothing re-rendered), one per slide.
+# FF via "Centrosome-nucleus distance assembly", 2026-12-31: "yes, master slides at the front"; "org is looking
+# reasonable but fix this and put timecourse first"; "1. masters enough"; "alsoshow all thesigned ones and then floored
+# at th ened"; "btw: we need timepoints stated in every slide for every experiment".
+# Slide text approved by FF 2026-12-31 ("2. ok"); every line is in the approved_text file. Before that the file was
+# empty on purpose. Two Vimentin MG notes (** vs *** at 20241212 12 min; slides a and b show
+# the same cells twice) wait for FF's wording and are left off on purpose.
+# figure-reviewer 2026-12-31 flagged [FONT]: tick labels 13.3 px at 1500 px width (floor 14 px), from the source PNGs.
+# FF accepted it for this deck, no re-render (asked "publish as is ... or re-render ...?", answered "1.publish").
+# Build: C:/Users/Upadhyaya_Lab/miniforge3/python.exe examples_and_configs/batch_insert_images.py <this file>
+
+# Folders moved 2026-12-31 (FF, relayed: "There should be a Centrosome_nucleus subdir and then stuff within them"):
+# deck folder was K:/FF/PPT/PPT_autogeneration/Centrosome_nucleus_distance_Jurkat_PLL_vs_aCD3_all_experiments, now
+# K:/FF/PPT/PPT_autogeneration/Centrosome_nucleus_distance/Jurkat_fixed. Slide PNG export: <that folder>/deck_png_fixed_20261231.
+presentation: "K:/FF/PPT/PPT_autogeneration/Centrosome_nucleus_distance/Effects of Noco, Fixed Cells_MT_template.pptx"
+output_path: "K:/FF/PPT/PPT_autogeneration/Centrosome_nucleus_distance/Jurkat_fixed/Centrosome-nucleus distance, Jurkat fixed, 20261231.pptx"
+backups: false   # no backups folder (FF 2026-12-31: "change builder tool to allow none")
+
+template_slide: 1
+preserve_slides: [0, 1]
+remove_template_slide: true
+title_slide_text: "Centrosome-nucleus distance: Jurkat fixed"
+title_size: 32
+approved_text: "approved_text_centrosome_nucleus_distance_allexp_20261231.yaml"
+
+auto_position: false
+position: {left: 0.3, top: 1.17, width: 12.73, height: 6.15}
+trim_whitespace: true   # FF 2026-12-31, on "shift figures so the ink is centered on the slide (all decks)?": "ok go on all"
+add_label: false
+
+# Folder renamed 2026-12-31 (was ..._cut05_20261231\tests\master_slide_pieces_v2); "n.s." redrawn smaller (FF go). cut05 (2026-12-31):
+# redrawn with no "Signed" in the y-label and cells below -0.5 removed (FF: "remove "Signed" from name in ylabel. also
+# just remove all cells for which the value goes below -0.5"; on the fixed signed grids: "3. yes").
+base_dir: "J:/FF/fixed_cell/results_across_experiments/Jurkats_PLL_aCD3_cent_nuc_dist_allexp_20261231/tests/master_slide_pieces"
+
+# Unfloored grids only, timecourses first. FF 2026-12-31 (relayed by the assembly session): "1. yes but just leave out
+# floored everywhere (there is no point in having it) and leave out "signed" in titles". The three floored entries were
+# deleted.
+images:
+  - path: "J:/FF/fixed_cell/results_across_experiments/Jurkats_PLL_aCD3_cent_nuc_dist_allexp_20261231/tests/master_slide_pieces/a_vim_timecourses/grid_panels/nuc_cent_closest_dist_unfloored_per_experiment_grid.png"
+    title: "Centrosome-nucleus distance"
+    subtitle: "Vimentin MG timecourses: 3, 7 and 12 min"
+  - path: "J:/FF/fixed_cell/results_across_experiments/Jurkats_PLL_aCD3_cent_nuc_dist_allexp_20261231/tests/master_slide_pieces/b_vim_pairs/grid_panels/nuc_cent_closest_dist_unfloored_per_experiment_grid.png"
+    title: "Centrosome-nucleus distance"
+    subtitle: "Vimentin MG pairs: 3 and 12 min"
+  - path: "J:/FF/fixed_cell/results_across_experiments/Jurkats_PLL_aCD3_cent_nuc_dist_allexp_20261231/tests/master_slide_pieces/c_single_pairs/grid_panels/nuc_cent_closest_dist_unfloored_per_experiment_grid.png"
+    title: "Centrosome-nucleus distance"
+    subtitle: "Single PLL vs anti-CD3 pairs: 7 min"

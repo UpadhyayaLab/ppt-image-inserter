@@ -429,6 +429,12 @@ def main(config_path):
         ppt_dir = os.path.dirname(os.path.abspath(ppt_file))
         backup_dir = os.path.join(ppt_dir, 'backups')
 
+    # backups: false (opt-in; FF 2026-12-31: "change builder tool to allow none") skips every
+    # backup this script makes, so no backups folder is created. Default true: unchanged.
+    make_backups = bool(config.get('backups', True))
+    if not make_backups:
+        print("Backups off (backups: false): no backup is made and no backups folder is created")
+
     # Handle output_path if specified (template preservation mode)
     output_path = config.get('output_path', None)
     if output_path:
@@ -525,7 +531,9 @@ def main(config_path):
     # copy of the template. Only now, after validation: run earlier, a failed validation
     # had already overwritten the output while reporting "No slides were modified".
     if output_path:
-        if os.path.exists(output_path):
+        if os.path.exists(output_path) and not make_backups:
+            print(f"[WARNING] Output file exists and will be overwritten (no backup: backups: false)")
+        elif os.path.exists(output_path):
             print(f"[WARNING] Output file exists and will be overwritten")
             print(f"Creating backup of existing output file in {backup_dir}...")
             try:
@@ -571,7 +579,7 @@ def main(config_path):
     # backed up above, so backing up here would only overwrite that backup. Called even with
     # nothing to delete: it also drops the template's orphan slide parts.
     delete_slides(ppt_file, slides_to_delete, backup_base=backup_dir,
-                  backup=not output_path)
+                  backup=make_backups and not output_path)
 
     # Step 2: Create new slides from images
     remaining_images = images

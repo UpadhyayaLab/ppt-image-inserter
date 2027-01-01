@@ -45,10 +45,12 @@ def title_of(slide) -> str:
     return ""
 
 
-def copy_slide(src, prs) -> None:
-    """Append a black copy of src: pictures through the package, other shapes as they are."""
+def copy_slide(src, prs, black: bool = True) -> None:
+    """Append a black copy of src: pictures through the package, other shapes as they are. black=False keeps the
+    master's white background, for a results slide made by plot_slide (--insert-results, 2026-12-29)."""
     dst = prs.slides.add_slide(prs.slide_layouts[6])
-    m.set_slide_background(dst, m.BLACK)
+    if black:
+        m.set_slide_background(dst, m.BLACK)
     for shape in src.shapes:
         if shape.shape_type == MSO_SHAPE_TYPE.PICTURE:
             pic = dst.shapes.add_picture(io.BytesIO(shape.image.blob), shape.left, shape.top,

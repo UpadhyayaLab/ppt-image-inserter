@@ -1,0 +1,102 @@
+# Centrosome-nucleus distance (nuc_cent_closest_dist), fixed Jurkat, all perturbations in one deck: signed (unfloored)
+# per-experiment grids only, inserted as they are (white margin trimmed, nothing re-rendered), one per slide.
+# FF via "Centrosome-nucleus distance assembly", 2026-12-31: "i only need one perturbation deck"; "1. yes but just leave out
+# floored everywhere (there is no point in having it) and leave out "signed" in titles"; "we need timepoints stated in
+# every slide for every experiment"; "do not include 20261214 after all"; siHMGA1 and the double knockdown left out
+# ("5. leave out for now").
+# Paths and slide text sent word for word by the ppt agent [b11f52]. The approved_text file holds the lines FF approved
+# (2026-12-31 and 2027-01-01), each with its source; the build lists any slide line not in it.
+# DZNep: both panel titles read "7min" (checked 2026-12-31), so its subtitle keeps ", 7 min".
+# Build: C:/Users/Upadhyaya_Lab/miniforge3/python.exe examples_and_configs/batch_insert_images.py <this file>
+# Slide PNG export: K:/FF/PPT/PPT_autogeneration/Centrosome_nucleus_distance/Perturbations/deck_png_20261231 (examples_and_configs/export_deck_slides.py).
+
+presentation: "K:/FF/PPT/PPT_autogeneration/Centrosome_nucleus_distance/Effects of Noco, Fixed Cells_MT_template.pptx"
+output_path: "K:/FF/PPT/PPT_autogeneration/Centrosome_nucleus_distance/Perturbations/Centrosome-nucleus distance, perturbations, 20261231.pptx"
+backups: false   # no backups folder (FF 2026-12-31: "hange builder tool to sllow none")
+
+template_slide: 1
+preserve_slides: [0, 1]
+remove_template_slide: true
+title_slide_text: "Centrosome-nucleus distance: perturbations"
+title_size: 32
+approved_text: "approved_text_centrosome_nucleus_distance_perturbations_20261231.yaml"
+
+auto_position: false
+position: {left: 0.3, top: 1.17, width: 12.73, height: 6.15}
+trim_whitespace: true   # crop white margins so the ink is centered (FF 2026-12-31: "ok go on all", via the director)
+add_label: false
+
+base_dir: "J:/FF/fixed_cell/results_across_experiments"
+
+images:
+  # Nocodazole: redrawn on one shared y-scale and regrouped by date (ppt agent [b11f52], 2026-12-31; FF: "shared
+  # scale"); the old a_noco_1uM_PLL_aCD3, b_noco_1uM_20240123 and c_noco_5_10uM pieces are no longer used.
+  - path: "J:/FF/fixed_cell/results_across_experiments/Jurkats_Noco_aCD3_cent_nuc_dist_allexp_20261231/tests/master_slide_pieces/a_20220429_20240123MT/grid_panels/nuc_cent_closest_dist_unfloored_per_experiment_grid.png"
+    title: "Centrosome-nucleus distance"
+    subtitle: "Nocodazole 1 μM, 20220429 and 20240123 MT wells, 7 min"
+  - path: "J:/FF/fixed_cell/results_across_experiments/Jurkats_Noco_aCD3_cent_nuc_dist_allexp_20261231/tests/master_slide_pieces/b_20240123Vim_20240227/grid_panels/nuc_cent_closest_dist_unfloored_per_experiment_grid.png"
+    title: "Centrosome-nucleus distance"
+    subtitle: "Nocodazole 1 μM, 20240123 Vim wells and 20240227, 7 min"
+  - path: "J:/FF/fixed_cell/results_across_experiments/Jurkats_Noco_aCD3_cent_nuc_dist_allexp_20261231/tests/master_slide_pieces/c_20261026_20261029/grid_panels/nuc_cent_closest_dist_unfloored_per_experiment_grid.png"
+    title: "Centrosome-nucleus distance"
+    subtitle: "Nocodazole 5 and 10 μM, 20261026 and 20261029, 7 min"
+  # Nocodazole washout (ppt agent [b11f52], 2026-12-31; FF: "2. yes" to adding it as it passes review)
+  - path: "J:/FF/fixed_cell/results_across_experiments/Jurkats_NocoWashout_20240203_cent_nuc_dist_20261231/grid_panels/nuc_cent_closest_dist_unfloored_per_experiment_grid.png"
+    title: "Centrosome-nucleus distance"
+    subtitle: "Nocodazole 1 μM washout, 20240203, 7 min. Pre-washout, 4 and 15 min after washout"
+  # LatA
+  - path: "J:/FF/fixed_cell/results_across_experiments/Jurkats_LatA_CD3_cent_nuc_dist_allexp_20261231/tests/master_slide_pieces/a1_202303_aCD3/grid_panels/nuc_cent_closest_dist_unfloored_per_experiment_grid.png"
+    title: "Centrosome-nucleus distance"
+    subtitle: "LatA 100 and 250 nM, 202303, anti-CD3, 7 min"
+  - path: "J:/FF/fixed_cell/results_across_experiments/Jurkats_LatA_CD3_cent_nuc_dist_allexp_20261231/tests/master_slide_pieces/a2_20231107_aCD3/grid_panels/nuc_cent_closest_dist_unfloored_per_experiment_grid.png"
+    title: "Centrosome-nucleus distance"
+    subtitle: "LatA 100 and 250 nM, 20231107, anti-CD3, 7 min"
+  - path: "J:/FF/fixed_cell/results_across_experiments/Jurkats_LatA_CD3_cent_nuc_dist_allexp_20261231/tests/master_slide_pieces/b_20240509_PLL_aCD3/grid_panels/nuc_cent_closest_dist_unfloored_per_experiment_grid.png"
+    title: "Centrosome-nucleus distance"
+    subtitle: "LatA 50 and 100 nM, 20240509, PLL and anti-CD3, 7 min"
+  - path: "J:/FF/fixed_cell/results_across_experiments/Jurkats_LatA_CD3_cent_nuc_dist_allexp_20261231/tests/master_slide_pieces/c_20240614_PLL_aCD3/grid_panels/nuc_cent_closest_dist_unfloored_per_experiment_grid.png"
+    title: "Centrosome-nucleus distance"
+    subtitle: "LatA 50 nM, 20240614, PLL and anti-CD3, 7 min"
+  # Ciliobrevin D: all five experiments on one slide (FF 2026-12-31: "your org for cilio makes no sense. put everything
+  # on one slide"); the a_jun2023_jun12_2026, b_jun13_oct29_2026 and c_dec19_2026_mtoc_from_mt pieces are no longer used.
+  # 2027-01-01: split into 7 min and 12 min slides (FF: "also show 12 min data also indicate (treatment did not work) for
+  # Jun12-13", "or rather (no clear effects of treatment)"; layout "1. C"); the all_five_chronological piece is no longer used.
+  - path: "J:/FF/fixed_cell/results_across_experiments/Jurkats_Cilio_cent_nuc_dist_allexp_7and12min_20270101/tests/master_slide_pieces/cilio_7min/grid_panels/nuc_cent_closest_dist_unfloored_per_experiment_grid.png"
+    title: "Centrosome-nucleus distance"
+    subtitle: "Ciliobrevin D, 20230604, 20260612, 20260613, 20261029 and 20261219, anti-CD3, 7 min. 20261219: MTOC from microtubule channel"
+  # 12 min: own box, drawn at the 7 min slide's scale so text sizes match (0.0051497 in per source px after trimming:
+  # 7 min trimmed 2472x1149 px fills 12.73 in wide; 12 min trimmed 1067x1149 px -> 5.4947 x 5.9170 in), centered on the
+  # 13.333 in slide and vertically in the standard box (top 1.17, height 6.15).
+  - images:
+      - "J:/FF/fixed_cell/results_across_experiments/Jurkats_Cilio_cent_nuc_dist_allexp_7and12min_20270101/tests/master_slide_pieces/cilio_12min/grid_panels/nuc_cent_closest_dist_unfloored_per_experiment_grid.png"
+    positions:
+      - {left: 3.9193, top: 1.2865, width: 5.4947, height: 5.9170}
+    title: "Centrosome-nucleus distance"
+    subtitle: "Ciliobrevin D, 20230604 and 20260613, anti-CD3, 12 min"
+  # DZNep
+  - path: "J:/FF/fixed_cell/results_across_experiments/Jurkats_DZNep_CD3_cent_nuc_dist_allexp_20261231/grid_panels/nuc_cent_closest_dist_unfloored_per_experiment_grid.png"
+    title: "Centrosome-nucleus distance"
+    subtitle: "DZNep, 20220308 and 20220422, PLL and anti-CD3, 7 min"
+  # DZNep gels and time course, in experiment-date order (ppt agent [b11f52], 2026-12-31; FF: "2. yes" to adding them
+  # as they pass review; "show them in chronological order")
+  - path: "J:/FF/fixed_cell/results_across_experiments/Jurkats_DZNep_gels_cent_nuc_dist_20261231/grid_panels/nuc_cent_closest_dist_unfloored_per_experiment_grid.png"
+    title: "Centrosome-nucleus distance"
+    subtitle: "DZNep, 20220331, 1 kPa and 12 kPa gels, 7 min"
+  - path: "J:/FF/fixed_cell/results_across_experiments/Jurkats_DZNep_bTub_timecourse_cent_nuc_dist_20261231/tests/master_slide_pieces/a_4_8min/grid_panels/nuc_cent_closest_dist_unfloored_per_experiment_grid.png"
+    title: "Centrosome-nucleus distance"
+    subtitle: "DZNep, 20260203, 4 and 8 min. MTOC from microtubule channel"
+  - path: "J:/FF/fixed_cell/results_across_experiments/Jurkats_DZNep_bTub_timecourse_cent_nuc_dist_20261231/tests/master_slide_pieces/b_15_30min/grid_panels/nuc_cent_closest_dist_unfloored_per_experiment_grid.png"
+    title: "Centrosome-nucleus distance"
+    subtitle: "DZNep, 20260204 (15 min) and 20260203 (30 min). MTOC from microtubule channel"
+  - path: "J:/FF/fixed_cell/results_across_experiments/Jurkats_DZNep_bTub_timecourse_cent_nuc_dist_20261231/tests/master_slide_pieces/c_60min/grid_panels/nuc_cent_closest_dist_unfloored_per_experiment_grid.png"
+    title: "Centrosome-nucleus distance"
+    subtitle: "DZNep, 20260203, 60 min. MTOC from microtubule channel"
+  # Blebbistatin
+  - path: "Q:/FF/Nucleus_Data/3D_Nucleus/Fixed/Blebbistatin/20240123_Fixed_E6-1_blebbistatin_Vimentin/results_compilation/Jurkats_Blebb_cent_nuc_dist_20261231/grid_panels/nuc_cent_closest_dist_unfloored_per_experiment_grid.png"
+    title: "Centrosome-nucleus distance"
+    subtitle: "Blebbistatin 50 μM, 20240123, anti-CD3, 7 min"
+  # SUN1 knockdown: redrawn (ppt agent [b11f52], 2026-12-31); the old ...\Jurkats_SUN1_KD_N2_cent_nuc_dist_20261231\grid_panels\
+  # grid is superseded.
+  - path: "J:/FF/fixed_cell/results_across_experiments/Jurkats_SUN1_KD_N2_cent_nuc_dist_20261231/tests/master_slide_pieces/a_sun1_kd_n2/grid_panels/nuc_cent_closest_dist_unfloored_per_experiment_grid.png"
+    title: "Centrosome-nucleus distance"
+    subtitle: "SUN1 knockdown, 20220531, anti-CD3, 7 min"

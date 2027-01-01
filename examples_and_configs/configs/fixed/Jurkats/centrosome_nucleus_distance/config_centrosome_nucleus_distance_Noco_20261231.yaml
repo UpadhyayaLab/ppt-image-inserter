@@ -1,0 +1,47 @@
+# RETIRED 2026-12-31 (FF: "retire per-drug decks."). Do not rebuild. Deck moved to K:/FF/PPT/PPT_autogeneration/Centrosome_nucleus_distance/Perturbations/backups/retired_per_drug_20261231/Nocodazole/Centrosome-nucleus distance, Nocodazole, 20261231.pptx.
+# Centrosome-nucleus distance (nuc_cent_closest_dist), fixed Jurkat, Nocodazole: three per-experiment signed (unfloored)
+# grids, inserted as they are (uncropped, nothing re-rendered), one per slide.
+# FF via "Centrosome-nucleus distance assembly", 2026-12-31: scope "drugs and KD only", one deck per perturbation;
+# "anyway pls produce perturbation ppt asap so i can see format it need not havev all the data noco alone would be fine";
+# "alsoshow all thesigned ones and then floored at th ened"; "we need timepoints stated in every slide for every
+# experiment"; "do not include 20261214 after all" (Noco 20261214 is in no figure here).
+# Slide text sent word for word by the ppt agent [b11f52], not yet approved: the approved_text file is empty on purpose,
+# so the build lists every slide line as unapproved.
+# Pieces: a = 20220429 + 20240227 (PLL/aCD3, DMSO vs Noco 1 μM); b = 20240123 MT wells + Vim wells (aCD3 DMSO vs 1 μM);
+# c = 20261026 + 20261029 (PLL DMSO, aCD3 DMSO, aCD3 Noco 5 and 10 μM).
+# Build: C:/Users/Upadhyaya_Lab/miniforge3/python.exe examples_and_configs/batch_insert_images.py <this file>
+# Slide PNG export: K:/FF/PPT/PPT_autogeneration/Centrosome_nucleus_distance/Perturbations/backups/retired_per_drug_20261231/Nocodazole/deck_png_20261231 (examples_and_configs/export_deck_slides.py).
+# Moved 2026-12-31 from K:/FF/PPT/PPT_autogeneration/Centrosome_nucleus_distance_Jurkat_Noco (FF, relayed: "There should be a
+# Centrosome_nucleus subdir and then stuff within them").
+
+presentation: "K:/FF/PPT/PPT_autogeneration/Centrosome_nucleus_distance/Effects of Noco, Fixed Cells_MT_template.pptx"
+output_path: "K:/FF/PPT/PPT_autogeneration/Centrosome_nucleus_distance/Perturbations/backups/retired_per_drug_20261231/Nocodazole/Centrosome-nucleus distance, Nocodazole, 20261231.pptx"
+backup_dir: "K:/FF/PPT/PPT_autogeneration/Centrosome_nucleus_distance/Perturbations/backups/retired_per_drug_20261231/Nocodazole/backups"
+
+template_slide: 1
+preserve_slides: [0, 1]
+remove_template_slide: true
+title_slide_text: "Centrosome-nucleus distance: Nocodazole"
+title_size: 32
+approved_text: "approved_text_centrosome_nucleus_distance_Noco_20261231.yaml"
+
+auto_position: false
+position: {left: 0.3, top: 1.17, width: 12.73, height: 6.15}
+trim_whitespace: false
+add_label: false
+
+base_dir: "J:/FF/fixed_cell/results_across_experiments/Jurkats_Noco_aCD3_cent_nuc_dist_allexp_20261231/tests/master_slide_pieces"
+
+# Paths sent by the ppt agent [b11f52] 2026-12-31, unreviewed (FF: "just show me something asap asap").
+# Signed only, no "signed" in titles (FF 2026-12-31, relayed: "1. yes but just leave out floored everywhere (there is
+# no point in having it) and leave out "signed" in titles"). The three pieces are being redrawn on one shared y-scale.
+images:
+  - path: "J:/FF/fixed_cell/results_across_experiments/Jurkats_Noco_aCD3_cent_nuc_dist_allexp_20261231/tests/master_slide_pieces/a_noco_1uM_PLL_aCD3/grid_panels/nuc_cent_closest_dist_unfloored_per_experiment_grid.png"
+    title: "Centrosome-nucleus distance"
+    subtitle: "Nocodazole 1 μM, 20220429 and 20240227, 7 min"
+  - path: "J:/FF/fixed_cell/results_across_experiments/Jurkats_Noco_aCD3_cent_nuc_dist_allexp_20261231/tests/master_slide_pieces/b_noco_1uM_20240123/grid_panels/nuc_cent_closest_dist_unfloored_per_experiment_grid.png"
+    title: "Centrosome-nucleus distance"
+    subtitle: "Nocodazole 1 μM, 20240123 MT wells and Vim wells, 7 min"
+  - path: "J:/FF/fixed_cell/results_across_experiments/Jurkats_Noco_aCD3_cent_nuc_dist_allexp_20261231/tests/master_slide_pieces/c_noco_5_10uM/grid_panels/nuc_cent_closest_dist_unfloored_per_experiment_grid.png"
+    title: "Centrosome-nucleus distance"
+    subtitle: "Nocodazole 5 and 10 μM, 20261026 and 20261029, 7 min"

@@ -27,10 +27,13 @@ Usage (base miniforge python):
         # deck 4 (H3K27me3 DMSO 7 vs 12 min) and deck 5 (Dec 14 nocodazole H3K27me3, 7 and 12 min), deck 3's form
     python examples_and_configs/build_cilio_shared_deck_10292026.py --noco-nup153-20261214 <montage deck.pptx> [<out>]
         # deck 6 (Dec 14 nocodazole Nup153, 7 and 12 min), deck 5's form
-    ... --noco5-nfat | --noco5-h3k9me3-crossday | --noco5-h3k27ac <montage deck.pptx> [<out>]   # decks 7, 8, 9
+    ... --noco5-nfat | --noco5-h3k9me3-crossday | --noco5-h3k27ac | --noco5-nfat-crossday <montage deck.pptx> [<out>]
+        # decks 7, 8, 9, 10
     Any of these also takes (2026-12-22):
         [--insert "<part.pptx>|<first>-<last>|after|<slide title>" ...]   # part slides (1-based) after / before the
                                                                           # deck slide whose title starts so
+        [--insert-results "<part.pptx>|<first>-<last>|after|<slide title>" ...]   # the same for white results
+                                                                          # slides made by plot_slide (2026-12-29)
         [--mesh <mesh part.pptx>]    # the deck's mesh sheets (build_h3k27me3_10292026_mesh_decks.py set), placed by
                                      # that set's "place", with its regions slides
 """
@@ -306,7 +309,11 @@ D7_REDRAWN.update({f"{t}, cross-day": (f"{D7B_SC}/{f}", h) for t, f, h in (
 D7B_RESULTS = xd_noco5_results("NFAT", NFAT_EXTRA, ", cross-day")
 D7B_RESULTS[len(H3K_GENERAL) + len(NFAT_EXTRA):len(H3K_GENERAL) + len(NFAT_EXTRA)] = [
     (f"{t}, cross-day", "(not relayed)", None) for t in (NFAT_SCATTERS[0][0], NFAT_SCATTERS[1][0], NFAT_SCATTER3)]
-D7_RESULTS = [(t, D7_REDRAWN[t][0] if D7_REDRAWN.get(t) else p, s) for t, p, s in D7A_RESULTS + D7B_RESULTS]
+# FF 2026-12-28 (via the director): section B becomes its own deck ("let's make a separate deck based on this"), deck
+# 8's form, titles without ", cross-day"; deck 7 keeps section A only ("yes take them out").
+D7_RESULTS = [(t, D7_REDRAWN[t][0] if D7_REDRAWN.get(t) else p, s) for t, p, s in D7A_RESULTS]
+D10_RESULTS = [(t.removesuffix(", cross-day"), D7_REDRAWN[t][0] if D7_REDRAWN.get(t) else p, s)
+               for t, p, s in D7B_RESULTS]
 # Redrawn panels: {results slide title: sha256 relayed by the director}, checked at build time ("sha256" in an entry).
 D7A_SHA256 = {"Deepest invagination volume": "b5dd8addce5e0177b97c4ea33776339f90724cac81f3085b412fb010991985a6",
               "Deepest invag: frac of convex hull volume":
@@ -320,6 +327,7 @@ D7_SHA256 = {**D7A_SHA256,
                  "8c1d13574f011e54ca4e93bec5e203981e876be4a2f6f0e6f2cf45dee88220eb",
              **{t: v[1] for t, v in D7_REDRAWN.items() if v},
              **{t: h for t, _, h in D7_OUTSIDE.values()}}
+D10_SHA256 = {t.removesuffix(", cross-day"): h for t, h in D7_SHA256.items() if t.endswith(", cross-day")}
 D8_RESULTS = xd_noco5_results("H3K9me3")
 D8_SHA256 = {"Deepest invagination volume": "bd088b2cf5e3f15b5a03f76d65ab3cbc1b8d17c5e637ef31e2d07b8b6ca3cc36",
              "Deepest invag: frac of convex hull volume":
@@ -522,8 +530,14 @@ XD_CAVEAT = "Day and treatment cannot be separated."
 
 
 def rework_overview_d7(slide) -> None:
-    rework_overview_noco5(slide, "NFAT", "fixed at 7 min (Dec 14 and Dec 19) or 12 min (Dec 14) post-drop.",
-                          XD_NOCO5_CD3, "Untreated vs. nocodazole: day and treatment cannot be separated.", "one")
+    """Dec 14 only since 2026-12-28: decks 5 and 6's fixation phrase, deck 9's CD3 line, deck 7's own question."""
+    rework_overview_noco5(slide, "NFAT", "fixed at 7 min or 12 min post-drop", ("", "5 ", "treatment."), None, "one")
+
+
+def rework_overview_d10(slide) -> None:
+    """The NFAT untreated vs Noco deck (2026-12-28): deck 8's lines with NFAT, deck 7's NFAT question."""
+    rework_overview_noco5(slide, "NFAT", "fixed at 7 min post-drop (Dec 14 and Dec 19).", XD_NOCO5_CD3, XD_CAVEAT,
+                          "one")
 
 
 def rework_overview_d8(slide) -> None:
@@ -613,16 +627,26 @@ BTUB_DECKS = {
         "overview": rework_overview_noco_nup153_1214, "base": N6_BASE, "panel": None,
         "results": N6_RESULTS, "split": (2, len(H3K_GENERAL)), "mesh": "nup1214"},
     # Decks 7-9 (director 2026-12-22): "results" None until released, then D7/D8/D9_RESULTS. Deck 7: section A (Dec 14
-    # compile) results after montage slides 1-2 and the rest of the part, section B (cross-day) results last.
+    # compile) results after montage slides 1-2 and the rest of the part. Section B (cross-day) is deck 10 since
+    # 2026-12-28 (FF "yes take them out"); the file name drops "and 20261219" as decks 5 and 6.
     "--noco5-nfat": {
         "out": Path("K:/FF/PPT/PPT_autogeneration/Fixed Jurkats, Miscellaneous/Centrin2_noco_cilio_20261214"
-                    "/NFAT_noco5_7_and_12min/Noco, Jurkats, NFAT, 7 and 12 min, 20261214 and 20261219.pptx"),
+                    "/NFAT_noco5_7_and_12min/Noco, Jurkats, NFAT, 7 and 12 min, 20261214.pptx"),
         "title": "Effects of High Dose Nocodazole Treatment on Jurkat T Cell Nuclear Morphology and NFAT Distribution",
-        "author": "Based on experiments performed by Matthew Connell: December 14, 2026 and December 19, 2026",
+        "author": "Based on experiment performed by Matthew Connell: December 14, 2026",
         "overview": rework_overview_d7, "base": None, "panel": None,
-        # Sections A and B (director 2026-12-23: _20261223 recompile and study confirmed; no section B scatters).
         "results": D7_RESULTS, "sha256": D7_SHA256, "split": (2, D7A_SPLIT), "mesh": "nfat1214",
         "pending": [t for t, v in D7_REDRAWN.items() if v is None]},   # redrawn panels not relayed yet
+    # Deck 10, NFAT untreated (Dec 19) vs Noco 5 μM (Dec 14) 7 min (FF 2026-12-28, via the director): deck 7's former
+    # section B in deck 8's form.
+    "--noco5-nfat-crossday": {
+        "out": Path("K:/FF/PPT/PPT_autogeneration/Fixed Jurkats, Miscellaneous/Centrin2_crossday_20261222"
+                    "/NFAT_untreated_vs_noco5_7min/NFAT, untreated vs Noco, 7 min, Jurkats, 20261214 and 20261219.pptx"),
+        "title": "Effects of High Dose Nocodazole Treatment on Jurkat T Cell Nuclear Morphology and NFAT Distribution",
+        "author": "Based on experiments performed by Matthew Connell: December 14, 2026 and December 19, 2026",
+        "overview": rework_overview_d10, "base": None, "panel": None,
+        "results": D10_RESULTS, "sha256": D10_SHA256, "mesh": "nfat_xd",
+        "split": (2, len(H3K_GENERAL) + len(NFAT_EXTRA) + len(NFAT_SCATTERS) + 1)},
     "--noco5-h3k9me3-crossday": {
         "out": Path("K:/FF/PPT/PPT_autogeneration/Fixed Jurkats, Miscellaneous/Centrin2_crossday_20261222"
                     "/H3K9me3_untreated_vs_noco5_7min/H3K9me3, untreated vs Noco, 7 min, Jurkats, 20261214 and 20261219.pptx"),
@@ -646,8 +670,8 @@ SOLIDITY = {"--btub-dmso-7-vs-12": {"": "ba8770989da6ecd1b33848163a9df4bb7b5e073
             "--h3k27me3-dmso-7-vs-12": {"": "32543164ad6e1300c80c838b97124d8115bd32ad4714b67c43cc22fa7c99a205"},
             "--noco-h3k27me3-20261214": {"": "e60b2b3c452a7b1dc344a64c34677dff87ff1fa074d72e4e5df5df208a8227f7"},   # 12/23 recompile
             "--noco-nup153-20261214": {"": "09f2faf0c97b2ee3487946b90f8a6826b1133e3be60d8155596cc062c734a163"},   # 12/23 recompile
-            "--noco5-nfat": {"": "ff9d54e54d29c07c9dd2ea89fc10b083d8e0bf33beb70a32a0341ecc42371672",   # 12/23 recompile
-                             ", cross-day": "5557ab7fd29064e6cf7f78d39f5aa72becf2f90dd2f83b49babd570399151767"},
+            "--noco5-nfat": {"": "ff9d54e54d29c07c9dd2ea89fc10b083d8e0bf33beb70a32a0341ecc42371672"},   # 12/23 recompile
+            "--noco5-nfat-crossday": {"": "5557ab7fd29064e6cf7f78d39f5aa72becf2f90dd2f83b49babd570399151767"},
             # Redrawn (FF 07:44 "go. up to you", via the director 2026-12-23):
             "--noco5-h3k9me3-crossday": {"": "13520dc2b3ca11572793320b686c433b7b934bf3c699b352332962c352661316"},
             "--noco5-h3k27ac": {"": "885525f24a5f3e246d877d182a0c272e7791596b362cb8aae406aa9e1aca94ad"}}   # 12/23 recompile
@@ -829,11 +853,11 @@ def build_btub(montages: Path, out: Path, overrides: dict = None, spec: dict = N
     added = list(lst)[start:]
     results = [n.plot_slide(prs, results_spec[k][0], results_spec[k][2], panels[k]) for k in kept]
     blocks = []
-    for part, first, last, rel, anchor in inserts:           # --insert
+    for part, first, last, rel, anchor, *white in inserts:   # --insert (black), --insert-results (white)
         part_slides = list(Presentation(str(part)).slides)[first - 1:last]
         mark = len(lst)
         for slide in part_slides:
-            copy_slide(slide, prs)
+            copy_slide(slide, prs, black=not white)
         blocks.append((list(lst)[mark:], rel, anchor, f"{part.name} {first}-{last}"))
     if mesh_part:
         blocks += mesh_blocks(prs, mesh_part, spec["mesh"])
@@ -938,13 +962,13 @@ if __name__ == "__main__":
         omit = {args[k + 1] for k, a in enumerate(args) if a == "--omit"}
         inserts = []
         for k, a in enumerate(args):
-            if a == "--insert":
+            if a in ("--insert", "--insert-results"):
                 part, span, rel, anchor = args[k + 1].split("|", 3)
                 first, last = (int(x) for x in span.split("-"))
                 assert rel in ("after", "before"), rel
-                inserts.append((Path(part), first, last, rel, anchor))
+                inserts.append((Path(part), first, last, rel, anchor) + ((True,) if a == "--insert-results" else ()))
         mesh_part = next((Path(args[k + 1]) for k, a in enumerate(args) if a == "--mesh"), None)
-        flags = ("--panel", "--omit", "--insert", "--mesh")
+        flags = ("--panel", "--omit", "--insert", "--insert-results", "--mesh")
         rest = [a for k, a in enumerate(args) if a not in flags and (k == 0 or args[k - 1] not in flags)]
         sys.exit(build_btub(Path(rest[0]) if rest and rest[0] != "-" else None,
                             Path(rest[1]) if len(rest) > 1 else BTUB_DECKS[deck]["out"], swaps, BTUB_DECKS[deck],

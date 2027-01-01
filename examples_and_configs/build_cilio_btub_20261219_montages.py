@@ -89,8 +89,10 @@ Decks 7-9, Noco 5 μM wells (montage session 2026-12-22, FF: "also untreatedvs n
     python examples_and_configs/build_cilio_btub_20261219_montages.py --crossday-set nfat|h3k9me3 [--three-panel]
 --dec14-set: deck 5's parts for deck 7 section A (NFAT, GaB2 7 min | GcB2 12 min) or deck 9 (H3K27ac, GcA2 12 min)
 (D14_SETS: prog_fixed_cells, the marker's compile and per-day seed-depth study); the wells side by side, or one block
-across the slide (use_blocks). --crossday-set: deck 4's parts for deck 7 section B (NFAT, titles end ", cross-day") or
-deck 8 (H3K9me3), untreated Dec 19 vs Noco 5 μM Dec 14 (X_SETS). Every XY strip on the signal box.
+across the slide (use_blocks). --crossday-set: deck 4's parts for the NFAT untreated vs Noco deck (its own deck, no
+", cross-day" suffix, its own parts folder) or deck 8 (H3K9me3), untreated Dec 19 vs Noco 5 μM Dec 14 (X_SETS). Every XY strip on the signal box.
+--crossday-set ... --no-suffix --out-dir <folder> (2026-12-28): the same parts with titles without the set's suffix,
+saved in <folder> (the NFAT untreated vs Noco deck, deck 8's titles).
 
 --tracing <cell_tracing.csv> in every mode (montage session 2026-12-23): the kept cells from that file in place of the
 mode's own compile, with the same well/condition check; --sd <csv> in --dec14-noco and --dec14-set as in
@@ -293,12 +295,14 @@ D14_SETS = {
                 "wells": [("GcA2_h3k27ac_noco5um_12min_", "CD3 Noco 5μM 12 min", "CD3_Noco5uM_12min")],
                 "sd": "tests/seed_depth_H3K27ac_20261223/seed_depth/seed_depth_percell_Dec_14,_2026.csv",
                 "bar_h": 7}}
-# Deck 7 section B (NFAT) and deck 8 (H3K9me3): untreated Dec 19 vs Noco 5 μM Dec 14, 7 min, in deck 4's form (montage
-# session 2026-12-22): two-row headings, untreated first; section B's titles end ", cross-day" (no title repeats in deck
-# 7); kept cells from the cross-day compile; yellow numbers from the cross-day study (its keys use the micro sign).
+# The NFAT untreated vs Noco deck and deck 8 (H3K9me3): untreated Dec 19 vs Noco 5 μM Dec 14, 7 min, in deck 4's form
+# (montage session 2026-12-22): two-row headings, untreated first; each set is its own deck, titles without a
+# ", cross-day" suffix, written to its own parts folder; kept cells from the cross-day compile; yellow numbers from the cross-day study (its keys use the micro sign).
 CXD = Path("L:/FF/Nucleus_centrosome/crossday_compilations")
 X_SETS = {
-    "nfat": {"mark": ("NFAT", "NFAT"), "out": D14_SETS["nfat"]["out"], "suffix": "cross-day", "bar_h": 20,
+    "nfat": {"mark": ("NFAT", "NFAT"), "suffix": None, "bar_h": 20,     # deck 10 (2026-12-28): deck 8's titles
+             "out": Path("K:/FF/PPT/PPT_autogeneration/Fixed Jurkats, Miscellaneous/Centrin2_crossday_20261222/"
+                         "NFAT_untreated_vs_noco5_7min/parts"),
              "name": "NFAT, untreated vs Noco, 7 min",
              "tracing": CXD / "results_crossday_NFAT_untreated_vs_noco5_7min_20261223" / "cell_tracing.csv",
              "sd": str(CXD / "tests/seed_depth_NFAT_untreated_vs_noco5_7min_20261223/seed_depth/seed_depth_percell.csv"),
@@ -854,7 +858,8 @@ def main() -> int:
     if "--h3k27me3-crossday" in sys.argv or "--crossday-set" in sys.argv:
         # deck 4 (--h3k27me3-crossday), deck 7 section B or deck 8 (--crossday-set nfat|h3k9me3): montage part, or
         # with --three-panel the three-panel part
-        opt = {a: sys.argv[i + 1] for i, a in enumerate(sys.argv[:-1]) if a in ("--tracing", "--crossday-set", "--sd")}
+        opt = {a: sys.argv[i + 1] for i, a in enumerate(sys.argv[:-1])
+               if a in ("--tracing", "--crossday-set", "--sd", "--out-dir")}
         three = "--three-panel" in sys.argv
         wells, tracing, sd, sd_cond, suffix = H4_WELLS, opt.get("--tracing", H4_TRACING), H4_SD_CSV, H4_SD_COND, None
         OUT = H4_3P_OUT if three else H4_OUT
@@ -865,11 +870,14 @@ def main() -> int:
             globals()["TP_BAR_H"] = s["bar_h"]
             # --tracing / --sd re-point the compile and the study by parameter (director 2026-12-23: the _20261223
             # recompiles); without them, the set's own
-            wells, suffix = s["wells"], s["suffix"]
+            # --no-suffix: titles without the set's suffix (deck 8's titles); --out-dir: the part's folder (the NFAT
+            # untreated vs Noco deck of 2026-12-28, director: "titles follow deck 8's precedent")
+            wells, suffix = s["wells"], (None if "--no-suffix" in sys.argv else s["suffix"])
             tracing, sd = opt.get("--tracing", s["tracing"]), opt.get("--sd", s["sd"])
             print(f"[crossday {opt['--crossday-set']}] compile {tracing}; study {sd}")
             sd_cond = dict(zip(X_SD_KEYS, (lab for _, lab, _, _ in wells)))
-            OUT = s["out"] / f"{s['name']}, {'three-panel' if three else 'montage'} slides, 20261219 and 20261214.pptx"
+            OUT = Path(opt.get("--out-dir", s["out"])) / \
+                f"{s['name']}, {'three-panel' if three else 'montage'} slides, 20261219 and 20261214.pptx"
         ORDER = H3P_ORDER if three else H_ORDER
         SIDE = [s for s in SIDE if s[0] == "actin_nuc_xz_nolines"]     # Nuclear flattening only
         if "--crossday-set" not in sys.argv:

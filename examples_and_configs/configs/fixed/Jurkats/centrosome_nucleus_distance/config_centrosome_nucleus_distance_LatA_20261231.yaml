@@ -1,0 +1,43 @@
+# RETIRED 2026-12-31 (FF: "retire per-drug decks."). Do not rebuild. Deck moved to K:/FF/PPT/PPT_autogeneration/Centrosome_nucleus_distance/Perturbations/backups/retired_per_drug_20261231/LatA/Centrosome-nucleus distance, LatA, 20261231.pptx.
+# Centrosome-nucleus distance (nuc_cent_closest_dist), Jurkat LatA: four unfloored per-experiment grids, inserted as
+# they are (uncropped, nothing re-rendered), one per slide.
+# Figures, order and slide text, word for word, from the ppt agent "Centrosome-nucleus distance assembly PPT", 2026-12-31.
+# FF's scope ruling via the assembly session: "drugs and KD only", one deck per perturbation; "just leave out floored
+# everywhere (there is no point in having it) and leave out "signed" in titles".
+# The approved_text file is empty on purpose, so the build lists every slide line as unapproved.
+# Build: C:/Users/Upadhyaya_Lab/miniforge3/python.exe examples_and_configs/batch_insert_images.py <this file>
+# Slide PNG export: K:/FF/PPT/PPT_autogeneration/Centrosome_nucleus_distance/Perturbations/backups/retired_per_drug_20261231/LatA/deck_png_20261231
+
+# Template: hash-identical copy of .../Fixed Jurkats, Miscellaneous/Noco/Effects of Noco, Fixed Cells_MT_template.pptx
+# (ppt agent, 2026-12-31). The 20261231 deck was built from the original; not rebuilt after this change.
+presentation: "K:/FF/PPT/PPT_autogeneration/Centrosome_nucleus_distance/Effects of Noco, Fixed Cells_MT_template.pptx"
+output_path: "K:/FF/PPT/PPT_autogeneration/Centrosome_nucleus_distance/Perturbations/backups/retired_per_drug_20261231/LatA/Centrosome-nucleus distance, LatA, 20261231.pptx"
+backup_dir: "K:/FF/PPT/PPT_autogeneration/Centrosome_nucleus_distance/Perturbations/backups/retired_per_drug_20261231/LatA/backups"
+
+template_slide: 1
+preserve_slides: [0, 1]
+remove_template_slide: true
+title_slide_text: "Centrosome-nucleus distance: LatA"
+title_size: 32
+approved_text: "approved_text_centrosome_nucleus_distance_LatA_20261231.yaml"
+
+auto_position: false
+position: {left: 0.3, top: 1.17, width: 12.73, height: 6.15}
+trim_whitespace: false
+add_label: false
+
+base_dir: "J:/FF/fixed_cell/results_across_experiments/Jurkats_LatA_CD3_cent_nuc_dist_allexp_20261231/tests/master_slide_pieces"
+
+images:
+  - path: "J:/FF/fixed_cell/results_across_experiments/Jurkats_LatA_CD3_cent_nuc_dist_allexp_20261231/tests/master_slide_pieces/a1_202303_aCD3/grid_panels/nuc_cent_closest_dist_unfloored_per_experiment_grid.png"
+    title: "Centrosome-nucleus distance"
+    subtitle: "LatA 100 and 250 nM, 202303, anti-CD3, 7 min"
+  - path: "J:/FF/fixed_cell/results_across_experiments/Jurkats_LatA_CD3_cent_nuc_dist_allexp_20261231/tests/master_slide_pieces/a2_20231107_aCD3/grid_panels/nuc_cent_closest_dist_unfloored_per_experiment_grid.png"
+    title: "Centrosome-nucleus distance"
+    subtitle: "LatA 100 and 250 nM, 20231107, anti-CD3, 7 min"
+  - path: "J:/FF/fixed_cell/results_across_experiments/Jurkats_LatA_CD3_cent_nuc_dist_allexp_20261231/tests/master_slide_pieces/b_20240509_PLL_aCD3/grid_panels/nuc_cent_closest_dist_unfloored_per_experiment_grid.png"
+    title: "Centrosome-nucleus distance"
+    subtitle: "LatA 50 and 100 nM, 20240509, PLL and anti-CD3, 7 min"
+  - path: "J:/FF/fixed_cell/results_across_experiments/Jurkats_LatA_CD3_cent_nuc_dist_allexp_20261231/tests/master_slide_pieces/c_20240614_PLL_aCD3/grid_panels/nuc_cent_closest_dist_unfloored_per_experiment_grid.png"
+    title: "Centrosome-nucleus distance"
+    subtitle: "LatA 50 nM, 20240614, PLL and anti-CD3, 7 min"

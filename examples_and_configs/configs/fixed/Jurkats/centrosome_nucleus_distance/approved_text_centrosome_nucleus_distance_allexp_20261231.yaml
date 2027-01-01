@@ -1,0 +1,26 @@
+# Approved slide text for config_centrosome_nucleus_distance_PLL_vs_aCD3_allexp_20261231.yaml.
+# Seeded 2026-12-31 with every line of the deck as built, after FF approved the slide text ("2. ok").
+# Lines go here only after FF's OK, each with its source.
+exact:
+- text: 'Centrosome-nucleus distance: Jurkat PLL vs anti-CD3, all experiments'
+  source: 'FF 2026-12-31, "2. ok", to the question: "Slide text: titles read "Centrosome-nucleus distance, signed" or "…, floored", with a subtitle naming experiments and time points. OK as built, or change?",
+    relayed by the assembly session'
+- text: Centrosome-nucleus distance, signed
+  source: 'FF 2026-12-31, "2. ok", to the question: "Slide text: titles read "Centrosome-nucleus distance, signed" or "…, floored", with a subtitle naming experiments and time points. OK as built, or change?",
+    relayed by the assembly session'
+- text: 'Vimentin MG timecourses: 3, 7 and 12 min'
+  source: 'FF 2026-12-31, "2. ok", to the question: "Slide text: titles read "Centrosome-nucleus distance, signed" or "…, floored", with a subtitle naming experiments and time points. OK as built, or change?",
+    relayed by the assembly session'
+- text: 'Vimentin MG pairs: 3 and 12 min'
+  source: 'FF 2026-12-31, "2. ok", to the question: "Slide text: titles read "Centrosome-nucleus distance, signed" or "…, floored", with a subtitle naming experiments and time points. OK as built, or change?",
+    relayed by the assembly session'
+- text: 'Single PLL vs anti-CD3 pairs: 7 min'
+  source: 'FF 2026-12-31, "2. ok", to the question: "Slide text: titles read "Centrosome-nucleus distance, signed" or "…, floored", with a subtitle naming experiments and time points. OK as built, or change?",
+    relayed by the assembly session'
+- text: Centrosome-nucleus distance, floored
+  source: 'FF 2026-12-31, "2. ok", to the question: "Slide text: titles read "Centrosome-nucleus distance, signed" or "…, floored", with a subtitle naming experiments and time points. OK as built, or change?",
+    relayed by the assembly session'
+- text: 'Centrosome-nucleus distance: Jurkat fixed'
+  source: FF 2026-12-31, "2. ok" on the slide text and "leave out "signed" in titles", relayed by the assembly session
+- text: Centrosome-nucleus distance
+  source: FF 2026-12-31, "2. ok" on the slide text and "leave out "signed" in titles", relayed by the assembly session

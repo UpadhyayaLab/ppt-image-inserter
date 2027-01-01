@@ -1,0 +1,41 @@
+# Invagination depth near centrosome (chull_max_D_by_cent): live cells, Jurkat and CTL, anti-CD3, one deck.
+# Copy of live/centrosome_nucleus_distance/config_centrosome_nucleus_distance_live_cells_20261231.yaml
+# (same slides, order, boxes and subtitles); changed: figure paths, base_dir, output_path, titles, approved_text.
+# FF 2027-01-01, typed in "Centrosome-nucleus distance assembly", relayed: "start new implementers to assemble (n adifferent
+# folder, invag_depth_near_cent) results for these metrics in exactly the same format otherwise"; asked "Is invagination
+# depth near the centrosome the only metric you meant?": "Yes, only that".
+# Title-slide line approved by FF 2027-01-01 ("3. ok", relayed); slide title "Invagination depth near centrosome, live
+# cells" approved by FF 2027-01-01 ("ok and ok", relayed). Subtitles are the distance deck's approved lines, copied with sources.
+# Build: C:/Users/Upadhyaya_Lab/miniforge3/python.exe examples_and_configs/batch_insert_images.py <this file>
+
+presentation: "K:/FF/PPT/PPT_autogeneration/Centrosome_nucleus_distance/Effects of Noco, Fixed Cells_MT_template.pptx"
+output_path: "K:/FF/PPT/PPT_autogeneration/invag_depth_near_cent/live_cells/Invagination depth near centrosome, live cells, 20270101.pptx"
+backups: false   # no backups folder (FF 2026-12-31: "change builder tool to allow none")
+
+template_slide: 1
+preserve_slides: [0, 1]
+remove_template_slide: true
+title_slide_text: "Invagination depth near centrosome: live cells"
+title_size: 32
+approved_text: "approved_text_invag_depth_near_cent_live_cells_20270101.yaml"
+
+auto_position: false
+position: {left: 0.3, top: 1.17, width: 12.73, height: 6.15}
+trim_whitespace: true   # FF 2026-12-31, relayed: "ok go on all" (ink centered on the slide)
+add_label: false
+
+base_dir: "F:/FF/nucleus_live_cell/results_live_cells_Jurkats_CTLs_CD3_12min_for_paper_20260923/tests"
+
+images:
+  # Mean ± SE left, every cell right: two images on one slide, own positions on the one-picture template.
+  - images:
+      - "F:/FF/nucleus_live_cell/results_live_cells_Jurkats_CTLs_CD3_12min_for_paper_20260923/tests/invag_depth_near_cent_redraw_20270101/chull_max_D_by_cent.png"
+      - "F:/FF/nucleus_live_cell/results_live_cells_Jurkats_CTLs_CD3_12min_for_paper_20260923/tests/invag_depth_near_cent_redraw_20270101/chull_max_D_by_cent_all_cells.png"
+    positions:
+      - {left: 0.3, top: 1.17, width: 6.3, height: 6.15}
+      - {left: 6.73, top: 1.17, width: 6.3, height: 6.15}
+    title: "Invagination depth near centrosome, live cells"
+    subtitle: "anti-CD3, 0–12 min. Jurkat n = 21 (202203 + 04142022 pooled), CTL n = 17 (20220614)"
+  - path: "F:/FF/nucleus_live_cell/results_live_cells_Jurkats_CTLs_CD3_12min_for_paper_20260923/tests/invag_depth_near_cent_violins_20270101/chull_max_D_by_cent_0_vs_12min.png"
+    title: "Invagination depth near centrosome, live cells"
+    subtitle: "anti-CD3, 0 vs 12 min, paired. Jurkat n = 21, CTL n = 17"

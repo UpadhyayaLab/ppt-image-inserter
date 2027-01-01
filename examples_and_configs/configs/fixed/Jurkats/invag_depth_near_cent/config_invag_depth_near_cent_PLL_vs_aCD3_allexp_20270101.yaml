@@ -1,0 +1,40 @@
+# Invagination depth near centrosome (chull_max_D_by_cent), Jurkat PLL vs anti-CD3, all experiments (Jurkat fixed).
+# Copy of fixed/Jurkats/centrosome_nucleus_distance/config_centrosome_nucleus_distance_PLL_vs_aCD3_allexp_20261231.yaml
+# (same slides, order, boxes and subtitles); changed: figure paths, base_dir, output_path, titles, approved_text.
+# FF 2027-01-01, typed in "Centrosome-nucleus distance assembly", relayed: "start new implementers to assemble (n adifferent
+# folder, invag_depth_near_cent) results for these metrics in exactly the same format otherwise"; asked "Is invagination
+# depth near the centrosome the only metric you meant?": "Yes, only that".
+# Title wording ("Invagination depth near centrosome", and ": Jurkat fixed" on the title slide) is the assembly session's
+# proposal, NOT approved by FF yet, so it is not in the approved_text file. The subtitles are the distance deck's
+# approved lines, copied with their sources. The Jurkat_fixed output subfolder is the assembly session's choice.
+# Build: C:/Users/Upadhyaya_Lab/miniforge3/python.exe examples_and_configs/batch_insert_images.py <this file>
+
+presentation: "K:/FF/PPT/PPT_autogeneration/Centrosome_nucleus_distance/Effects of Noco, Fixed Cells_MT_template.pptx"
+output_path: "K:/FF/PPT/PPT_autogeneration/invag_depth_near_cent/Jurkat_fixed/Invagination depth near centrosome, Jurkat fixed, 20270101.pptx"
+backups: false   # no backups folder (FF 2026-12-31: "change builder tool to allow none")
+
+template_slide: 1
+preserve_slides: [0, 1]
+remove_template_slide: true
+title_slide_text: "Invagination depth near centrosome: Jurkat fixed"
+title_size: 32
+approved_text: "approved_text_invag_depth_near_cent_allexp_20270101.yaml"
+
+auto_position: false
+position: {left: 0.3, top: 1.17, width: 12.73, height: 6.15}
+trim_whitespace: true   # FF 2026-12-31, on "shift figures so the ink is centered on the slide (all decks)?": "ok go on all"
+add_label: false
+
+base_dir: "J:/FF/fixed_cell/results_across_experiments/Jurkats_PLL_aCD3_cent_nuc_dist_allexp_20261231/tests/master_slide_pieces_invag_depth_near_cent"
+
+# Same slides and order as the distance deck (pieces a, b, c): timecourses first.
+images:
+  - path: "J:/FF/fixed_cell/results_across_experiments/Jurkats_PLL_aCD3_cent_nuc_dist_allexp_20261231/tests/master_slide_pieces_invag_depth_near_cent/a_vim_timecourses/grid_panels/chull_max_D_by_cent_per_experiment_grid.png"
+    title: "Invagination depth near centrosome"
+    subtitle: "Vimentin MG timecourses: 3, 7 and 12 min"
+  - path: "J:/FF/fixed_cell/results_across_experiments/Jurkats_PLL_aCD3_cent_nuc_dist_allexp_20261231/tests/master_slide_pieces_invag_depth_near_cent/b_vim_pairs/grid_panels/chull_max_D_by_cent_per_experiment_grid.png"
+    title: "Invagination depth near centrosome"
+    subtitle: "Vimentin MG pairs: 3 and 12 min"
+  - path: "J:/FF/fixed_cell/results_across_experiments/Jurkats_PLL_aCD3_cent_nuc_dist_allexp_20261231/tests/master_slide_pieces_invag_depth_near_cent/c_single_pairs/grid_panels/chull_max_D_by_cent_per_experiment_grid.png"
+    title: "Invagination depth near centrosome"
+    subtitle: "Single PLL vs anti-CD3 pairs: 7 min"

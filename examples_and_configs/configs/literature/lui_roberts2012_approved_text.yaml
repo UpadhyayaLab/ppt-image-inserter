@@ -1,0 +1,42 @@
+# Approved slide text for the Lui-Roberts 2012 key-results deck (build_lui_roberts2012_deck.py), checked by
+# ppt_image_inserter.approved_text. Add a line ONLY with its source: FF's approval (date and his words).
+# v2 (10 slides): text shown to FF 2027-01-01, approved "sgo", then FF: "do not cite specific numbers like this" and
+# "just put it together asap without those" (n, p-values, experiment counts and raw intensities removed).
+exact:
+- {text: "Lui-Roberts et al. 2012, Eur J Immunol", source: "FF 2027-01-01 chat: 'Yes, build it'"}
+- {text: "In CTLs conjugated to targets, the centrosome is often found detached from the nucleus", source: "FF 2027-01-01 chat: 'go' (titles based on the authors' figure titles and Results headings)"}
+- {text: "Fig 1C: centrosome docked at the synapse, away from the nucleus", source: "FF 2027-01-01 chat: 'sgo' + 'without those'"}
+- {text: "Fig 1D: centrosome away from the nucleus in 23% of lone CTLs → 65% of CTLs on targets", source: "FF 2027-01-01 chat: 'sgo' + 'without those'"}
+- {text: "Fig 1E: centrosome to nearest nuclear envelope (lamin B1): most within 1 µm", source: "FF 2027-01-01 chat: 'sgo' + 'without those'"}
+- {text: "GFP-BICD2-NT-nesprin-3 efficiently prevents nucleus–centrosome dissociation", source: "FF 2027-01-01 chat: 'go' (titles based on the authors' figure titles and Results headings)"}
+- {text: "Fig 2A: GFP-BICD2-NT-nesprin-3: BICD2 N-terminus fused to the nesprin-3 KASH domain", source: "FF 2027-01-01 chat: 'sgo' + 'without those'"}
+- {text: "Fig 2B: the tether sits on the nuclear envelope, on one side of the nucleus", source: "FF 2027-01-01 chat: 'sgo'"}
+- {text: "Fig 2C: centrosome on the nuclear envelope in every transfected CTL", source: "FF 2027-01-01 chat: 'sgo' + 'without those'"}
+- {text: "Nuclear membrane–centrosome detachment is not required for efficient conjugate formation", source: "FF 2027-01-01 chat: 'go' (titles based on the authors' figure titles and Results headings)"}
+- {text: "Fig 3: GFP+ CTLs bound to red targets after 20 min, by flow cytometry", source: "FF 2027-01-01 chat: 'sgo'"}
+- {text: "Conjugates form equally with GFP and with the tether", source: "FF 2027-01-01 chat: 'sgo' + 'without those'"}
+- {text: "dSMAC formation in GFP-BICD2-NT-nesprin-3-transfected CTLs", source: "FF 2027-01-01 chat: 'go' (titles based on the authors' figure titles and Results headings)"}
+- {text: "Fig 4A–F: pPKCθ, actin and GFP; en face views of the synapse (C, F)", source: "FF 2027-01-01 chat: 'sgo'"}
+- {text: "Fig 4G: actin ring forms equally in tether and control CTLs", source: "FF 2027-01-01 chat: 'sgo' + 'without those'"}
+- {text: "With the nucleus attached, the centrosome still docks at the immune synapse", source: "FF 2027-01-01 chat: 'go' (titles based on the authors' figure titles and Results headings)"}
+- {text: "Fig 5A–B: Lck marks the cSMAC, γ-tubulin the centrosome", source: "FF 2027-01-01 chat: 'sgo'"}
+- {text: "Fig 5C: the centrosome docks equally in tether and mock CTLs", source: "FF 2027-01-01 chat: 'sgo' + 'without those'"}
+- {text: "GFP-BICD2-NT-nesprin-3 brings the nucleus close to the synapse", source: "FF 2027-01-01 chat: 'go' (titles based on the authors' figure titles and Results headings)"}
+- {text: "Fig 6A: RFP-PACT marks the docked centrosome, with the nucleus right behind it", source: "FF 2027-01-01 chat: 'sgo'"}
+- {text: "Fig 6B: nearest nucleus–synapse distance 0.5 → 0.1 µm", source: "FF 2027-01-01 chat: 'sgo' + 'without those'"}
+- {text: "Fig 6C: lamin B1 marks the nuclear envelope, control vs tether", source: "FF 2027-01-01 chat: 'sgo' + 'without those'"}
+- {text: "Granule polarization is not impaired in GFP-BICD2-NT-nesprin-3-transfected CTLs", source: "FF 2027-01-01 chat: 'go' (titles based on the authors' figure titles and Results headings)"}
+- {text: "Fig 7A–D: LAMP1 marks granules, Lck the cSMAC", source: "FF 2027-01-01 chat: 'sgo'"}
+- {text: "Fig 7E: granules polarize equally in tether and control CTLs", source: "FF 2027-01-01 chat: 'sgo' + 'without those'"}
+- {text: "Granule function (degranulation and target killing) is not impaired in GFP-BICD2-NT-nesprin-3-transfected CTLs", source: "FF 2027-01-01 chat: 'go' (titles based on the authors' figure titles and Results headings)"}
+- {text: "Fig 8A: surface LAMP1 after OVA, by flow cytometry: same shift with the tether", source: "FF 2027-01-01 chat: 'sgo' + 'without those'"}
+- {text: "Fig 8B: target lysis (LDH release) across CTL:target ratios: curves overlap", source: "FF 2027-01-01 chat: 'sgo' + 'without those'"}
+- {text: "Dominant-negative SUN, reported to increase nucleus–centrosome distance, gave no difference in degranulation", source: "FF 2027-01-01 chat: 'go' (titles based on the authors' figure titles and Results headings)"}
+- {text: "Supp Fig 1: DN-SUN vs SP-GFP, surface LAMP1 by flow cytometry", source: "FF 2027-01-01 chat: 'sgo'"}
+- {text: "Same LAMP1 shift with DN-SUN", source: "FF 2027-01-01 chat: 'sgo' + 'without those'"}
+- {text: "One \"typical\" assay, no statistics; distance not measured", source: "FF 2027-01-01 chat: 'sgo' + 'without those'"}
+- {text: "Relevance to our results", source: "FF 2027-01-01 chat: 'go' (titles based on the authors' figure titles and Results headings)"}
+- {text: "Authors: \"CTL cytotoxicity is independent of centrosomal dissociation from the nuclear envelope\" (Abstract)", source: "FF 2027-01-01 chat: 'sgo'"}
+- {text: "Centrosome and nucleus move together, which fits our cohesive-unit model", source: "FF 2027-01-01 chat: 'sgo'"}
+- {text: "Tighter coupling does not change killing (Figs 3–8)", source: "FF 2027-01-01 chat: 'sgo'"}
+- {text: "Not tested: invaginations, or loosening the link beyond one degranulation assay (Supp Fig 1)", source: "FF 2027-01-01 chat: 'sgo'"}
